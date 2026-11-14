@@ -20,7 +20,7 @@ RPCL 研究机器人执行过程中何时需要验证，包括子任务是否完
 3. **连续回放并施加干预。** 从源初态开始回放，在冻结事件处实际修改物理状态，继续执行到 episode 结束。记录 native substep、接触、状态和图像证据。每次尝试使用独立输出目录。
 4. **验证并派生产物。** 先核对完整 HDF5 和执行日志，再从 full 裁出事件窗口、生成视频和待审清单。发布前另查物理内容去重、源媒体对应、配对、人工 QA 和标签资格。
 
-目前可以在已验证的 Linux EGL 环境中，用各族冻结 wrapper 重跑四个代表样本。四个真实 full 已通过同一个正式 SQLite ledger 的产物处理流程。**从新 clone 一键生成仍有缺口**。回放脚本依赖冻结 Job、wrapper、合同和数据在历史挂载路径可读，仓库也没有提供完整仿真依赖锁。通用队列直接启动各族 wrapper 的路径仍未验证。下文给出了可独立运行的产物检查，以及现有回放验证的条件和边界。
+目前可以在已验证的 Linux EGL 环境中，用各族冻结 wrapper 重跑四个代表样本。四个真实 full 已通过同一个正式 SQLite ledger 的产物处理流程。**从新 clone 一键生成仍有缺口**。回放脚本依赖冻结 Job、wrapper、合同和数据在历史挂载路径可读，仓库也没有提供完整仿真依赖锁。队列通过下文的 wrapper 配置直接启动四族，实跑证据见 [direct-queue.json](provenance/direct-queue.json)。下文给出了可独立运行的产物检查，以及现有回放验证的条件和边界。
 
 ## 从已有 full 开始
 
@@ -73,4 +73,26 @@ rpcl-run queue --ledger /path/to/local-work/ledger --trusted-contracts reviewed.
 
 `integration/replay_frozen.py` 调用各族冻结 wrapper，在指定 Linux EGL 镜像中完成四族代表 full。运行需要可读的原路径绑定、原版运行时文件和合同，临时模型 XML 写入独立资产目录。记录中的 D2 使用 2 核配额，后续 D1、D3、D4 使用 4 核，同样保持串行和冻结时限。具体输入、结果及产物摘要见 `provenance/isolated-full-attempt.txt`。
 
-`integration/import_full_queue.py` 将这些真实 full 导入独立 SQLite ledger，复用正式准入、rollout 验证和后续四个阶段。四族均到达 pending archive，并重开 ledger 复核。Worker 启动由各族冻结 wrapper 完成。当前证据覆盖实跑生成和真实产物的队列处理。最终人工 QA、训练标签接纳、通用队列直接启动四族及 clean-room 仿真安装仍未验证。
+`integration/import_full_queue.py` 将这些真实 full 导入独立 SQLite ledger，复用正式准入、rollout 验证和后续四个阶段。四族均到达 pending archive，并重开 ledger 复核。Worker 启动由各族冻结 wrapper 完成。当前证据覆盖实跑生成和真实产物的队列处理。最终人工 QA、训练标签接纳、从公开依赖独立重建仿真环境仍未验证。
+
+## 用队列启动冻结 wrapper
+
+`integration/prepare_queue.py` 为四个代表样本生成队列 Job、合同指纹列表和 wrapper 配置。请从可信的冻结运行归档提供原始 Job、wrapper、合同证据及 wrapper SHA-256 清单（JSON 对象，键为 D1、D2、D3、D4）。归档根目录、额外 Python 搜索路径、配置输出和 ledger 可以在准备时指定。原 Job 中参与合同摘要的路径需在容器中按原路径挂载。
+
+```sh
+PYTHONPATH=runtime python integration/prepare_queue.py \
+  --frozen-root "$FROZEN_ROOT" --ledger "$RUN_ROOT/ledger" \
+  --output "$RUN_ROOT/jobs" --wrapper-hashes "$WRAPPER_HASHES" \
+  --python-path "$MESH_MODULE_DIR" --python-path "$RPCL_SUPPORT_DIR" \
+  --python-path "$ROBOCASA_SOURCE" --python-path "$ROBOSUITE_SOURCE"
+
+rpcl-run queue --ledger "$RUN_ROOT/ledger" \
+  --trusted-contracts "$RUN_ROOT/jobs/trusted.json" \
+  --launchers "$RUN_ROOT/jobs/launchers.json" \
+  "$RUN_ROOT/jobs/D1.json" "$RUN_ROOT/jobs/D2.json" \
+  "$RUN_ROOT/jobs/D3.json" "$RUN_ROOT/jobs/D4.json"
+```
+
+执行端需要 Linux EGL、已验证的 Python 3.11.11 与 MuJoCo 3.3.1、匹配源码、Torch 2.4.1+cu121、torchvision 0.19.1+cu121 和 LeRobot 0.3.3。RoboCasa 对象加载器会在模型文件旁生成临时 XML。隔离运行使用可写目录树和指向只读模型原件的符号链接。源数据、冻结合同及发布证据均从只读挂载提供。运行结果保存在独立 ledger，`PENDING_ARCHIVE` 表示五阶段处理已完成并通过摘要复核。
+
+`integration/direct_run.sh` 是本次镜像布局下的验证入口，从 checkout 的源码调用与已安装 `rpcl-run` 相同的 Python 入口。其中计算本地 wrapper 摘要的步骤依赖受控的只读归档。跨主机使用时，应从可信归档单独提供已核验摘要。镜像验证仍依赖外部运行环境和资产快照。

@@ -466,7 +466,7 @@ def pending_index(spec, done):
             'artifacts':{key:value for stage in STAGES[:-1] for key,value in done[stage].items()}}
 
 
-def execute_stage(stage, spec, directory, done, *, allow_real=False, lease=None):
+def execute_stage(stage, spec, directory, done, *, allow_real=False, lease=None, launcher=None):
     """Built-in stage handlers, with a separately released pinned family worker."""
     import os
     import subprocess
@@ -487,13 +487,20 @@ def execute_stage(stage, spec, directory, done, *, allow_real=False, lease=None)
         write_json(contract_path,spec)
         if sha256(cfg['worker'])!=cfg['worker_sha256']:
             raise ValueError('FROZEN_WORKER_CHANGED')
+        entry = cfg['worker']
+        env = dict(os.environ, MUJOCO_GL=cfg['renderer'])
+        if launcher is not None:
+            entry = launcher['path']
+            if sha256(entry) != launcher['sha256']:
+                raise ValueError('REPLAY_LAUNCHER_HASH_MISMATCH')
+            env['RPCL_REPLAY_CONFIG'] = canonical(launcher['config'])
         with (directory/'worker.log').open('xb') as stream:
             # subprocess.run kills and reaps the direct child on timeout.
             # The pinned worker must not spawn detached physics children.
-            completed = subprocess.run([sys.executable,cfg['worker'],str(contract_path),str(directory)],
+            completed = subprocess.run([sys.executable,'-B',entry,str(contract_path),str(directory)],
                                        stdout=stream,stderr=subprocess.STDOUT,check=False,
                                        timeout=cfg['timeout_seconds'],pass_fds=() if lease is None else (lease,),
-                                       env=dict(os.environ,MUJOCO_GL=cfg['renderer']))
+                                       env=env)
         if completed.returncode:
             raise RuntimeError(f'ROLLOUT_WORKER_EXIT:{completed.returncode}')
     elif stage=='telemetry':
@@ -566,7 +573,7 @@ def validate_stage(stage, spec, files, done):
             raise ValueError('PENDING_MANIFEST_BINDING')
 
 
-def advance_frozen(ledger, job, stage, *, trusted_contracts, allow_real=False, max_attempts=2):
+def advance_frozen(ledger, job, stage, *, trusted_contracts, allow_real=False, max_attempts=2, launcher=None):
     """Orchestrate one frozen stage. Archived outputs are reconciled before running."""
     if stage not in STAGES:
         raise ValueError('INVALID_STAGE')
@@ -575,6 +582,6 @@ def advance_frozen(ledger, job, stage, *, trusted_contracts, allow_real=False, m
         return paths if all(path.is_file() for path in paths.values()) else None
     return ledger.advance(job,stage,admit=lambda spec:admit_frozen(spec,trusted_contracts),
                           execute=lambda spec,directory,done,lease:execute_stage(
-                              stage,spec,directory,done,allow_real=allow_real,lease=lease),
+                              stage,spec,directory,done,allow_real=allow_real,lease=lease,launcher=launcher),
                           recover=recover,validate=lambda spec,files,done:validate_stage(
                               stage,spec,files,done),max_attempts=max_attempts)

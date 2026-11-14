@@ -10,6 +10,7 @@ from rpcl_batch_orchestrator import Ledger, STAGES, admit_frozen, advance_frozen
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=("check", "full", "queue"))
+    parser.add_argument("--launchers", type=Path, help="Reviewed per-family wrapper configuration")
     parser.add_argument("--ledger", type=Path)
     parser.add_argument("--trusted-contracts", required=True, type=Path)
     parser.add_argument("--max-attempts", type=int, choices=(1, 2), default=1)
@@ -25,6 +26,7 @@ def main():
             parser.error("use a separate local ledger outside /data and /workspace")
     trusted = frozenset(json.loads(args.trusted_contracts.read_text()))
     admit = partial(admit_frozen, trusted_contracts=trusted)
+    launchers = json.loads(args.launchers.read_text()) if args.launchers else None
     failed = False
     for file in args.jobs:
         try:
@@ -36,11 +38,16 @@ def main():
                 output = Path(spec["output"]).resolve()
                 if output == root or not output.is_relative_to(root):
                     raise ValueError("OUTPUT_OUTSIDE_LEDGER")
+                launcher = launchers[spec["family"]] if launchers is not None else None
+                if launcher is not None:
+                    # Bind the execution adapter to the durable job identity.
+                    spec["replay_launcher"] = launcher
                 ledger = Ledger(root)
                 job = ledger.register(spec, admit=admit)
                 for stage in STAGES:
                     advance_frozen(ledger, job, stage, trusted_contracts=trusted,
-                                   allow_real=True, max_attempts=args.max_attempts)
+                                   allow_real=True, max_attempts=args.max_attempts,
+                                   launcher=launcher)
                 if set(ledger.checked_completed(job)) != set(STAGES):
                     raise RuntimeError("INCOMPLETE_JOB")
                 result = {"status": "PENDING_ARCHIVE", "job": job}
