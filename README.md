@@ -43,20 +43,20 @@ rpcl-disturbance-data-construction-pipeline/
 │   └── d4-walkthrough.md              # Official demo to candidate planning, replay, and validation
 ├── runtime/
 │   ├── rpcl_generation_v2.py          # Source checks and event-window planning
-│   ├── rpcl_v2_policy.json             # Disturbance families and their eligible stages
+│   ├── rpcl_v2_policy.json            # Disturbance families and their eligible stages
 │   ├── rpcl_run.py                    # Entry point for rpcl-run check, full, and queue
-│   ├── rpcl_batch_orchestrator.py      # SQLite ledger, worker launch, and artifact stages
+│   ├── rpcl_batch_orchestrator.py     # SQLite ledger, worker launch, and artifact stages
 │   └── rpcl_validate_full.py          # Read-only validator for complete HDF5 rollouts
 ├── integration/
 │   ├── Dockerfile                     # Builds from the matched Linux EGL base image
-│   ├── environment.json              # Recorded simulator and package versions
-│   ├── prepare_queue.py              # Prepares inputs from the four frozen jobs
-│   ├── launch_wrapper.py             # Runs the selected family wrapper
-│   └── run_container.py              # Sets up mounts and starts the isolated container
-├── frozen/                           # Archived family-specific source variants
-├── provenance/                       # Runtime hashes, receipts, and validation results
+│   ├── environment.json               # Recorded simulator and package versions
+│   ├── prepare_queue.py               # Prepares inputs from the four frozen jobs
+│   ├── launch_wrapper.py              # Runs the selected family wrapper
+│   └── run_container.py               # Sets up mounts and starts the isolated container
+├── frozen/                            # Archived family-specific source variants
+├── provenance/                        # Runtime hashes, receipts, and validation results
 ├── analysis_tests/                    # HDF5 validation and ledger fixtures
-└── pyproject.toml                    # Python dependencies and CLI entry points
+└── pyproject.toml                     # Python dependencies and CLI entry points
 ```
 
 Start with the D2 walkthrough to inspect a nominal demonstration and plan an event window. The `integration/` scripts handle frozen-job replay when the required private inputs and simulator are available. See the [worked D2 example](docs/d2-walkthrough.md).
