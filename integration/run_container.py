@@ -11,7 +11,8 @@ def main():
     args = parser.parse_args()
     config = json.loads(args.config.read_text())
     output = Path(config["output"]).resolve()
-    output.mkdir(parents=True, exist_ok=False)
+    resume = config.get("resume", False)
+    output.mkdir(parents=True, exist_ok=resume)
     command = [
         "docker", "run", "--rm", "--network", "none", "--read-only",
         "--cap-drop", "ALL", "--tmpfs", "/tmp:rw,size=512m",
@@ -22,6 +23,7 @@ def main():
         "NVIDIA_DRIVER_CAPABILITIES": "compute,utility,graphics",
         "XDG_CACHE_HOME": "/tmp", "OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1",
         "WRAPPER_HASHES": "/wrapper-hashes.json",
+        "RPCL_RESUME": "1" if resume else "0",
     }.items():
         command.extend(("--env", f"{key}={value}"))
     mounts = dict(config["readonly_mounts"])
@@ -34,7 +36,7 @@ def main():
         source = Path(source).absolute()
         command.extend(("--mount", f"type=bind,src={source},dst={target},readonly"))
     models = output / "models"
-    models.mkdir()
+    models.mkdir(exist_ok=resume)
     for source, target in [(output, "/isolated"),
                            (models, "/workspace/robocasa/robocasa/models")]:
         command.extend(("--mount", f"type=bind,src={source},dst={target}"))
