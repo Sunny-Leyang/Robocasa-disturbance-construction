@@ -33,7 +33,10 @@ See the [family policy](runtime/rpcl_v2_policy.json) and the [worked D2 example]
 rpcl-disturbance-data-construction-pipeline/
 ├── README.md                          # Start here for scope, setup, and reproduction
 ├── docs/
+│   └── d1-walkthrough.md              # Official demo to candidate planning, replay, and validation
 │   └── d2-walkthrough.md              # Official demo to candidate planning, replay, and validation
+│   └── d3-walkthrough.md              # Official demo to candidate planning, replay, and validation
+│   └── d4-walkthrough.md              # Official demo to candidate planning, replay, and validation
 ├── runtime/
 │   ├── rpcl_generation_v2.py          # Source checks and event-window planning
 │   ├── rpcl_v2_policy.json             # Disturbance families and their eligible stages
