@@ -46,3 +46,5 @@ rpcl-run queue --ledger /path/to/local-work/ledger --trusted-contracts reviewed.
 启动器路径证据见 `provenance/launch-path-evidence.txt`。它将 D2 full 的启动器绑定到项目 RoboCasa、robosuite 和 mesh 搜索目录，将 D1/D3 full 的启动脚本绑定到 mesh 路径构造。D4 启动器保留既有 PYTHONPATH。记录为启动器源码证据，历史模块的实际 __file__、项目补丁的上游基准及 D4 审批合同内容仍未复建。归档转换器摘要只证明当前容器文件身份。
 
 成功路径 fixture 使用真实 SQLite 编排器和合成产物，提交五个阶段，重新打开 ledger 后复用全部阶段。真实 Worker 执行、真实队列及全量环境探针仍为 NOT_RUN。
+
+`provenance/simulator-python-sha256.json` 锁定当前容器的项目 RoboCasa、项目 robosuite 和系统 robosuite Python 源码。项目 robosuite 有 14 个同路径文件内容不同，另有 10 个项目独有文件。该清单可用于校验外部只读源码快照，覆盖范围是 Python 文件。模型资产、其他文件、原始合同与历史 Worker 加载证据需独立提供。D4 原件应挂载在只读路径，并按 v12 清单核验原件摘要。
