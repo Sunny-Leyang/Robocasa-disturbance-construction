@@ -4,6 +4,7 @@
 
 - [Overview](#overview)
 - [Project Structure](#project-structure)
+- [Production Status](docs/production-status.md)
 - [What You Can Reproduce](#what-you-can-reproduce)
 - [Installation](#installation)
 - [Download Datasets](#download-datasets)
@@ -52,6 +53,8 @@ rpcl-disturbance-data-construction-pipeline/
 ```
 
 Start with the D2 walkthrough to inspect a nominal demonstration and plan an event window. The `integration/` scripts handle frozen-job replay when the required private inputs and simulator are available. See the [worked D2 example](docs/d2-walkthrough.md).
+
+The [production status snapshot](docs/production-status.md) records completed fulls, human QA, and dataset acceptance for D1, D3, and D4.
 
 ## What You Can Reproduce
 
