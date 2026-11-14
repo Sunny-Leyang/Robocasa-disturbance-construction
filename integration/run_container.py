@@ -31,7 +31,7 @@ def main():
     if "/wrapper-hashes.json" not in mounts or "/model-input" not in mounts:
         parser.error("provide /wrapper-hashes.json and /model-input mounts")
     for target, source in mounts.items():
-        source = Path(source).resolve(strict=True)
+        source = Path(source).absolute()
         command.extend(("--mount", f"type=bind,src={source},dst={target},readonly"))
     models = output / "models"
     models.mkdir()
