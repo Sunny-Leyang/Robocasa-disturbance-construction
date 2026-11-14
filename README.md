@@ -1,8 +1,28 @@
-# RPCL disturbance analysis
+# RPCL Disturbance Data Construction Pipeline
 
-本地研究分支提供 RPCL v2 genuine full HDF5 的只读结构验证。输入为研究者已合法持有的 RPCL 产物。生成端仍处于源码与运行环境核验阶段。
+RPCL 研究机器人执行过程中何时需要验证，包括子任务是否完成、执行是否失败，以及外部扰动是否出现。本仓库负责构造 RoboCasa 扰动轨迹。它从官方 **Composite Pretrain** 示教选取一个 parent episode 和事件时刻，在仿真里执行指定干预，保留完整回放及物理证据，用于后续构造和评估监督信号。Target 不进入训练数据生产。
 
-## 安装与检查
+## D1–D4
+
+四类按被改变的实体在当前子任务中的角色区分。允许的阶段来自[冻结策略](runtime/rpcl_v2_policy.json)。
+
+| 类型 | 干预对象和时机 | 已实跑代表任务 |
+| --- | --- | --- |
+| D1 | 移动机器人即将抓取的目标物体。在 `pick` 阶段，事件根据首次夹爪接触及核验过的提前量确定。 | KettleBoiling，ep60 |
+| D2 | 移动当前放置动作的接收容器或参考物。在机器人正向该目标放置的 `place` 阶段干预。 | StoreLeftoversInBowl，ep88 |
+| D3 | 在 `place` 阶段改变任务工作区附近的独立障碍物。是否实际接触或碰撞由回放证据判定。 | SteamInMicrowave，ep20 |
+| D4 | 在 `pick` 或 `place` 阶段改变当前任务所依赖的状态，例如柜门。门状态与可见性按适用任务的冻结合同验证。 | StackBowlsCabinet，ep30 |
+
+## Pipeline
+
+1. **选源与定事件。** 核验官方注册表、episode、状态和源媒体，按 parent 固定 split。从合法 manipulation 阶段选择单一子任务内的事件。
+2. **准备并冻结 Job。** 固定 source、event、mutation、运行环境、资源预算与适用合同。保留静态检查及连续 prefix 的证据，再运行 full。
+3. **连续回放并施加干预。** 从源初态开始回放，在冻结事件处实际修改物理状态，继续执行到 episode 结束。记录 native substep、接触、状态和图像证据。每次尝试使用独立输出目录。
+4. **验证并派生产物。** 先核对完整 HDF5 和执行日志，再从 full 裁出事件窗口、生成视频和待审清单。发布前另查物理内容去重、源媒体对应、配对、人工 QA 和标签资格。
+
+目前可以在已验证的 Linux EGL 环境中，用各族冻结 wrapper 重跑四个代表样本。四个真实 full 已通过同一个正式 SQLite ledger 的产物处理流程。**从新 clone 一键生成仍有缺口**。回放脚本依赖冻结 Job、wrapper、合同和数据在历史挂载路径可读，仓库也没有提供完整仿真依赖锁。通用队列直接启动各族 wrapper 的路径仍未验证。下文给出了可独立运行的产物检查，以及现有回放验证的条件和边界。
+
+## 从已有 full 开始
 
 ```sh
 python3 -m venv .venv
@@ -26,7 +46,7 @@ shasum -a 256 -c SOURCE.sha256
 - `SOURCE.sha256` 与 `RUNTIME_RECEIPT.json` 绑定 D1 冻结源码的 18 个文件。历史脚本可能写入硬编码生产路径，请仅使用上面列出的验证命令。
 - `provenance/full-receipts.json` 记录 D2 ep88、D3 ep20、D4 ep30 的 full 返回码和冻结文件逐条哈希读回，依次为 17/17、18/18、24/24。该文件还记录容器当前的 Python 与包元数据。
 - `provenance/import-resolution.json` 记录当前容器默认及显式项目路径下的模块解析。项目版 robosuite 的 `MujocoEnv` 支持 `load_model_on_init`。系统 robosuite 1.5.2 的对应文件缺少该参数。RoboCasa、robosuite 项目源码的精确上游 commit、补丁集合及历史 Worker 实际 import 路径仍未核实。
-- `provenance/readonly-analysis.json` 记录三个已有 full 的只读结构验证结果。独立本地 Python 3.14 venv 安装了分析 wheel，入口帮助和 fixture 通过。结果支持已有产物的结构分析复现。真实仿真、生成端安装、SwanLab 接入和跨机器数值复现均为 NOT_RUN。
+- `provenance/readonly-analysis.json` 记录三个已有 full 的只读结构验证结果。独立本地 Python 3.14 venv 安装了分析 wheel，入口帮助和 fixture 通过。结果支持已有产物的结构分析复现。四族真实仿真结果见下文。独立仿真安装、SwanLab 接入和跨机器数值复现尚未验证。
 
 ## 已冻结 Job 的本地运行入口
 
@@ -39,7 +59,7 @@ rpcl-run full --ledger /path/to/local-work/ledger --trusted-contracts reviewed.j
 rpcl-run queue --ledger /path/to/local-work/ledger --trusted-contracts reviewed.json job-a.json job-b.json
 ```
 
-以上仿真命令是入口语法，真实 Job 验证为 NOT_RUN。`reviewed.json` 是已审核物理合同的指纹数组。Job 须包含与实际数据、运行源码和签核证据相符的绝对路径及摘要，且输出必须在独立 ledger 下。重定位发生在正式冻结之前。队列串行执行给定清单，逐项报告失败，并沿用原编排器的作业锁、重启对账、每阶段重试预算和独立 attempt。最后阶段是 pending archive。
+上述通用 full/queue 入口直接启动冻结 Worker 的路径尚未经过真实仿真验证。已验证的是下文的专用 wrapper 和产物导入流程。`reviewed.json` 是已审核物理合同的指纹数组。Job 须包含与实际数据、运行源码和签核证据相符的绝对路径及摘要，且输出必须在独立 ledger 下。重定位发生在正式冻结之前。队列串行执行给定清单，逐项报告失败，并沿用原编排器的作业锁、重启对账、每阶段重试预算和独立 attempt。最后阶段是 pending archive。
 
 `provenance/source-map.json` 对应 D2–D4 的必要 Python 源码，按摘要复用相同文件。不同版本存于 `frozen/`。该归档排除历史 smoke 调度器的重复拷贝和外部合同授权文件。D4 wrapper 要求保留相邻 runtime 布局。mesh 模块在 Worker 内按顶级模块名导入，所在目录需要进入模块搜索路径。转换器已从当前容器的明确路径归档。当前入口未使用 SwanLab。
 
