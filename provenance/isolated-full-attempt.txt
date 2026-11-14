@@ -21,3 +21,10 @@ Follow-up from 4fa3c83:
 - Named no-GPU dependency probe imported Torch 2.4.1+cu121, torchvision 0.19.1+cu121 and lerobot.datasets.utils with the narrow package mounts. It exited 0 with a torchvision image extension warning for missing libpng16.7f72a3c5.so.16.
 - GPU 3 was sampled at 76%, 100% and 50% utilization, holding 29952 MiB of 49140 MiB throughout. The next physics run was deferred on the shared device.
 - Exact-name docker ps -aq returned no IDs for rpcl-replay-4fa3c83 or rpcl-deps-4fa3c83.
+
+Reserved GPU 0 replay from e45ca59:
+- /tmp/rpcl-replay-ATGP26: all four workers passed dependency import, then failed at MJCFObject temporary XML creation on the read-only model mount. Container removed.
+- /tmp/rpcl-replay-RXBtbd: cp -rs staged writable directories and symbolic links to read-only model files. Ran one worker at a time with 2 CPUs and 6 GiB RAM, preserving each frozen timeout.
+- D2 ep88 event190: full HDF5 produced, frozen evidence-only validation passed, SHA-256 f89cf04ba16ec15ffbac94ad5fca634b75206e3d236de611d01d2e5a5052dfdb.
+- D1 ep60 and D3 ep20 exceeded 420 seconds. D4 ep30 exceeded 600 seconds. These are runtime budget failures; complete full and physical acceptance are unverified.
+- Exact-name check confirmed rpcl-replay-reserved-assets removed. Real SQLite queue success remains NOT_RUN; the integration driver here executes the original four wrappers serially.
