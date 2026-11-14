@@ -28,3 +28,18 @@ Reserved GPU 0 replay from e45ca59:
 - D2 ep88 event190: full HDF5 produced, frozen evidence-only validation passed, SHA-256 f89cf04ba16ec15ffbac94ad5fca634b75206e3d236de611d01d2e5a5052dfdb.
 - D1 ep60 and D3 ep20 exceeded 420 seconds. D4 ep30 exceeded 600 seconds. These are runtime budget failures; complete full and physical acceptance are unverified.
 - Exact-name check confirmed rpcl-replay-reserved-assets removed. Real SQLite queue success remains NOT_RUN; the integration driver here executes the original four wrappers serially.
+
+Four-CPU rerun from 1143ae6:
+- Original 2-CPU telemetry reached frames D1 650, D3 742, D4 897, each after its intervention. Frame counts are control-boundary records, not native substeps.
+- An initial four-CPU launch had the model destination mounted read-only. It was stopped and its container removed. Corrected attempt /tmp/rpcl-replay-klE3qX used a fresh writable asset-link tree. GPU 0, serial, 4 CPUs, 6 GiB; original timeouts.
+- D1 full PASS a853249f67eebea8591ffe22b153486047274f505729e5fd7544580f4c9bc76b
+- D3 full PASS d6dac86b3580380a68e4590e50344c52e4c393ab8aa096b44a6eae98d3daf3af
+- D4 full PASS 6e79e6d1fd36fb1043cd5cdb82d1e5d8ae830e7677d73f02a6e47e1ca2cb825c
+- Frozen evidence-only HDF5 validator passed each. D2 reused the previous real full.
+- First D2 queue import rejected the runtime policy alias at PHYSICAL_CONTRACT_IDENTITY. The verified retry removed the byte-identical lookup alias for queue admission and compared the resulting spec against the original frozen job.
+- Successful isolated ledger: /tmp/rpcl-queue-ksrrsD/ledger/jobs.sqlite3. The real validated rollout import, telemetry, window, video and pending_archive stages passed and were checked after reopening for all four.
+  D1 ce2726c753f15797baf4de6b8b963184a66487f6d7011da231562b67453377cb
+  D2 8d7ef840a054e0f1f63c44c8903057979e6e3450a9407ee649708e2eb87bfb97
+  D3 262cbec68d4130985e5399d36062da5b200e84e3ebfeaab8b3a803cdb7c95bcb
+  D4 7d0f00fff0746acfea852e071921dcd4c455924a190e6bc9c07a497dcf18d00f
+- Replay and queue containers reported CONTAINER_REMOVED. The SQLite run validates import/recovery-style handling of complete real outputs and downstream stages; simulator launches were made by the original family wrappers outside the ledger.

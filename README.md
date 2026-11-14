@@ -45,6 +45,12 @@ rpcl-run queue --ledger /path/to/local-work/ledger --trusted-contracts reviewed.
 
 启动器路径证据见 `provenance/launch-path-evidence.txt`。它将 D2 full 的启动器绑定到项目 RoboCasa、robosuite 和 mesh 搜索目录，将 D1/D3 full 的启动脚本绑定到 mesh 路径构造。D4 启动器保留既有 PYTHONPATH。记录为启动器源码证据，历史模块的实际 __file__、项目补丁的上游基准及 D4 审批合同内容仍未复建。归档转换器摘要只证明当前容器文件身份。
 
-成功路径 fixture 使用真实 SQLite 编排器和合成产物，提交五个阶段，重新打开 ledger 后复用全部阶段。真实 Worker 执行、真实队列及全量环境探针仍为 NOT_RUN。
+成功路径 fixture 使用真实 SQLite 编排器和合成产物，提交五个阶段，重新打开 ledger 后复用全部阶段。真实验证结果见下节。
 
 `provenance/simulator-python-sha256.json` 锁定当前容器的项目 RoboCasa、项目 robosuite 和系统 robosuite Python 源码。项目 robosuite 有 14 个同路径文件内容不同，另有 10 个项目独有文件。该清单可用于校验外部只读源码快照，覆盖范围是 Python 文件。模型资产、其他文件、原始合同与历史 Worker 加载证据需独立提供。D4 原件应挂载在只读路径，并按 v12 清单核验原件摘要。
+
+## 真实验证
+
+`integration/replay_frozen.py` 调用各族冻结 wrapper，在指定 Linux EGL 镜像中完成四族代表 full。运行需要可读的原路径绑定、原版运行时文件和合同，临时模型 XML 写入独立资产目录。记录中的 D2 使用 2 核配额，后续 D1、D3、D4 使用 4 核，同样保持串行和冻结时限。具体输入、结果及产物摘要见 `provenance/isolated-full-attempt.txt`。
+
+`integration/import_full_queue.py` 将这些真实 full 导入独立 SQLite ledger，复用正式准入、rollout 验证和后续四个阶段。四族均到达 pending archive，并重开 ledger 复核。Worker 启动由各族冻结 wrapper 完成。当前证据覆盖实跑生成和真实产物的队列处理。最终人工 QA、训练标签接纳、通用队列直接启动四族及 clean-room 仿真安装仍未验证。
