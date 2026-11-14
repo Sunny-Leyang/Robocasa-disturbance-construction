@@ -1,0 +1,16 @@
+/tmp/rpcl-replay-ZYQEtO/D1/KettleBoiling_ep000060_event0177/worker.log
+ModuleNotFoundError: No module named 'torch'
+/tmp/rpcl-replay-ZYQEtO/D2/StoreLeftoversInBowl_ep000088_event0190/worker.log
+ModuleNotFoundError: No module named 'torch'
+/tmp/rpcl-replay-ZYQEtO/D3/SteamInMicrowave_ep000020_event0208/worker.log
+ModuleNotFoundError: No module named 'torch'
+/tmp/rpcl-replay-ZYQEtO/D4/StackBowlsCabinet_ep000030_event0591/worker.log
+ModuleNotFoundError: No module named 'torch'
+1.6G	/opt/conda/lib/python3.11/site-packages/torch
+2.7G	/opt/conda/lib/python3.11/site-packages/nvidia
+/opt/conda/lib/python3.11/site-packages/torchvision
+/opt/conda/lib/python3.11/site-packages/torchvision-0.19.1+cu121.dist-info
+Original frozen wrappers were invoked serially with a read-only root and input mounts. All four failed before physics at LeRobot's import of torch.
+Production metadata: torch 2.4.1+cu121, torchvision 0.19.1+cu121, lerobot 0.3.3.
+A blanket site-packages/private macros bind was rejected by automatic approval review and did not execute. The narrower read-only Torch/NVIDIA-library probe used --rm. Remote SSH subsequently timed out during banner exchange before its exit could be confirmed.
+Production macros.py imports macros_private.py; the latter defines SHOW_SITES and DATASET_BASE_PATH. Explicit source roots are pinned in the jobs. The download script is not referenced in the inspected playback entry point or RPCL injection module. No numerical equivalence claim is made.
