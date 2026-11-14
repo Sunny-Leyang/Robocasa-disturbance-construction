@@ -1,0 +1,21 @@
+D1 prefix_code_v5/run_full.py 34 /workspace/data_construction/d3_mesh_anchor_adapter_20261022
+D1 prefix_code_v5/run_full.py 42 PYTHONPATH,PYTHONPATH
+D1 prefix_code_v5/run_prefix.py 197 /workspace/data_construction/d3_mesh_anchor_adapter_20261022
+D1 prefix_code_v5/run_prefix.py 203 PYTHONPATH,PYTHONPATH
+D2 code/d2_prefix_probe.py 72 /workspace/data_construction,/workspace/robocasa,/workspace/robosuite,/workspace/data_construction/d3_mesh_anchor_adapter_20261022
+D2 code/run_static_queue.py 20 PYTHONPATH,/workspace/data_construction,/workspace/robocasa,/workspace/robosuite
+D2 code/static_worker.py 23 /workspace/data_construction,/workspace/data_construction/d3_mesh_anchor_adapter_20261022,/workspace/data_construction/d1_native_contact_20261026,/workspace/robosuite,/workspace/robocasa
+D2 code/supervise_prefix.py 16 PYTHONPATH,/workspace/data_construction,/workspace/robocasa,/workspace/robosuite
+D2 full_code_v1/supervise_full.py 36 /workspace/data_construction/d3_mesh_anchor_adapter_20261022/d3_collision_mesh_geometry.py
+D2 full_code_v1/supervise_full.py 39 /workspace/data_construction/d3_mesh_anchor_adapter_20261022/d3_collision_mesh_geometry.py
+D2 full_code_v1/supervise_full.py 214 PYTHONPATH,/workspace/data_construction/d3_mesh_anchor_adapter_20261022,/workspace/data_construction,/workspace/robocasa,/workspace/robosuite
+D3 prefix_code_v1/run_full.py 34 /workspace/data_construction/d3_mesh_anchor_adapter_20261022
+D3 prefix_code_v1/run_full.py 42 PYTHONPATH,PYTHONPATH
+D3 prefix_code_v1/run_prefix.py 199 /workspace/data_construction/d3_mesh_anchor_adapter_20261022
+D3 prefix_code_v1/run_prefix.py 205 PYTHONPATH,PYTHONPATH
+D4 taskaware_code_v11/run_followup.py 251 PYTHONPATH,PYTHONPATH
+D4 taskaware_code_v12/run_followup.py 251 PYTHONPATH,PYTHONPATH
+D4 taskaware_code_v12/run_full.py 27 PYTHONPATH,PYTHONPATH
+/workspace/data_construction/robocasa_lerobot_to_rpcl.py 4e3cc7a04d30c6059325b17aa02594a313532c63bd60d6f7357e8d2fe9e3d4ea
+/workspace/robosuite/setup.py 4012caf2be41be8df4230458c70c962d50d01127c4a08bda7c385e981fd2e7fd
+/workspace/robocasa/setup.py 9bb7055c345a50c69417c9978277f82a0d782ae17cb369939a35e5faaa6a83e5

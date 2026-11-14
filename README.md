@@ -41,4 +41,8 @@ rpcl-run queue --ledger /path/to/local-work/ledger --trusted-contracts reviewed.
 
 以上仿真命令是入口语法，真实 Job 验证为 NOT_RUN。`reviewed.json` 是已审核物理合同的指纹数组。Job 须包含与实际数据、运行源码和签核证据相符的绝对路径及摘要，且输出必须在独立 ledger 下。重定位发生在正式冻结之前。队列串行执行给定清单，逐项报告失败，并沿用原编排器的作业锁、重启对账、每阶段重试预算和独立 attempt。最后阶段是 pending archive。
 
-`provenance/source-map.json` 对应 D2–D4 的必要 Python 源码，按摘要复用相同文件。不同版本存于 `frozen/`。该归档排除历史 smoke 调度器的重复拷贝和外部合同授权文件。D4 wrapper 要求保留相邻 runtime 布局。mesh 模块在 Worker 内按顶级模块名导入，所在目录需要进入模块搜索路径。转换器 `robocasa_lerobot_to_rpcl` 仍需从核实来源提供。当前入口未使用 SwanLab。
+`provenance/source-map.json` 对应 D2–D4 的必要 Python 源码，按摘要复用相同文件。不同版本存于 `frozen/`。该归档排除历史 smoke 调度器的重复拷贝和外部合同授权文件。D4 wrapper 要求保留相邻 runtime 布局。mesh 模块在 Worker 内按顶级模块名导入，所在目录需要进入模块搜索路径。转换器已从当前容器的明确路径归档。当前入口未使用 SwanLab。
+
+启动器路径证据见 `provenance/launch-path-evidence.txt`。它将 D2 full 的启动器绑定到项目 RoboCasa、robosuite 和 mesh 搜索目录，将 D1/D3 full 的启动脚本绑定到 mesh 路径构造。D4 启动器保留既有 PYTHONPATH。记录为启动器源码证据，历史模块的实际 __file__、项目补丁的上游基准及 D4 审批合同内容仍未复建。归档转换器摘要只证明当前容器文件身份。
+
+成功路径 fixture 使用真实 SQLite 编排器和合成产物，提交五个阶段，重新打开 ledger 后复用全部阶段。真实 Worker 执行、真实队列及全量环境探针仍为 NOT_RUN。
