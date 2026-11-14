@@ -3,6 +3,7 @@
 ## Table of Contents
 
 - [Overview](#overview)
+- [Worked Examples](#worked-examples)
 - [Project Structure](#project-structure)
 - [Production Status](docs/production-status.md)
 - [What You Can Reproduce](#what-you-can-reproduce)
@@ -10,7 +11,6 @@
 - [Download Datasets](#download-datasets)
 - [Quick Start](#quick-start)
 - [Usage](#usage)
-- [Worked Examples](#worked-examples)
 
 ## Overview
 
@@ -18,14 +18,18 @@ RPCL studies when a robot should verify its execution. This repository construct
 
 The source is official RoboCasa Composite Pretrain human demonstrations. Keep all variants of the same parent in the same split. The pipeline retains complete trajectories, intervention records, and derived event windows for review. Intervention time, visible onset, task failure, and Verification labels require distinct evidence. Legacy positive intervals and UNKNOWN values should not be used as onset ground truth.
 
-| Family | What changes | Eligible stage | Verified example |
-| --- | --- | --- | --- |
-| D1 | The object the robot is about to grasp | Pick, before certified first contact | KettleBoiling, episode 60 |
-| D2 | The receptacle or reference object for the current placement | Place | StoreLeftoversInBowl, episode 88 |
-| D3 | An independent obstacle near the task workspace | Place | SteamInMicrowave, episode 20 |
-| D4 | A task prerequisite, such as the state of a cabinet door | Pick or place, subject to a task-specific contract | StackBowlsCabinet, episode 30 |
+## Worked Examples
 
-See the [family policy](runtime/rpcl_v2_policy.json) and the [worked D2 example](docs/d2-walkthrough.md).
+Start with the RoboCasa download and event-window commands for your family. At the archive step, obtain the frozen job, reviewed evidence, wrapper, and matched Linux EGL runtime and model assets.
+
+| Family and intervention | Verified example | Reproduction commands | Where private archive access starts |
+| --- | --- | --- | --- |
+| D1 moves the grasp target before certified first contact during pick. | KettleBoiling, episode 60, transition 177 | [Download](docs/d1-walkthrough.md#1-download-the-official-parent) · [Check window](docs/d1-walkthrough.md#2-check-the-event-window) · [Replay and validate](docs/d1-walkthrough.md#3-replay-and-verify-the-full) | Native-contact certification. Obtain the certificate that binds the target, first contact, lead margin, and source state. |
+| D2 moves the receptacle or reference object during place. | StoreLeftoversInBowl, episode 88, transition 190 | [Download](docs/d2-walkthrough.md#1-download-and-inspect-the-nominal-parent) · [Check window](docs/d2-walkthrough.md#2-check-the-event-window) · [Replay and validate](docs/d2-walkthrough.md#4-replay-and-verify-the-frozen-example) | Pose approval and job freezing. Obtain the reviewed bowl pose and its static and prefix evidence. |
+| D3 moves an independent obstacle near the placement workspace. | SteamInMicrowave, episode 20, transition 208 | [Download](docs/d3-walkthrough.md#1-download-the-official-parent) · [Check window](docs/d3-walkthrough.md#2-check-the-event-window) · [Replay and validate](docs/d3-walkthrough.md#3-replay-and-verify-the-full) | Physical candidate certification. Obtain the frozen obstacle pose, geometry and support evidence, and matched mesh adapter. |
+| D4 changes a task prerequisite during pick or place. The example changes a cabinet door during place. | StackBowlsCabinet, episode 30, transition 591 | [Download](docs/d4-walkthrough.md#1-download-the-official-parent) · [Check window](docs/d4-walkthrough.md#2-check-the-event-window) · [Replay and validate](docs/d4-walkthrough.md#3-replay-and-verify-the-full) | Task-specific certification. Obtain the frozen door mutation, fidelity and local visibility contracts, and scoped execution authorization. |
+
+See the [family policy](runtime/rpcl_v2_policy.json) for eligible stages.
 
 ## Project Structure
 
@@ -33,9 +37,9 @@ See the [family policy](runtime/rpcl_v2_policy.json) and the [worked D2 example]
 rpcl-disturbance-data-construction-pipeline/
 ├── README.md                          # Start here for scope, setup, and reproduction
 ├── docs/
-│   └── d1-walkthrough.md              # Official demo to candidate planning, replay, and validation
-│   └── d2-walkthrough.md              # Official demo to candidate planning, replay, and validation
-│   └── d3-walkthrough.md              # Official demo to candidate planning, replay, and validation
+│   ├── d1-walkthrough.md              # Official demo to candidate planning, replay, and validation
+│   ├── d2-walkthrough.md              # Official demo to candidate planning, replay, and validation
+│   ├── d3-walkthrough.md              # Official demo to candidate planning, replay, and validation
 │   └── d4-walkthrough.md              # Official demo to candidate planning, replay, and validation
 ├── runtime/
 │   ├── rpcl_generation_v2.py          # Source checks and event-window planning
@@ -145,10 +149,3 @@ For the pinned example, expect transition `190`, stage `place`, subtask `PickPla
 `PENDING_ARCHIVE` means the queue completed its engineering stages. Human QA and training-label eligibility are separate review decisions. The [worked D2 example](docs/d2-walkthrough.md) explains how to prepare the private inputs and run the queue.
 
 This repository is currently a private project archive. Any future public release requires a separate decision about which assets and evidence can be shared.
-
-## Worked Examples
-
-- [D1](docs/d1-walkthrough.md) uses KettleBoiling, episode 60, at transition 177.
-- [D2](docs/d2-walkthrough.md) uses StoreLeftoversInBowl, episode 88, at transition 190.
-- [D3](docs/d3-walkthrough.md) uses SteamInMicrowave, episode 20, at transition 208.
-- [D4](docs/d4-walkthrough.md) uses StackBowlsCabinet, episode 30, at transition 591.
