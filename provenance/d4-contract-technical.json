@@ -1,0 +1,73 @@
+{
+  "D4_TASK_AWARE_SOURCE_FIDELITY_1_1_PROPOSED.json": {
+    "source_sha256": "70097ef028568ed8f9fcbaa4932513513139470cde93fb75d2b9445c473d42e6",
+    "technical_fields": {
+      "schema": "rpcl-d4-task-aware-source-fidelity/1.1-draft",
+      "status": "PROPOSED_FOR_RESEARCH_LEAD_APPROVAL",
+      "official_predicate_sources": {
+        "robocasa_object_utils_sha256": "3a7ddb8ba503c5f397baa1513b7b5f370c3c3b2a6a67fa723e83c9472c58af4a",
+        "robosuite_manipulation_env_sha256": "9d3f36ac71a3c948bd238a60eda591d6d6ab176fe09dd0b38d4d8fb6b94013a5",
+        "stack_bowls_cabinet_task_sha256": "a4ed5e55969e6028166ae18cb7dd7ecc8101a02448fdd2a1a55c22e331d53e26"
+      },
+      "grasp_v1_1": {
+        "event_boundaries": "At both E-1 and E, official RoboCasa check_obj_grasped(env, bowl2) must be true: contact between bowl2 and the actual right-gripper contact geoms, plus both official finger-joint positions <0.035 m. The existing gripper_obj_far(bowl2) must be false at E (official 0.25 m proximity threshold).",
+        "relative_motion": "Across the single official native action interval E-1->E, hand and bowl2 displacement vectors must have positive dot product, and the norm of the change in bowl2-minus-hand world position must not exceed the hand displacement norm. Both displacement vectors and their cosine are recorded. Zero hand motion with nonzero relative slip fails.",
+        "native_contact": "For the actual replay, every native substep of E-1->E must contain at least one active positive-normal-force bowl2 contact with a geom from the official right-gripper contact-geom set. Raw geom IDs/names, signed distance, force, native time, source/model/Worker hashes and execution binding must be retained. Missing sampling is UNKNOWN and fails. Two fingerpads are not required; which gripper geom carried contact is reported.",
+        "interpretation": "This checks physically supported grasp and co-motion; it is not a claim that one-sided contact always means secure grasp. It also does not infer source-collection substep history that was never stored."
+      },
+      "retained_task_and_safety_gates": [
+        "bowl1 passes official upright predicate: absolute roll and pitch each <15 degrees",
+        "bowl1 has an official bowl2 receptacle relation or cabinet support relation; bowl1 support contact is continuous through the actual preceding native interval",
+        "official StackBowlsCabinet task not already complete; actual accessed door remains open and task-relevant",
+        "verified official Composite source pin, action/state/model SHA, native cadence and exact source clock",
+        "legal Place event and exact one-subtask half-open event window",
+        "online 65-pose actual-state door sweep conservative clearance >=0.025 m and no novel penetration below -0.001 m",
+        "approved local ROI online gate, dynamic safety, genuine full continuity, artifact SHA and pending human QA"
+      ],
+      "legacy_full_state_l2": {
+        "threshold": 0.09,
+        "treatment": "record full value and original PASS/FAIL unchanged; only a separately approved isolated task-aware release may treat it as diagnostic rather than the active source-fidelity admission gate"
+      },
+      "candidate_assessment_rule": "The same predicates and geometric inequalities apply to ep27, ep31 and ep32; offline E-1/E static recomputation is screening evidence only. No candidate is full-ready until all actual native-substep and reached-state online gates pass under a separately approved and frozen 1.1 release."
+    }
+  },
+  "LOCAL_ROI_CONTRACT_APPROVED.json": {
+    "source_sha256": "3c32e3b09db3828a1e7a22d89b204733bb842cff153d8ca5483e03a936abbfd2",
+    "technical_fields": {
+      "schema": "rpcl-d4-local-observability/1.0",
+      "status": "USER_RESEARCH_PROTOCOL_APPROVED",
+      "official_camera": "robot0_agentview_right",
+      "image_width_px": 640,
+      "image_height_px": 368,
+      "region": {
+        "object_identity": "native MuJoCo door-body descendant visual geom IDs, checked against the original validator's before and after pixel counts and bounding boxes",
+        "image_inset_px": 16,
+        "padding_px": 16,
+        "construction": "axis-aligned union bbox of door masks within the inset image; clamp padded bbox to the inset image",
+        "must_contain": "door panel/handle silhouette and its changed opening region, with camera and all non-door state held fixed"
+      },
+      "static_pair_thresholds": {
+        "door_pixels_each_state_min": 512,
+        "door_mask_xor_pixels_min": 1024,
+        "door_mask_loss_pixels_min": 256,
+        "door_mask_gain_pixels_min": 256,
+        "door_mask_xor_fraction_of_union_min": 0.25,
+        "door_centroid_motion_px_min": 12,
+        "rgb_changed_pixels_min": 1024,
+        "rgb_channel_abs_delta_threshold": 20,
+        "self_comparison_must_fail": true
+      },
+      "retained_gates": [
+        "official Composite source and hash pins",
+        "actual accessed door and legal Pick/Place subtask",
+        "one-subtask event window",
+        "65-pose full mesh sweep conservative clearance at least 0.025m",
+        "no new penetration",
+        "continuous F0-to-event prefix and unchanged source-state L2 at most 0.09",
+        "online actual-state sweep and localized observability recheck",
+        "native cadence, physical continuity, dynamic safety and genuine full integrity",
+        "independent human physical QA"
+      ]
+    }
+  }
+}

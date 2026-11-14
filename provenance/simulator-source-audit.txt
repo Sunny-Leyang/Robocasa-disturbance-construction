@@ -1,0 +1,14 @@
+robocasa git_metadata False
+installed 1.0.1 /workspace/robocasa
+robosuite git_metadata False
+installed 1.5.2 /opt/conda/lib/python3.11/site-packages
+D4_TASK_AWARE_SOURCE_FIDELITY_1_1_PROPOSED.json bytes 3647 sha256 70097ef028568ed8f9fcbaa4932513513139470cde93fb75d2b9445c473d42e6 match True keys schema,status,scope,revision_reason,official_predicate_sources,grasp_v1_1,retained_task_and_safety_gates,legacy_full_state_l2,candidate_assessment_rule,not_pi_ground_truth
+AUTHORIZATION_PROVENANCE.json bytes 977 sha256 5563dc2713c8b1d5743c8dd227aa86dfb3d3cf4b1977cf3cefacb4edf928898d match True keys schema,status,authority,evidence,contract_sha256,scope,not_an_independent_qa_receipt,research_lead_identity_claim,cryptographic_signature
+LOCAL_ROI_CONTRACT_APPROVED.json bytes 2103 sha256 3c32e3b09db3828a1e7a22d89b204733bb842cff153d8ca5483e03a936abbfd2 match True keys schema,status,scope,official_camera,image_width_px,image_height_px,region,static_pair_thresholds,retained_gates,not_a_substitute_for,approval_provenance
+3a7ddb8ba503c5f397baa1513b7b5f370c3c3b2a6a67fa723e83c9472c58af4a  /workspace/robocasa/robocasa/utils/object_utils.py
+a4ed5e55969e6028166ae18cb7dd7ecc8101a02448fdd2a1a55c22e331d53e26  /workspace/robocasa/robocasa/environments/kitchen/composite/organizing_dishes_and_containers/stack_bowls_cabinet.py
+9d3f36ac71a3c948bd238a60eda591d6d6ab176fe09dd0b38d4d8fb6b94013a5  /workspace/robosuite/robosuite/environments/manipulation/manipulation_env.py
+/workspace/robosuite/setup.py:40:    url="https://github.com/ARISE-Initiative/robosuite",
+/workspace/robosuite/setup.py:42:    version="1.5.2",
+/workspace/robocasa/setup.py:42:    url="https://github.com/robocasa/robocasa",
+/workspace/robocasa/setup.py:44:    version="1.0.1",
