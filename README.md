@@ -121,3 +121,27 @@ python3 integration/run_container.py /path/to/replay-config.json
 配置包含 `image`（如 `rpcl-egl:local`）、`gpu`（预约设备编号）、`output`（未使用的宿主目录）与 `readonly_mounts`（容器绝对路径到宿主输入的映射）。挂载模型原件到 `/model-input`，再挂载可信的四族 wrapper 摘要 JSON 到 `/wrapper-hashes.json`。将 Job 间接引用的官方数据、运行时、合同和发布证据按冻结文件记录的容器路径挂载。宿主源目录可以改变。将 checkout 的 `runtime/` 挂载为 `/workspace/data_construction`，并提供版本锁要求的 Torch 与 torchvision 安装快照。输出目录和可写模型目录由启动器创建，容器使用 `--rm`。
 
 本次从 Git bundle 干净 clone，离线构建并安装 wheel。首次运行四族均生成 full，安装包缺少 Verification 校验模块导致阶段提交失败。补齐模块并从另一个干净 clone 重建镜像后，在同一份配置加入 `"resume": true`，用 `run_container.py` 重新启动队列。四族均达到 `PENDING_ARCHIVE`，队列退出码为 0。详见 [clean-clone-queue.json](provenance/clean-clone-queue.json)。
+
+### 离线移植
+
+离线包包含 `image.tar.gz`（已安装 RPCL wheel 的 Linux amd64 EGL 镜像）和 `torch.tar.gz`（Torch、torchvision、torchgen 和相应 NVIDIA 动态库）。这套交付格式要求维护者通过私有渠道提供两个归档及 `SHA256SUMS`。当前共享主机的 Docker 临时卷空间不足以安全导出镜像，镜像归档尚未生成。归档不进入 Git。收到完整归档后在 Linux 主机运行：
+
+```sh
+cd "$RPCL_BUNDLE"
+sha256sum -c SHA256SUMS
+gzip -dc image.tar.gz | docker load
+mkdir torch-deps
+tar -xzf torch.tar.gz -C torch-deps
+docker image inspect rpcl-egl-clean-fixed --format '{{.Id}}'
+```
+
+镜像 ID 应为 `sha256:8cc1c3a98e02d9d421c70063014cd3b6d89951179f94e223984a8faed6af37ba`。配置的 `image` 设为 `rpcl-egl-clean-fixed`。把 `torch-deps/` 中每个归档条目单独只读挂到 `/opt/conda/lib/python3.11/site-packages/<同名条目>`。镜像内容由镜像 ID 固定，外挂依赖由归档 SHA-256 固定。
+
+- **官方源数据。** 按 RoboCasa 官方文档获取四个代表任务的 Composite Pretrain 人类示教。保留冻结 Job 指定版本的 episode、Parquet、重放 extras 和源视频。Job 的来源校验仍须通过。相同任务名可能对应多个版本或 split。 [官方数据下载](https://robocasa.ai/docs/build/html/datasets/using_datasets.html)
+- **模型和 RPCL 私有输入。** 官方厨房资产的安装方式见官方文档。已验证的模型树、项目源码衍生件、四族原始 Job 与 wrapper、注册绑定、候选和 prefix 证据、D4 原始合同，以及可信 wrapper 摘要清单，由有权访问项目归档的维护者通过只读快照提供。冻结 Job 引用的所有文件需按其原容器路径挂载。 [官方模型安装](https://robocasa.ai/docs/introduction/installation.html)
+
+从干净 clone 将已获取的输入写为 `replay-config.json`，选一个全新 `output`，运行 `python3 integration/run_container.py replay-config.json`。四个 Job 均达到 `PENDING_ARCHIVE` 且程序退出 0 时，代表队列验证完成。
+
+修复后的镜像已从全新 clone、空 ledger、`resume=false` 一次完成 D1–D4。四族各有一次 rollout，五阶段产物均经过独立 SHA-256 读回。[空 ledger 验证记录](provenance/fresh-ledger-queue.json)
+
+[依赖文件清单](provenance/torch-files.sha256) 可在解压后的 `torch-deps/` 内用 `sha256sum -c /path/to/torch-files.sha256` 校验实际安装文件。归档传输与镜像导入仍需保留归档级校验记录。
