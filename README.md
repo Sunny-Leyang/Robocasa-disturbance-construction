@@ -2,6 +2,12 @@
 
 RPCL 研究机器人执行过程中何时需要验证，包括子任务是否完成、执行是否失败，以及外部扰动是否出现。本仓库负责构造 RoboCasa 扰动轨迹。它从官方 **Composite Pretrain** 示教选取一个 parent episode 和事件时刻，在仿真里执行指定干预，保留完整回放及物理证据，用于后续构造和评估监督信号。Target 不进入训练数据生产。
 
+## 数据集用来回答什么问题
+
+RPCL 的 Verification Head 用连续观察判断机器人何时应该检查执行进展。正常完成子任务、执行失败、外部干预都可能触发检查，但三类事件需要各自的时间标注和独立评估。这里构造的是第三类。例如，D2 在放置动作中移动原本要接住物体的碗。对照是同一官方 parent 的正常执行。这样的配对让研究者检查模型是否响应任务相关变化，以及它是否会对正常动作或无关背景变化误报。
+
+每个样本保留完整轨迹及可追溯的观察、动作、模拟状态和干预证据。常用输入是 9 帧对应 8 个 transition，只取同一有效子任务内的窗口。注入时刻、物理影响和相机中首次可见的变化分别记录。它们服务于不同的评估问题。失败和训练标签需要各自的证据与审核。原有生成器的固定正区间不应直接用于 onset 监督，UNKNOWN 保持未知。
+
 ## D1–D4
 
 四类按被改变的实体在当前子任务中的角色区分。允许的阶段来自[冻结策略](runtime/rpcl_v2_policy.json)。
@@ -96,3 +102,22 @@ rpcl-run queue --ledger "$RUN_ROOT/ledger" \
 执行端需要 Linux EGL、已验证的 Python 3.11.11 与 MuJoCo 3.3.1、匹配源码、Torch 2.4.1+cu121、torchvision 0.19.1+cu121 和 LeRobot 0.3.3。RoboCasa 对象加载器会在模型文件旁生成临时 XML。隔离运行使用可写目录树和指向只读模型原件的符号链接。源数据、冻结合同及发布证据均从只读挂载提供。运行结果保存在独立 ledger，`PENDING_ARCHIVE` 表示五阶段处理已完成并通过摘要复核。
 
 `integration/direct_run.sh` 是本次镜像布局下的验证入口，从 checkout 的源码调用与已安装 `rpcl-run` 相同的 Python 入口。其中计算本地 wrapper 摘要的步骤依赖受控的只读归档。跨主机使用时，应从可信归档单独提供已核验摘要。镜像验证仍依赖外部运行环境和资产快照。
+
+
+## 从干净 clone 构建并运行 EGL 镜像
+
+需要 Linux、Docker、NVIDIA Container Toolkit、已分配的 GPU，以及能提供归档基底的本地镜像库。按 [environment.json](integration/environment.json) 核对基础镜像 ID 和已观察的直接依赖版本。镜像基底必须由项目归档提供。Dockerfile 从该基底离线构建并安装本仓库。Torch、torchvision 和对应动态库可以使用匹配的只读依赖快照。完整上游环境尚未从公开依赖重建。
+
+```sh
+git clone --branch release/rpcl-analysis <private-repo-url>
+cd rpcl-disturbance-data-construction-pipeline
+docker image inspect rpcl-egl-archive:f84915ef --format '{{.Id}}'
+DOCKER_BUILDKIT=0 docker build --network none \
+  --build-arg BASE_IMAGE=rpcl-egl-archive:f84915ef \
+  -t rpcl-egl:local -f integration/Dockerfile .
+python3 integration/run_container.py /path/to/replay-config.json
+```
+
+配置包含 `image`（如 `rpcl-egl:local`）、`gpu`（预约设备编号）、`output`（未使用的宿主目录）与 `readonly_mounts`（容器绝对路径到宿主输入的映射）。挂载模型原件到 `/model-input`，再挂载可信的四族 wrapper 摘要 JSON 到 `/wrapper-hashes.json`。将 Job 间接引用的官方数据、运行时、合同和发布证据按冻结文件记录的容器路径挂载。宿主源目录可以改变。将 checkout 的 `runtime/` 挂载为 `/workspace/data_construction`，并提供版本锁要求的 Torch 与 torchvision 安装快照。输出目录和可写模型目录由启动器创建，容器使用 `--rm`。
+
+本次从 Git bundle 干净 clone，离线构建并安装 wheel。首次运行四族均生成 full，安装包缺少 Verification 校验模块导致阶段提交失败。补齐模块并从另一个干净 clone 重建镜像后，在同一份配置加入 `"resume": true`，用 `run_container.py` 重新启动队列。四族均达到 `PENDING_ARCHIVE`，队列退出码为 0。详见 [clean-clone-queue.json](provenance/clean-clone-queue.json)。

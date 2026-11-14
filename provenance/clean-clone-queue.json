@@ -1,0 +1,16 @@
+{
+  "generation_checkout": "659972a",
+  "recovery_checkout": "60456e9",
+  "base_image_id": "sha256:f84915ef9c7f1696e2a35b4da97e90e06572ac7a935f22e502c5a9fa8e4aa61a",
+  "recovery_image_id": "sha256:8cc1c3a98e02d9d421c70063014cd3b6d89951179f94e223984a8faed6af37ba",
+  "ledger": "/tmp/rpcl-clean-m6FT6L/results-v2/ledger/jobs.sqlite3",
+  "first_run_failure": "No module named 'rpcl_verification_tail'",
+  "recovery_exit_code": 0,
+  "status": "PENDING_ARCHIVE",
+  "jobs": {
+    "D1": "519228f180e637fe53f53c959e3e7d5d85ab86b021bb907d130fb7f837aed0ec",
+    "D2": "bde2f606a4859dd0b64fdab3fe0b5a106187bde61e7197f5ec5bbf766c1b301c",
+    "D3": "e5a8ee20cb328d2129796b9e64efd3b43faf19b5651db7bbb6feeb057b5f3ccc",
+    "D4": "741c0a8c258ce1f450b7c8e60c456fa870bbe42a219675c07aeda2b8fc786dd1"
+  }
+}
