@@ -5,7 +5,10 @@
 - [Overview](#overview)
 - [Project Structure](#project-structure)
 - [What You Can Reproduce](#what-you-can-reproduce)
-- [Installation and Quick Start](#installation-and-quick-start)
+- [Installation](#installation)
+- [Download Datasets](#download-datasets)
+- [Quick Start](#quick-start)
+- [Usage](#usage)
 - [Worked D2 Example](docs/d2-walkthrough.md)
 
 ## Overview
@@ -60,7 +63,7 @@ Start with the D2 walkthrough to inspect a nominal demonstration and plan an eve
 
 A fresh checkout and empty ledger completed all four frozen jobs in one pass on the matched Linux EGL environment. The result covers approved example replay and artifact processing through `PENDING_ARCHIVE`. Automatic candidate certification from a newly downloaded demonstration and installation using only public inputs remain open. See the [empty-ledger verification](provenance/fresh-ledger-queue.json).
 
-## Installation and Quick Start
+## Installation
 
 ```sh
 python3 -m venv .venv
@@ -70,4 +73,69 @@ python -m unittest discover -s analysis_tests
 rpcl-validate-full --help
 ```
 
-Read the [D2 walkthrough](docs/d2-walkthrough.md) for acquisition, construction, verification, and the private inputs required for the complete run. This repository is currently an internal archive. Any future public release needs a separate decision about which assets and evidence can be shared.
+## Download Datasets
+
+In your RoboCasa environment, download **StoreLeftoversInBowl** and resolve its official **Composite Pretrain human** dataset path. The task filter can retrieve other splits as well. Use only the Pretrain human path printed by the registry. See the [official RoboCasa dataset guide](https://robocasa.ai/docs/build/html/datasets/using_datasets.html).
+
+```sh
+python -m robocasa.scripts.download_datasets --tasks StoreLeftoversInBowl
+python - <<'PYCODE'
+from robocasa.utils.dataset_registry import get_ds_meta
+
+print(get_ds_meta(task="StoreLeftoversInBowl", split="pretrain", source="human")["path"])
+PYCODE
+```
+
+The recorded example uses episode 88 from version directory `20250804`. A different version can change the annotations or timing. Use the matching version to compare against the recorded plan.
+
+## Quick Start
+
+From this checkout, activate the analysis environment created in [Installation](#installation). Replace the placeholder with the LeRobot directory printed above. The command finds episode 88, checks the official annotations, and prints the D2 plan as JSON.
+
+```sh
+. .venv/bin/activate
+SOURCE="/absolute/path/to/StoreLeftoversInBowl/20250804/lerobot"
+python - "$SOURCE" <<'PYCODE'
+import json
+import sys
+from pathlib import Path
+
+import pandas as pd
+from rpcl_generation_v2 import annotations, plan_candidate
+
+source = Path(sys.argv[1])
+matches = list((source / "data").rglob("episode_000088.parquet"))
+if len(matches) != 1:
+    raise SystemExit(f"Expected one episode 88 parquet file, found {len(matches)}")
+
+rows = pd.read_parquet(matches[0])
+required = {
+    "episode_index", "subtask_idx",
+    "annotation.human.subtask_stage", "annotation.human.subtask_name",
+}
+missing = required - set(rows.columns)
+if missing:
+    raise SystemExit(f"Missing official annotation columns: {', '.join(sorted(missing))}")
+if set(rows["episode_index"]) != {88}:
+    raise SystemExit("Expected episode 88")
+
+stages, names, subtasks = annotations(source, rows)
+plan = plan_candidate("reference_or_receptacle_changed", stages, names, subtasks, 190)
+print(json.dumps(plan, indent=2))
+PYCODE
+```
+
+For the pinned example, expect transition `190`, stage `place`, subtask `PickPlaceCounterToCounter`, and event frames `[182, 199)`. The output checks temporal eligibility for this event. Physical pose approval and replay require further evidence. See the [recorded D2 plan](provenance/readonly-analysis.json).
+
+## Usage
+
+| Task | Required inputs | Result |
+| --- | --- | --- |
+| Inspect the parent and check the D2 event window | Official episode Parquet and annotations, including the task vocabulary in `meta/tasks.jsonl` | A JSON plan with the event, official stage, and window bounds |
+| Construct and freeze the exact D2 intervention | **Private archive access starts here** for the reviewed bowl pose, source catalog, static and prefix evidence, and frozen job | A reviewed job binding the source, mutation, contract, and execution budget |
+| Replay the frozen job | Frozen inputs and wrapper, matching Linux EGL runtime and model assets | A full HDF5 rollout, execution journal, telemetry, event-window HDF5 and mapping, MP4, and a pending review manifest recorded in the SQLite ledger |
+| Recheck an existing full | An RPCL full HDF5 and the analysis installation | A read-only structural check via `rpcl-validate-full --evidence-only "$FULL"` |
+
+`PENDING_ARCHIVE` means the queue completed its engineering stages. Human QA and training-label eligibility are separate review decisions. The [worked D2 example](docs/d2-walkthrough.md) explains how to prepare the private inputs and run the queue.
+
+This repository is currently a private project archive. Any future public release requires a separate decision about which assets and evidence can be shared.
