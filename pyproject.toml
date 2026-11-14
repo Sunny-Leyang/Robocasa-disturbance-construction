@@ -8,9 +8,14 @@ version = "0.1.0"
 requires-python = ">=3.11"
 dependencies = ["numpy<3", "h5py<4"]
 
+[project.optional-dependencies]
+runner = ["pandas", "pyarrow", "imageio", "imageio-ffmpeg"]
+
 [project.scripts]
+rpcl-check-env = "rpcl_check_env:main"
+rpcl-run = "rpcl_run:main"
 rpcl-validate-full = "rpcl_validate_full:main"
 
 [tool.setuptools]
 package-dir = {"" = "runtime"}
-py-modules = ["rpcl_validate_full", "rpcl_v2_artifacts", "rpcl_generation_v2"]
+py-modules = ["rpcl_validate_full", "rpcl_v2_artifacts", "rpcl_generation_v2", "rpcl_run", "rpcl_check_env", "rpcl_batch_orchestrator", "rpcl_phase_b", "rpcl_runtime_evidence", "rpcl_pi", "rpcl_native_cadence", "d3_streaming_io"]

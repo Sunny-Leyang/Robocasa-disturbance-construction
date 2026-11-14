@@ -27,3 +27,18 @@ shasum -a 256 -c SOURCE.sha256
 - `provenance/full-receipts.json` 记录 D2 ep88、D3 ep20、D4 ep30 的 full 返回码和冻结文件逐条哈希读回，依次为 17/17、18/18、24/24。该文件还记录容器当前的 Python 与包元数据。
 - `provenance/import-resolution.json` 记录当前容器默认及显式项目路径下的模块解析。项目版 robosuite 的 `MujocoEnv` 支持 `load_model_on_init`。系统 robosuite 1.5.2 的对应文件缺少该参数。RoboCasa、robosuite 项目源码的精确上游 commit、补丁集合及历史 Worker 实际 import 路径仍未核实。
 - `provenance/readonly-analysis.json` 记录三个已有 full 的只读结构验证结果。独立本地 Python 3.14 venv 安装了分析 wheel，入口帮助和 fixture 通过。结果支持已有产物的结构分析复现。真实仿真、生成端安装、SwanLab 接入和跨机器数值复现均为 NOT_RUN。
+
+## 已冻结 Job 的本地运行入口
+
+在 Linux 隔离环境安装编排依赖用 `python -m pip install '.[runner]'`。仿真 Worker 另外需要匹配的 RoboCasa 与项目 robosuite、MuJoCo、EGL、FFmpeg、模型和官方数据。当前未提供完整已核验的仿真安装锁。使用 `PYTHONPATH` 显式提供 Worker 版本、mesh 模块目录和转换器目录，运行探针核对解析来源。探针不创建模型，目录检查只验证访问权限。
+
+```sh
+MUJOCO_GL=egl rpcl-check-env --assets /path/to/models --output-parent /path/to/local-work
+rpcl-run check --trusted-contracts reviewed.json job.json
+rpcl-run full --ledger /path/to/local-work/ledger --trusted-contracts reviewed.json job.json
+rpcl-run queue --ledger /path/to/local-work/ledger --trusted-contracts reviewed.json job-a.json job-b.json
+```
+
+以上仿真命令是入口语法，真实 Job 验证为 NOT_RUN。`reviewed.json` 是已审核物理合同的指纹数组。Job 须包含与实际数据、运行源码和签核证据相符的绝对路径及摘要，且输出必须在独立 ledger 下。重定位发生在正式冻结之前。队列串行执行给定清单，逐项报告失败，并沿用原编排器的作业锁、重启对账、每阶段重试预算和独立 attempt。最后阶段是 pending archive。
+
+`provenance/source-map.json` 对应 D2–D4 的必要 Python 源码，按摘要复用相同文件。不同版本存于 `frozen/`。该归档排除历史 smoke 调度器的重复拷贝和外部合同授权文件。D4 wrapper 要求保留相邻 runtime 布局。mesh 模块在 Worker 内按顶级模块名导入，所在目录需要进入模块搜索路径。转换器 `robocasa_lerobot_to_rpcl` 仍需从核实来源提供。当前入口未使用 SwanLab。
