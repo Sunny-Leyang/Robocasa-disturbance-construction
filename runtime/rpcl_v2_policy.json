@@ -1,0 +1,119 @@
+{
+  "version": "rpcl-disturbance-generation-v2",
+  "allowed_stages": {
+    "D1": [
+      "pick"
+    ],
+    "D2": [
+      "place"
+    ],
+    "D3": [
+      "place"
+    ],
+    "D4": [
+      "pick",
+      "place"
+    ]
+  },
+  "stage_policy_rationale": {
+    "D1": "native first target-gripper touch minus certified margin within pick",
+    "D2": "relocate reference or receptacle during active placement toward it",
+    "D3": "preserve workspace-adjacent obstruction semantics during active place; no future-collision claim",
+    "D4": "violate task prerequisite during active pick/place; task-specific predicate still requires physical QA"
+  },
+  "window": {
+    "pre_transitions": 8,
+    "post_transitions": 8,
+    "K": 8,
+    "stride": 16,
+    "positive_windows_per_segment": 1
+  },
+  "labels": {
+    "policy": "preserve_existing_generator_interval",
+    "physical_presence": "separate_evidence_unknown_by_default",
+    "negative_duration_4": "BLOCKED_REFERENCE_DISCREPANCY"
+  },
+  "retention": {
+    "genuine_full_hdf5_required": true,
+    "automatic_deletion": false
+  },
+  "runtime_pilot": "AUTHORIZED",
+  "isolated_release": {
+    "family": "D1",
+    "episode": 60,
+    "event": 177,
+    "source_pin": {
+      "root": "/data/robocasa/v1.0/pretrain/composite/KettleBoiling/20250725/lerobot",
+      "episode_index": 60,
+      "domain": "pretrain",
+      "kind": "composite",
+      "task": "KettleBoiling",
+      "official_registry_path": "v1.0/pretrain/composite/KettleBoiling/20250725",
+      "parquet": "data/chunk-000/episode_000060.parquet",
+      "files": {
+        "extras/dataset_meta.json": "d2aae92e4c0cbb5f0cc9ead761c0fe802b31bf8c58b180d4b3ee6bb7035ca681",
+        "meta/info.json": "5686ea59c726dd6484bca202a61099ed67fd50c888576270977b13a7bcb80f50",
+        "meta/tasks.jsonl": "8e3b686b66ab0f33a6db299d04417378b5331d4efea52bbee2d46ece7cf521b8",
+        "meta/episodes.jsonl": "f599904ddd6b3ca7c92b5bdb8ab72743a5f442b71f5febd8f7fe42c5704d6871",
+        "data/chunk-000/episode_000060.parquet": "2c6ec78bddc27074412ecf5700ac3202e0481766a8438e0d2a172739a4501cc8",
+        "extras/episode_000060/ep_meta.json": "759ae0132eac6083c123fca697008255081534a24b3cd588c9656f2a2f4341f4",
+        "extras/episode_000060/states.npz": "83e44781cd677d9968510eb1507ca613035ae32a33e598bbff5fdd450d42185c",
+        "extras/episode_000060/model.xml.gz": "4e7d0fcc883d94704c69d730ab8b181db6fa1655cbb2638a8e63d71493630462"
+      },
+      "episode_metadata": {
+        "episode_index": 60,
+        "length": 726,
+        "tasks": [
+          "Pick the kettle from the counter and place it on a stove burner. Then turn the burner on."
+        ]
+      },
+      "task_definition_path": "/workspace/robocasa/robocasa/environments/kitchen/composite/brewing/kettle_boiling.py",
+      "task_definition_sha256": "6228990988af0f8266a9a6fd4e39a23606c2d49bc38f511a7f745dbc9b2cc09e"
+    },
+    "candidate_sha256": "495d7cb0f79d9c74cf74da8c639f6b59b8e85333fa7e09566a5d6660c93555f5",
+    "static_sha256": "8a2ccb4469357b06153813bd3171a32a8c16ee5dbee2a2f8a5a2279bc84a2516",
+    "worker_sha256": "5a9b35b143b31128b45886c6bd2b823765fc18431b772929a2b0082144df9fed",
+    "mutation": {
+      "disturbance_type": "manipulation_target_changed",
+      "object_name": "obj",
+      "joint_name": null,
+      "joint_value": null,
+      "joint_delta": 0.0,
+      "delta_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "delta_rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "remove_object": false,
+      "absolute_position": [
+        5.920990294132893,
+        -2.7803130015647795,
+        1.01426559658021
+      ],
+      "absolute_quat_wxyz": [
+        0.6620602075467991,
+        0.0004678377423537058,
+        -0.0005953942787021593,
+        -0.7494502706761735
+      ],
+      "absolute_quat_xyzw": null
+    },
+    "observer_sha256": "ad8fe78ecc7cd00ce121a4accfc0764dd311a5da14f0d7859e52bb7f9b84b8b7",
+    "max_full_attempts": 1,
+    "max_prefix_attempts": 1,
+    "official_source_media_sha256": "8b4b6feae0bbc8fb279a28050f730e4ecdd40f324ecf7c68062501ba1fa32b1a",
+    "resources": {
+      "wall_seconds": 420,
+      "peak_rss_bytes": 8589934592,
+      "minimum_ram_bytes": 8589934592,
+      "minimum_disk_bytes": 12884901888,
+      "low_watermark_bytes": 10737418240,
+      "workers": 1
+    }
+  }
+}

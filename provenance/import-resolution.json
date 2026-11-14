@@ -1,0 +1,22 @@
+{
+  "default_resolution": {
+    "robocasa": "/workspace/robocasa/robocasa/__init__.py",
+    "robosuite": "/opt/conda/lib/python3.11/site-packages/robosuite/__init__.py",
+    "mujoco": "/opt/conda/lib/python3.11/site-packages/mujoco/__init__.py"
+  },
+  "project_source_resolution": {
+    "robocasa": "/workspace/robocasa/robocasa/__init__.py",
+    "robosuite": "/workspace/robosuite/robosuite/__init__.py",
+    "mujoco": "/opt/conda/lib/python3.11/site-packages/mujoco/__init__.py"
+  },
+  "mujoco_env_definitions": {
+    "/workspace/robosuite/robosuite/environments/base.py": {
+      "sha256": "5a8265704f91c4f7ac1a9cf07f8f532ba9df28b8d13eb5c08255acd2c9ca1c40",
+      "load_model_on_init": true
+    },
+    "/opt/conda/lib/python3.11/site-packages/robosuite/environments/base.py": {
+      "sha256": "ba6e6bc0252be8ae17972df48b26f8425a12af55339979a1ea1757b1f54c3345",
+      "load_model_on_init": false
+    }
+  }
+}

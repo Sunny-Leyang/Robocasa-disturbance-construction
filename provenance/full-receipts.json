@@ -1,0 +1,295 @@
+{
+  "D2": {
+    "receipt": "/data/rpcl/newest_disturbance_data/D2/StoreLeftoversInBowl_ep000088_event0190/ISOLATED_RUNTIME_MANIFEST.json",
+    "full": "/data/rpcl/newest_disturbance_data/D2/StoreLeftoversInBowl_ep000088_event0190/full_attempt_01",
+    "returncode": 0,
+    "files": {
+      "/data/rpcl/newest_disturbance_data/D2/StoreLeftoversInBowl_ep000088_event0190/full_runtime_v1/build_stage_b_labels.py": {
+        "expected": "fee87b394c2726911fe0a46b87c0ffb1babd3f8bec2cc96cbea6c6ccd0e28d14",
+        "actual": "fee87b394c2726911fe0a46b87c0ffb1babd3f8bec2cc96cbea6c6ccd0e28d14"
+      },
+      "/data/rpcl/newest_disturbance_data/D2/StoreLeftoversInBowl_ep000088_event0190/full_runtime_v1/robocasa_event_injection.py": {
+        "expected": "ca21aaf6220b5995021b45d88175c79f15528f18fb3eebd7766fc4566276e4f4",
+        "actual": "ca21aaf6220b5995021b45d88175c79f15528f18fb3eebd7766fc4566276e4f4"
+      },
+      "/data/rpcl/newest_disturbance_data/D2/StoreLeftoversInBowl_ep000088_event0190/full_runtime_v1/robocasa_event_injection_streaming.py": {
+        "expected": "e796aaf4dccfe70cecd83e968a4d1b430643baa997b4c0a40f94a2ce0f703174",
+        "actual": "e796aaf4dccfe70cecd83e968a4d1b430643baa997b4c0a40f94a2ce0f703174"
+      },
+      "/data/rpcl/newest_disturbance_data/D2/StoreLeftoversInBowl_ep000088_event0190/full_runtime_v1/rpcl_batch_orchestrator.py": {
+        "expected": "29219a5d6bbc029847b14722a35fc9af2f75f9bf9561e535fc0a66f10469713f",
+        "actual": "29219a5d6bbc029847b14722a35fc9af2f75f9bf9561e535fc0a66f10469713f"
+      },
+      "/data/rpcl/newest_disturbance_data/D2/StoreLeftoversInBowl_ep000088_event0190/full_runtime_v1/rpcl_batch_worker.py": {
+        "expected": "5a9b35b143b31128b45886c6bd2b823765fc18431b772929a2b0082144df9fed",
+        "actual": "5a9b35b143b31128b45886c6bd2b823765fc18431b772929a2b0082144df9fed"
+      },
+      "/data/rpcl/newest_disturbance_data/D2/StoreLeftoversInBowl_ep000088_event0190/full_runtime_v1/rpcl_generation_v2.py": {
+        "expected": "1cda0aa852973237ca0bb7823fc5e57a652e9060cc93c109131afced21186c9f",
+        "actual": "1cda0aa852973237ca0bb7823fc5e57a652e9060cc93c109131afced21186c9f"
+      },
+      "/data/rpcl/newest_disturbance_data/D2/StoreLeftoversInBowl_ep000088_event0190/full_runtime_v1/rpcl_native_cadence.py": {
+        "expected": "a7352f43a0b5abb8a562b634b20d766fd5cb0077b6572fece796d744c79ecdb8",
+        "actual": "a7352f43a0b5abb8a562b634b20d766fd5cb0077b6572fece796d744c79ecdb8"
+      },
+      "/data/rpcl/newest_disturbance_data/D2/StoreLeftoversInBowl_ep000088_event0190/full_runtime_v1/rpcl_phase_b.py": {
+        "expected": "0ea5235ba589c1bbf177bbc2a46ada7dbff085bd149568dfa5cb6443006d7384",
+        "actual": "0ea5235ba589c1bbf177bbc2a46ada7dbff085bd149568dfa5cb6443006d7384"
+      },
+      "/data/rpcl/newest_disturbance_data/D2/StoreLeftoversInBowl_ep000088_event0190/full_runtime_v1/rpcl_pi.py": {
+        "expected": "47cc1a1ed846a31f07a74ba660e2eaae96c4714adfe15e8ab1fa5c12158cded9",
+        "actual": "47cc1a1ed846a31f07a74ba660e2eaae96c4714adfe15e8ab1fa5c12158cded9"
+      },
+      "/data/rpcl/newest_disturbance_data/D2/StoreLeftoversInBowl_ep000088_event0190/full_runtime_v1/rpcl_review_package.py": {
+        "expected": "cea25cc4f55ada54a1fcf8f0904e737cbc485a293067741f803257de34b1afb4",
+        "actual": "cea25cc4f55ada54a1fcf8f0904e737cbc485a293067741f803257de34b1afb4"
+      },
+      "/data/rpcl/newest_disturbance_data/D2/StoreLeftoversInBowl_ep000088_event0190/full_runtime_v1/rpcl_runtime_evidence.py": {
+        "expected": "477c430a192d1dbb5b762ad36220ddbe74afaad7fde3c580487f96b74d9a7641",
+        "actual": "477c430a192d1dbb5b762ad36220ddbe74afaad7fde3c580487f96b74d9a7641"
+      },
+      "/data/rpcl/newest_disturbance_data/D2/StoreLeftoversInBowl_ep000088_event0190/full_runtime_v1/rpcl_v2_artifacts.py": {
+        "expected": "91ee63fb7c1c0d36d31c49785e57baf0fb7bc2cfe0bbf17d6dd379461b357a83",
+        "actual": "91ee63fb7c1c0d36d31c49785e57baf0fb7bc2cfe0bbf17d6dd379461b357a83"
+      },
+      "/data/rpcl/newest_disturbance_data/D2/StoreLeftoversInBowl_ep000088_event0190/full_runtime_v1/rpcl_verification_tail.py": {
+        "expected": "71781198452d8e081dac3a6208da086db95fe48dd7947c365dc93cf87e5d21d5",
+        "actual": "71781198452d8e081dac3a6208da086db95fe48dd7947c365dc93cf87e5d21d5"
+      },
+      "/data/rpcl/newest_disturbance_data/D2/StoreLeftoversInBowl_ep000088_event0190/full_runtime_v1/run_four_smokes.py": {
+        "expected": "e3b1564fc6752e6119e8d6eec3879ff089b01011d58b4f8286290343693a0ae0",
+        "actual": "e3b1564fc6752e6119e8d6eec3879ff089b01011d58b4f8286290343693a0ae0"
+      },
+      "/workspace/data_construction/d3_streaming_io.py": {
+        "expected": "1dd91bc6e3b19f2ddc695ab97dcd9f486a1894693f53a04640a7d30000bd8a80",
+        "actual": "1dd91bc6e3b19f2ddc695ab97dcd9f486a1894693f53a04640a7d30000bd8a80"
+      },
+      "/workspace/data_construction/d3_mesh_anchor_adapter_20261022/d3_collision_mesh_geometry.py": {
+        "expected": "ddd6c5393ee3d5fd8dca6244a6b22d77061ee38995ea783ebc3e14e293f7dcf1",
+        "actual": "ddd6c5393ee3d5fd8dca6244a6b22d77061ee38995ea783ebc3e14e293f7dcf1"
+      },
+      "/data/rpcl/newest_disturbance_data/D2/StoreLeftoversInBowl_ep000088_event0190/full_runtime_v1/rpcl_v2_policy.json": {
+        "expected": "c1910e84a584769c28944aedb1770d0f6c3fe127aa2f89dafa1ec1230dc63755",
+        "actual": "c1910e84a584769c28944aedb1770d0f6c3fe127aa2f89dafa1ec1230dc63755"
+      }
+    }
+  },
+  "D3": {
+    "receipt": "/data/rpcl/newest_disturbance_data/D3/SteamInMicrowave_ep000020_event0208/runtime_hashes_v1.json",
+    "full": "/data/rpcl/newest_disturbance_data/D3/SteamInMicrowave_ep000020_event0208/full_v1",
+    "returncode": 0,
+    "files": {
+      "/data/rpcl/newest_disturbance_data/D3/SteamInMicrowave_ep000020_event0208/prefix_runtime_v1/build_stage_b_labels.py": {
+        "expected": "fee87b394c2726911fe0a46b87c0ffb1babd3f8bec2cc96cbea6c6ccd0e28d14",
+        "actual": "fee87b394c2726911fe0a46b87c0ffb1babd3f8bec2cc96cbea6c6ccd0e28d14"
+      },
+      "/data/rpcl/newest_disturbance_data/D3/SteamInMicrowave_ep000020_event0208/prefix_runtime_v1/robocasa_event_injection.py": {
+        "expected": "ca21aaf6220b5995021b45d88175c79f15528f18fb3eebd7766fc4566276e4f4",
+        "actual": "ca21aaf6220b5995021b45d88175c79f15528f18fb3eebd7766fc4566276e4f4"
+      },
+      "/data/rpcl/newest_disturbance_data/D3/SteamInMicrowave_ep000020_event0208/prefix_runtime_v1/robocasa_event_injection_streaming.py": {
+        "expected": "e796aaf4dccfe70cecd83e968a4d1b430643baa997b4c0a40f94a2ce0f703174",
+        "actual": "e796aaf4dccfe70cecd83e968a4d1b430643baa997b4c0a40f94a2ce0f703174"
+      },
+      "/data/rpcl/newest_disturbance_data/D3/SteamInMicrowave_ep000020_event0208/prefix_runtime_v1/rpcl_batch_orchestrator.py": {
+        "expected": "597e07ba08229b5ba4d948e228e80bc69c5ef2f901ef6de86649d4a9ca61ba47",
+        "actual": "597e07ba08229b5ba4d948e228e80bc69c5ef2f901ef6de86649d4a9ca61ba47"
+      },
+      "/data/rpcl/newest_disturbance_data/D3/SteamInMicrowave_ep000020_event0208/prefix_runtime_v1/rpcl_batch_worker.py": {
+        "expected": "5a9b35b143b31128b45886c6bd2b823765fc18431b772929a2b0082144df9fed",
+        "actual": "5a9b35b143b31128b45886c6bd2b823765fc18431b772929a2b0082144df9fed"
+      },
+      "/data/rpcl/newest_disturbance_data/D3/SteamInMicrowave_ep000020_event0208/prefix_runtime_v1/rpcl_generation_v2.py": {
+        "expected": "1cda0aa852973237ca0bb7823fc5e57a652e9060cc93c109131afced21186c9f",
+        "actual": "1cda0aa852973237ca0bb7823fc5e57a652e9060cc93c109131afced21186c9f"
+      },
+      "/data/rpcl/newest_disturbance_data/D3/SteamInMicrowave_ep000020_event0208/prefix_runtime_v1/rpcl_native_cadence.py": {
+        "expected": "a7352f43a0b5abb8a562b634b20d766fd5cb0077b6572fece796d744c79ecdb8",
+        "actual": "a7352f43a0b5abb8a562b634b20d766fd5cb0077b6572fece796d744c79ecdb8"
+      },
+      "/data/rpcl/newest_disturbance_data/D3/SteamInMicrowave_ep000020_event0208/prefix_runtime_v1/rpcl_phase_b.py": {
+        "expected": "0ea5235ba589c1bbf177bbc2a46ada7dbff085bd149568dfa5cb6443006d7384",
+        "actual": "0ea5235ba589c1bbf177bbc2a46ada7dbff085bd149568dfa5cb6443006d7384"
+      },
+      "/data/rpcl/newest_disturbance_data/D3/SteamInMicrowave_ep000020_event0208/prefix_runtime_v1/rpcl_pi.py": {
+        "expected": "47cc1a1ed846a31f07a74ba660e2eaae96c4714adfe15e8ab1fa5c12158cded9",
+        "actual": "47cc1a1ed846a31f07a74ba660e2eaae96c4714adfe15e8ab1fa5c12158cded9"
+      },
+      "/data/rpcl/newest_disturbance_data/D3/SteamInMicrowave_ep000020_event0208/prefix_runtime_v1/rpcl_review_package.py": {
+        "expected": "cea25cc4f55ada54a1fcf8f0904e737cbc485a293067741f803257de34b1afb4",
+        "actual": "cea25cc4f55ada54a1fcf8f0904e737cbc485a293067741f803257de34b1afb4"
+      },
+      "/data/rpcl/newest_disturbance_data/D3/SteamInMicrowave_ep000020_event0208/prefix_runtime_v1/rpcl_runtime_evidence.py": {
+        "expected": "477c430a192d1dbb5b762ad36220ddbe74afaad7fde3c580487f96b74d9a7641",
+        "actual": "477c430a192d1dbb5b762ad36220ddbe74afaad7fde3c580487f96b74d9a7641"
+      },
+      "/data/rpcl/newest_disturbance_data/D3/SteamInMicrowave_ep000020_event0208/prefix_runtime_v1/rpcl_v2_artifacts.py": {
+        "expected": "91ee63fb7c1c0d36d31c49785e57baf0fb7bc2cfe0bbf17d6dd379461b357a83",
+        "actual": "91ee63fb7c1c0d36d31c49785e57baf0fb7bc2cfe0bbf17d6dd379461b357a83"
+      },
+      "/data/rpcl/newest_disturbance_data/D3/SteamInMicrowave_ep000020_event0208/prefix_runtime_v1/rpcl_verification_tail.py": {
+        "expected": "71781198452d8e081dac3a6208da086db95fe48dd7947c365dc93cf87e5d21d5",
+        "actual": "71781198452d8e081dac3a6208da086db95fe48dd7947c365dc93cf87e5d21d5"
+      },
+      "/data/rpcl/newest_disturbance_data/D3/SteamInMicrowave_ep000020_event0208/prefix_runtime_v1/run_four_smokes.py": {
+        "expected": "e3b1564fc6752e6119e8d6eec3879ff089b01011d58b4f8286290343693a0ae0",
+        "actual": "e3b1564fc6752e6119e8d6eec3879ff089b01011d58b4f8286290343693a0ae0"
+      },
+      "/workspace/data_construction/d3_streaming_io.py": {
+        "expected": "1dd91bc6e3b19f2ddc695ab97dcd9f486a1894693f53a04640a7d30000bd8a80",
+        "actual": "1dd91bc6e3b19f2ddc695ab97dcd9f486a1894693f53a04640a7d30000bd8a80"
+      },
+      "/workspace/data_construction/d3_mesh_anchor_adapter_20261022/d3_collision_mesh_geometry.py": {
+        "expected": "ddd6c5393ee3d5fd8dca6244a6b22d77061ee38995ea783ebc3e14e293f7dcf1",
+        "actual": "ddd6c5393ee3d5fd8dca6244a6b22d77061ee38995ea783ebc3e14e293f7dcf1"
+      },
+      "/data/rpcl/newest_disturbance_data/D3/SteamInMicrowave_ep000020_event0208/prefix_runtime_v1/rpcl_v2_policy.json": {
+        "expected": "1b7be883f920d02c77a65d59ea962575173d66bc1d7b445fc67a4a86244d3144",
+        "actual": "1b7be883f920d02c77a65d59ea962575173d66bc1d7b445fc67a4a86244d3144"
+      },
+      "/data/rpcl/newest_disturbance_data/D3/SteamInMicrowave_ep000020_event0208/prefix_code_v1/observe_worker.py": {
+        "expected": "d589d10107dfb2b30f9ca9bd104eaadb535e711463156b9fa79edcb6fb460776",
+        "actual": "d589d10107dfb2b30f9ca9bd104eaadb535e711463156b9fa79edcb6fb460776"
+      }
+    }
+  },
+  "D4": {
+    "receipt": "/data/rpcl/newest_disturbance_data/D4/StackBowlsCabinet_ep000030_event0591/runtime_hashes_v12.json",
+    "full": "/data/rpcl/newest_disturbance_data/D4/StackBowlsCabinet_ep000030_event0591/full_v12",
+    "returncode": 0,
+    "files": {
+      "/data/rpcl/newest_disturbance_data/D4/StackBowlsCabinet_ep000030_event0591/taskaware_runtime_v12/build_stage_b_labels.py": {
+        "expected": "fee87b394c2726911fe0a46b87c0ffb1babd3f8bec2cc96cbea6c6ccd0e28d14",
+        "actual": "fee87b394c2726911fe0a46b87c0ffb1babd3f8bec2cc96cbea6c6ccd0e28d14"
+      },
+      "/data/rpcl/newest_disturbance_data/D4/StackBowlsCabinet_ep000030_event0591/taskaware_runtime_v12/robocasa_event_injection.py": {
+        "expected": "ca21aaf6220b5995021b45d88175c79f15528f18fb3eebd7766fc4566276e4f4",
+        "actual": "ca21aaf6220b5995021b45d88175c79f15528f18fb3eebd7766fc4566276e4f4"
+      },
+      "/data/rpcl/newest_disturbance_data/D4/StackBowlsCabinet_ep000030_event0591/taskaware_runtime_v12/robocasa_event_injection_streaming.py": {
+        "expected": "e796aaf4dccfe70cecd83e968a4d1b430643baa997b4c0a40f94a2ce0f703174",
+        "actual": "e796aaf4dccfe70cecd83e968a4d1b430643baa997b4c0a40f94a2ce0f703174"
+      },
+      "/data/rpcl/newest_disturbance_data/D4/StackBowlsCabinet_ep000030_event0591/taskaware_runtime_v12/rpcl_batch_orchestrator.py": {
+        "expected": "29219a5d6bbc029847b14722a35fc9af2f75f9bf9561e535fc0a66f10469713f",
+        "actual": "29219a5d6bbc029847b14722a35fc9af2f75f9bf9561e535fc0a66f10469713f"
+      },
+      "/data/rpcl/newest_disturbance_data/D4/StackBowlsCabinet_ep000030_event0591/taskaware_runtime_v12/rpcl_batch_worker.py": {
+        "expected": "348f99106e7240b4cc35e6e2a393561a597b87540afe9da152d56a1957ba91e0",
+        "actual": "348f99106e7240b4cc35e6e2a393561a597b87540afe9da152d56a1957ba91e0"
+      },
+      "/data/rpcl/newest_disturbance_data/D4/StackBowlsCabinet_ep000030_event0591/taskaware_runtime_v12/rpcl_generation_v2.py": {
+        "expected": "1cda0aa852973237ca0bb7823fc5e57a652e9060cc93c109131afced21186c9f",
+        "actual": "1cda0aa852973237ca0bb7823fc5e57a652e9060cc93c109131afced21186c9f"
+      },
+      "/data/rpcl/newest_disturbance_data/D4/StackBowlsCabinet_ep000030_event0591/taskaware_runtime_v12/rpcl_native_cadence.py": {
+        "expected": "a7352f43a0b5abb8a562b634b20d766fd5cb0077b6572fece796d744c79ecdb8",
+        "actual": "a7352f43a0b5abb8a562b634b20d766fd5cb0077b6572fece796d744c79ecdb8"
+      },
+      "/data/rpcl/newest_disturbance_data/D4/StackBowlsCabinet_ep000030_event0591/taskaware_runtime_v12/rpcl_phase_b.py": {
+        "expected": "0ea5235ba589c1bbf177bbc2a46ada7dbff085bd149568dfa5cb6443006d7384",
+        "actual": "0ea5235ba589c1bbf177bbc2a46ada7dbff085bd149568dfa5cb6443006d7384"
+      },
+      "/data/rpcl/newest_disturbance_data/D4/StackBowlsCabinet_ep000030_event0591/taskaware_runtime_v12/rpcl_pi.py": {
+        "expected": "47cc1a1ed846a31f07a74ba660e2eaae96c4714adfe15e8ab1fa5c12158cded9",
+        "actual": "47cc1a1ed846a31f07a74ba660e2eaae96c4714adfe15e8ab1fa5c12158cded9"
+      },
+      "/data/rpcl/newest_disturbance_data/D4/StackBowlsCabinet_ep000030_event0591/taskaware_runtime_v12/rpcl_review_package.py": {
+        "expected": "cea25cc4f55ada54a1fcf8f0904e737cbc485a293067741f803257de34b1afb4",
+        "actual": "cea25cc4f55ada54a1fcf8f0904e737cbc485a293067741f803257de34b1afb4"
+      },
+      "/data/rpcl/newest_disturbance_data/D4/StackBowlsCabinet_ep000030_event0591/taskaware_runtime_v12/rpcl_runtime_evidence.py": {
+        "expected": "477c430a192d1dbb5b762ad36220ddbe74afaad7fde3c580487f96b74d9a7641",
+        "actual": "477c430a192d1dbb5b762ad36220ddbe74afaad7fde3c580487f96b74d9a7641"
+      },
+      "/data/rpcl/newest_disturbance_data/D4/StackBowlsCabinet_ep000030_event0591/taskaware_runtime_v12/rpcl_v2_artifacts.py": {
+        "expected": "91ee63fb7c1c0d36d31c49785e57baf0fb7bc2cfe0bbf17d6dd379461b357a83",
+        "actual": "91ee63fb7c1c0d36d31c49785e57baf0fb7bc2cfe0bbf17d6dd379461b357a83"
+      },
+      "/data/rpcl/newest_disturbance_data/D4/StackBowlsCabinet_ep000030_event0591/taskaware_runtime_v12/rpcl_verification_tail.py": {
+        "expected": "71781198452d8e081dac3a6208da086db95fe48dd7947c365dc93cf87e5d21d5",
+        "actual": "71781198452d8e081dac3a6208da086db95fe48dd7947c365dc93cf87e5d21d5"
+      },
+      "/data/rpcl/newest_disturbance_data/D4/StackBowlsCabinet_ep000030_event0591/taskaware_runtime_v12/run_four_smokes.py": {
+        "expected": "e3b1564fc6752e6119e8d6eec3879ff089b01011d58b4f8286290343693a0ae0",
+        "actual": "e3b1564fc6752e6119e8d6eec3879ff089b01011d58b4f8286290343693a0ae0"
+      },
+      "/workspace/data_construction/d3_streaming_io.py": {
+        "expected": "1dd91bc6e3b19f2ddc695ab97dcd9f486a1894693f53a04640a7d30000bd8a80",
+        "actual": "1dd91bc6e3b19f2ddc695ab97dcd9f486a1894693f53a04640a7d30000bd8a80"
+      },
+      "/workspace/data_construction/d3_mesh_anchor_adapter_20261022/d3_collision_mesh_geometry.py": {
+        "expected": "ddd6c5393ee3d5fd8dca6244a6b22d77061ee38995ea783ebc3e14e293f7dcf1",
+        "actual": "ddd6c5393ee3d5fd8dca6244a6b22d77061ee38995ea783ebc3e14e293f7dcf1"
+      },
+      "/data/rpcl/newest_disturbance_data/D4/StackBowlsCabinet_ep000030_event0591/taskaware_runtime_v12/rpcl_v2_policy.json": {
+        "expected": "2f42907c8b8d19d103f2a742196296df2e012083ca45cb05b4b3f594f8928354",
+        "actual": "2f42907c8b8d19d103f2a742196296df2e012083ca45cb05b4b3f594f8928354"
+      },
+      "/data/rpcl/newest_disturbance_data/D4/StackBowlsCabinet_ep000030_event0591/taskaware_code_v12/observe_worker.py": {
+        "expected": "5378e14f3863e5ae3ea977089717836ddd9f693c6e88d917a9760921c4bd6a1a",
+        "actual": "5378e14f3863e5ae3ea977089717836ddd9f693c6e88d917a9760921c4bd6a1a"
+      },
+      "/data/rpcl/newest_disturbance_data/D4/StackBowlsCabinet_ep000030_event0591/taskaware_code_v12/d4_direction.py": {
+        "expected": "60d0ed0e127611a15b7c3098fdb2d0b0689643f4d16193ee31432322d314c47a",
+        "actual": "60d0ed0e127611a15b7c3098fdb2d0b0689643f4d16193ee31432322d314c47a"
+      },
+      "/data/rpcl/newest_disturbance_data/D4/StackBowlsCabinet_ep000030_event0591/taskaware_code_v12/d4_roi_runtime.py": {
+        "expected": "579b8604bb59b02a227347d00f76a54eb98ee51693b79ffd9a55f716de92ae77",
+        "actual": "579b8604bb59b02a227347d00f76a54eb98ee51693b79ffd9a55f716de92ae77"
+      },
+      "/data/rpcl/newest_disturbance_data/D4/StackBowlsCabinet_ep000030_event0591/taskaware_code_v12/D4_TASK_AWARE_SOURCE_FIDELITY_1_1_PROPOSED.json": {
+        "expected": "70097ef028568ed8f9fcbaa4932513513139470cde93fb75d2b9445c473d42e6",
+        "actual": "70097ef028568ed8f9fcbaa4932513513139470cde93fb75d2b9445c473d42e6"
+      },
+      "/data/rpcl/newest_disturbance_data/D4/StackBowlsCabinet_ep000030_event0591/taskaware_code_v12/AUTHORIZATION_PROVENANCE.json": {
+        "expected": "5563dc2713c8b1d5743c8dd227aa86dfb3d3cf4b1977cf3cefacb4edf928898d",
+        "actual": "5563dc2713c8b1d5743c8dd227aa86dfb3d3cf4b1977cf3cefacb4edf928898d"
+      },
+      "/data/rpcl/newest_disturbance_data/D4/StackBowlsCabinet_ep000030_event0591/taskaware_code_v12/d4_task_predicates_v11.py": {
+        "expected": "97e3dff3961db23b1ecc918819aa727d086fd62ac82c19201267c590e11fd4aa",
+        "actual": "97e3dff3961db23b1ecc918819aa727d086fd62ac82c19201267c590e11fd4aa"
+      },
+      "/data/rpcl/newest_disturbance_data/D4/StackBowlsCabinet_ep000030_event0591/taskaware_code_v12/LOCAL_ROI_CONTRACT_APPROVED.json": {
+        "expected": "3c32e3b09db3828a1e7a22d89b204733bb842cff153d8ca5483e03a936abbfd2",
+        "actual": "3c32e3b09db3828a1e7a22d89b204733bb842cff153d8ca5483e03a936abbfd2"
+      }
+    }
+  },
+  "current_environment": {
+    "python": "3.11.11",
+    "executable": "/opt/conda/bin/python",
+    "packages": {
+      "mujoco": [
+        {
+          "version": "3.3.1",
+          "metadata_root": "/opt/conda/lib/python3.11/site-packages"
+        }
+      ],
+      "robosuite": [
+        {
+          "version": "1.5.2",
+          "metadata_root": "/opt/conda/lib/python3.11/site-packages"
+        }
+      ],
+      "robocasa": [
+        {
+          "version": "1.0.1",
+          "metadata_root": "/workspace/robocasa"
+        }
+      ],
+      "numpy": [
+        {
+          "version": "2.2.5",
+          "metadata_root": "/opt/conda/lib/python3.11/site-packages"
+        }
+      ],
+      "h5py": [
+        {
+          "version": "3.16.0",
+          "metadata_root": "/opt/conda/lib/python3.11/site-packages"
+        }
+      ]
+    }
+  }
+}
