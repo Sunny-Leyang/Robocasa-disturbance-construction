@@ -10,7 +10,7 @@
 - [Download Datasets](#download-datasets)
 - [Quick Start](#quick-start)
 - [Usage](#usage)
-- [Worked D2 Example](docs/d2-walkthrough.md)
+- [Worked Examples](#worked-examples)
 
 ## Overview
 
@@ -142,3 +142,10 @@ For the pinned example, expect transition `190`, stage `place`, subtask `PickPla
 `PENDING_ARCHIVE` means the queue completed its engineering stages. Human QA and training-label eligibility are separate review decisions. The [worked D2 example](docs/d2-walkthrough.md) explains how to prepare the private inputs and run the queue.
 
 This repository is currently a private project archive. Any future public release requires a separate decision about which assets and evidence can be shared.
+
+## Worked Examples
+
+- [D1](docs/d1-walkthrough.md) uses KettleBoiling, episode 60, at transition 177.
+- [D2](docs/d2-walkthrough.md) uses StoreLeftoversInBowl, episode 88, at transition 190.
+- [D3](docs/d3-walkthrough.md) uses SteamInMicrowave, episode 20, at transition 208.
+- [D4](docs/d4-walkthrough.md) uses StackBowlsCabinet, episode 30, at transition 591.
