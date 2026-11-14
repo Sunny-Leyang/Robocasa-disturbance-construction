@@ -104,7 +104,9 @@ From this checkout, activate the analysis environment created in [Installation](
 
 ```sh
 . .venv/bin/activate
-SOURCE="/absolute/path/to/StoreLeftoversInBowl/20250804/lerobot"
+# Set ROBOCASA_PATH manually
+ROBOCASA_PATH="/"
+SOURCE="${ROBOCASA_PATH}/StoreLeftoversInBowl/20250804/lerobot"
 python - "$SOURCE" <<'PYCODE'
 import json
 import sys
