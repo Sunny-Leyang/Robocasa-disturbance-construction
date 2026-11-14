@@ -1,17 +1,21 @@
 #!/bin/bash
 set -euo pipefail
-cd /isolated
-cp -rs --no-preserve=mode /model-input/. /workspace/robocasa/robocasa/models/
-python -B - <<'PY'
-import hashlib
-import json
-from pathlib import Path
-import sys
-sys.path.insert(0, 'integration')
-from replay_frozen import CASES, ROOT
-hashes = {case.split('/')[0]: hashlib.sha256((ROOT / case / directory / script).read_bytes()).hexdigest()
-          for case, _, directory, script in CASES}
-Path('wrapper-hashes.json').write_text(json.dumps(hashes))
-PY
-python -B integration/prepare_queue.py --frozen-root /data/rpcl/newest_disturbance_data --ledger /isolated/ledger --output /isolated/jobs --wrapper-hashes wrapper-hashes.json --python-path /workspace/data_construction/d3_mesh_anchor_adapter_20261022 --python-path /workspace/data_construction --python-path /workspace/robocasa --python-path /workspace/robosuite
-python -B -m rpcl_run queue --ledger /isolated/ledger --trusted-contracts jobs/trusted.json --launchers jobs/launchers.json jobs/{D1,D2,D3,D4}.json
+repo=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+: "${RUN_ROOT:=/isolated}"
+: "${FROZEN_ROOT:=/data/rpcl/newest_disturbance_data}"
+: "${WRAPPER_HASHES:?Provide verified wrapper SHA-256 JSON}"
+: "${MODEL_INPUT:=/model-input}"
+: "${ROBOCASA_SOURCE:=/workspace/robocasa}"
+: "${ROBOSUITE_SOURCE:=/workspace/robosuite}"
+: "${RPCL_SUPPORT_DIR:=/workspace/data_construction}"
+: "${MESH_MODULE_DIR:=$RPCL_SUPPORT_DIR/d3_mesh_anchor_adapter_20261022}"
+python -B "$repo/integration/validate_environment.py"
+cp -rs --no-preserve=mode "$MODEL_INPUT/." "$ROBOCASA_SOURCE/robocasa/models/"
+python -B "$repo/integration/prepare_queue.py" \
+  --frozen-root "$FROZEN_ROOT" --ledger "$RUN_ROOT/ledger" \
+  --output "$RUN_ROOT/jobs" --wrapper-hashes "$WRAPPER_HASHES" \
+  --python-path "$MESH_MODULE_DIR" --python-path "$RPCL_SUPPORT_DIR" \
+  --python-path "$ROBOCASA_SOURCE" --python-path "$ROBOSUITE_SOURCE"
+exec rpcl-run queue --ledger "$RUN_ROOT/ledger" \
+  --trusted-contracts "$RUN_ROOT/jobs/trusted.json" \
+  --launchers "$RUN_ROOT/jobs/launchers.json" "$RUN_ROOT/jobs"/{D1,D2,D3,D4}.json

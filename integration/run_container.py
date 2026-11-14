@@ -1,0 +1,45 @@
+"""Run the EGL queue with explicit host directories and a fresh output root."""
+import argparse
+import json
+from pathlib import Path
+import subprocess
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("config", type=Path)
+    args = parser.parse_args()
+    config = json.loads(args.config.read_text())
+    output = Path(config["output"]).resolve()
+    output.mkdir(parents=True, exist_ok=False)
+    command = [
+        "docker", "run", "--rm", "--network", "none", "--read-only",
+        "--cap-drop", "ALL", "--tmpfs", "/tmp:rw,size=512m",
+        "--cpus", "4", "--memory", "6g", "--memory-swap", "6g",
+        "--gpus", f"device={config['gpu']}",
+    ]
+    for key, value in {
+        "NVIDIA_DRIVER_CAPABILITIES": "compute,utility,graphics",
+        "XDG_CACHE_HOME": "/tmp", "OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1",
+        "WRAPPER_HASHES": "/wrapper-hashes.json",
+    }.items():
+        command.extend(("--env", f"{key}={value}"))
+    mounts = dict(config["readonly_mounts"])
+    if any(not Path(target).is_absolute() or "," in target
+           or Path(target).is_relative_to("/isolated") for target in mounts):
+        parser.error("read-only mount targets must be absolute and outside /isolated")
+    if "/wrapper-hashes.json" not in mounts or "/model-input" not in mounts:
+        parser.error("provide /wrapper-hashes.json and /model-input mounts")
+    for target, source in mounts.items():
+        source = Path(source).resolve(strict=True)
+        command.extend(("--mount", f"type=bind,src={source},dst={target},readonly"))
+    models = output / "models"
+    models.mkdir()
+    for source, target in [(output, "/isolated"),
+                           (models, "/workspace/robocasa/robocasa/models")]:
+        command.extend(("--mount", f"type=bind,src={source},dst={target}"))
+    return subprocess.call([*command, config["image"]])
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

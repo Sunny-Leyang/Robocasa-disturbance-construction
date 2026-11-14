@@ -1,0 +1,14 @@
+{
+  "base_image_id": "sha256:f84915ef9c7f1696e2a35b4da97e90e06572ac7a935f22e502c5a9fa8e4aa61a",
+  "python": "3.11.11",
+  "packages": {
+    "mujoco": "3.3.1",
+    "robocasa": "1.0.1",
+    "robosuite": "1.5.2",
+    "torch": "2.4.1+cu121",
+    "torchvision": "0.19.1+cu121",
+    "lerobot": "0.3.3",
+    "numpy": "2.2.5",
+    "h5py": "3.16.0"
+  }
+}
