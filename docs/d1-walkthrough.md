@@ -15,7 +15,7 @@ print(get_ds_meta(task="KettleBoiling", split="pretrain", source="human")["path"
 PYCODE
 ```
 
-For exact replay, match the version and source hashes in the frozen Job's source catalog.
+The verified example uses dataset directory `20250725/lerobot`. For exact replay, match the source hashes in the frozen Job's source catalog.
 
 ## 2. Check the event window
 
@@ -65,7 +65,7 @@ The private archive is required at the native-contact gate. Use the certificate 
 
 The archive case is `D1/KettleBoiling_ep000060_event0177`. Use its `full_v5/job.json` and `prefix_code_v5/observe_worker.py`, together with the pinned source catalog, runtime and model assets. For the read-only mount configuration and EGL build commands, follow the [shared container setup in the D2 guide](d2-walkthrough.md#4-replay-and-verify-the-frozen-example).
 
-The shared launcher prepares all four configs. To prepare without running the batch, execute the `prepare_queue.py` command in the container entry point, then run the single-family command below. The shipped container starts with `RUN_ROOT=/isolated`. This is the container-side output mount. On the host, choose its location with the launcher configuration’s `output` field. The generated configs live under `$RUN_ROOT/jobs`. Pass this family's Job to the queue. Run with a fresh output root for a new attempt.
+The shared launcher prepares all four configs. Preparing the configs requires the complete four-family archive, even for the single-family command below. In a provisioned container, run the preparation commands from the [container entry point](../integration/direct_run.sh) through `prepare_queue.py` before using that command. The shipped container starts with `RUN_ROOT=/isolated`. This is the container-side output mount. On the host, choose its location with the launcher configuration’s `output` field. The generated configs live under `$RUN_ROOT/jobs`. Pass this family's Job to the queue. Run with a fresh output root for a new attempt.
 
 ```sh
 RUN_ROOT=/isolated

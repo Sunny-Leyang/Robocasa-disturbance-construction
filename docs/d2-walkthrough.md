@@ -14,9 +14,11 @@ print(get_ds_meta(task="StoreLeftoversInBowl", split="pretrain", source="human")
 PY
 ```
 
-Set `SOURCE` to that LeRobot directory. Locate the episode data, replay inputs and camera video.
+To inspect the episode files, paste that LeRobot directory at the prompt below.
 
 ```sh
+printf "Paste the RoboCasa LeRobot directory: "
+IFS= read -r SOURCE
 find "$SOURCE/data" -name episode_000088.parquet
 find "$SOURCE/extras/episode_000088" -maxdepth 1 -type f
 find "$SOURCE/videos" -path '*/observation.images.robot0_agentview_right/episode_000088.mp4'
@@ -24,24 +26,7 @@ find "$SOURCE/videos" -path '*/observation.images.robot0_agentview_right/episode
 
 ## 2. Check the event window
 
-Run this from the RPCL checkout with the analysis environment active. Set `PARQUET` to the exact episode file above. The repository reads the official vocabulary in `meta/tasks.jsonl` and checks the stage and window boundaries. The command requires subtask annotations in the stated columns. If they are missing, stop at source inspection until a compatible annotation export is available.
-
-```sh
-python - "$SOURCE" "$PARQUET" <<'PY'
-import json
-import sys
-import pandas as pd
-from rpcl_generation_v2 import annotations, plan_candidate
-
-root, parquet = sys.argv[1:]
-rows = pd.read_parquet(parquet)
-if set(rows["episode_index"]) != {88}:
-    raise SystemExit("Expected episode 88")
-stages, names, subtasks = annotations(root, rows)
-plan = plan_candidate("reference_or_receptacle_changed", stages, names, subtasks, 190)
-print(json.dumps(plan, indent=2))
-PY
-```
+Run the [README Quick Start](../README.md#quick-start) from the RPCL checkout. It prompts for the LeRobot directory, locates the episode Parquet, and checks the required annotation columns.
 
 This checks temporal eligibility. For the pinned example, compare its result with the recorded stage and frame bounds above. It does not establish the receiving object's role, the feasibility of a replacement pose, or the rendered effect.
 

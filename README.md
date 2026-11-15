@@ -29,7 +29,7 @@ Start with the RoboCasa download and event-window commands for your family. At t
 | D3 moves an independent obstacle near the placement workspace. | SteamInMicrowave, episode 20, transition 208 | [Download](docs/d3-walkthrough.md#1-download-the-official-parent) · [Check window](docs/d3-walkthrough.md#2-check-the-event-window) · [Replay and validate](docs/d3-walkthrough.md#3-replay-and-verify-the-full) | Physical candidate certification. Obtain the frozen obstacle pose, geometry and support evidence, and matched mesh adapter. |
 | D4 changes a task prerequisite during pick or place. The example changes a cabinet door during place. | StackBowlsCabinet, episode 30, transition 591 | [Download](docs/d4-walkthrough.md#1-download-the-official-parent) · [Check window](docs/d4-walkthrough.md#2-check-the-event-window) · [Replay and validate](docs/d4-walkthrough.md#3-replay-and-verify-the-full) | Task-specific certification. Obtain the frozen door mutation, fidelity and local visibility contracts, and scoped execution authorization. |
 
-See the [family policy](runtime/rpcl_v2_policy.json) for eligible stages.
+D1–D4 come from the RPCL Stage B Head Data Construction research notes, sections 15 and 15.1. The taxonomy follows the affected entity’s role in the task. D1 includes changes such as moving, rotating, or removing the active manipulation target. D2 changes its goal, receptacle, or reference. D3 adds or changes an obstruction during execution. D4 violates a physical prerequisite of the task. The examples above use the narrower stage and evidence rules in the [frozen family policy](runtime/rpcl_v2_policy.json).
 
 ## Project Structure
 
@@ -85,7 +85,7 @@ rpcl-validate-full --help
 
 ## Download Datasets
 
-In your RoboCasa environment, download **StoreLeftoversInBowl** and resolve its official **Composite Pretrain human** dataset path. The task filter can retrieve other splits as well. Use only the Pretrain human path printed by the registry. See the [official RoboCasa dataset guide](https://robocasa.ai/docs/build/html/datasets/using_datasets.html).
+After installing [RoboCasa](https://robocasa.ai/docs/introduction/installation.html) in a separate environment, download **StoreLeftoversInBowl** and resolve its official **Composite Pretrain human** dataset path. The task filter can retrieve other splits as well. Use only the Pretrain human path printed by the registry. See the [official RoboCasa dataset guide](https://robocasa.ai/docs/build/html/datasets/using_datasets.html).
 
 ```sh
 python -m robocasa.scripts.download_datasets --tasks StoreLeftoversInBowl
