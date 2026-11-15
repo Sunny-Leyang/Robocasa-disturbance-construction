@@ -1,4 +1,4 @@
-"""Prepare isolated queue inputs from the four original frozen jobs."""
+"""Prepare isolated queue inputs from the selected frozen jobs."""
 import argparse
 import json
 from pathlib import Path
@@ -15,14 +15,19 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--python-path', action='append', required=True)
     parser.add_argument('--wrapper-hashes', type=Path, required=True)
+    parser.add_argument('--family', choices=('D1', 'D2', 'D3', 'D4'))
     args = parser.parse_args()
     checksums = json.loads(args.wrapper_hashes.read_text())
     jobs, launchers, trusted = {}, {}, []
     adapter = Path(__file__).resolve().with_name('launch_wrapper.py')
     for case, historical, directory, script in CASES:
+        family = case.split("/", 1)[0]
+        if args.family and family != args.family:
+            continue
         base = args.frozen_root.resolve() / case
         spec = json.loads((base / historical / 'job.json').read_text())
-        family = spec['family']
+        if spec['family'] != family:
+            raise ValueError(f'{family}: FROZEN_JOB_FAMILY_MISMATCH')
         entry = base / directory / script
         if sha256(entry) != checksums[family]:
             raise ValueError(f'{family}: FROZEN_WRAPPER_CHANGED')

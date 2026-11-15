@@ -8,6 +8,7 @@ import subprocess
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("config", type=Path)
+    parser.add_argument("--family", choices=("D1", "D2", "D3", "D4"))
     args = parser.parse_args()
     config = json.loads(args.config.read_text())
     output = Path(config["output"]).resolve()
@@ -26,6 +27,8 @@ def main():
         "RPCL_RESUME": "1" if resume else "0",
     }.items():
         command.extend(("--env", f"{key}={value}"))
+    if args.family:
+        command.extend(("--env", f"RPCL_FAMILY={args.family}"))
     mounts = dict(config["readonly_mounts"])
     if any(not Path(target).is_absolute() or "," in target
            or Path(target).is_relative_to("/isolated") for target in mounts):
