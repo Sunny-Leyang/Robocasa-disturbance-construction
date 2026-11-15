@@ -2,6 +2,8 @@
 
 Move an independent obstacle near the active placement workspace. Any later contact requires separate evidence. The frozen example uses **SteamInMicrowave**, Composite Pretrain human episode **20** at transition **208**.
 
+To choose a different environment or parent, start with [parent screening](select-parent.md). The example below uses its original frozen job.
+
 ## 1. Download the official parent
 
 Run in the RoboCasa environment. Use the printed Pretrain human path for the next step. The task filter may download other splits. See the [RoboCasa dataset guide](https://robocasa.ai/docs/build/html/datasets/using_datasets.html).
@@ -61,15 +63,13 @@ Private inputs start at physical candidate certification. Obtain the frozen obst
 
 The archive case is `D3/SteamInMicrowave_ep000020_event0208`. Use its `full_v1/job.json` and `prefix_code_v1/observe_worker.py`, together with the pinned source catalog, runtime and model assets. For the read-only mount configuration and EGL build commands, follow the [shared container setup in the D2 guide](d2-walkthrough.md#4-replay-and-verify-the-frozen-example).
 
-The shared launcher prepares all four configs. Preparing the configs requires the complete four-family archive, even for the single-family command below. In a provisioned container, run the preparation commands from the [container entry point](../integration/direct_run.sh) through `prepare_queue.py` before using that command. The shipped container starts with `RUN_ROOT=/isolated`. This is the container-side output mount. On the host, choose its location with the launcher configuration’s `output` field. The generated configs live under `$RUN_ROOT/jobs`. Pass this family's Job to the queue. Run with a fresh output root for a new attempt.
+Use the shared container setup with this family's archive tree and a wrapper checksum JSON containing `D3`. From the host checkout, choose a fresh output directory in the config and run:
 
 ```sh
-RUN_ROOT=/isolated
-rpcl-run queue --ledger "$RUN_ROOT/ledger" \
-  --trusted-contracts "$RUN_ROOT/jobs/trusted.json" \
-  --launchers "$RUN_ROOT/jobs/launchers.json" \
-  "$RUN_ROOT/jobs/D3.json"
+python3 integration/run_container.py replay-config.json --family D3
 ```
+
+The launcher prepares only D3 and runs it through SQLite.
 
 Expect `PENDING_ARCHIVE` and five ledger stages covering the full rollout, telemetry, event window, video and pending review manifest. Set `FULL` to the complete rollout's HDF5 path from the ledger, then check its structure and alignment.
 

@@ -4,6 +4,7 @@
 
 - [Overview](#overview)
 - [Worked Examples](#worked-examples)
+- [Screen Environments and Parents](docs/select-parent.md)
 - [Project Structure](#project-structure)
 - [Production Status](docs/production-status.md)
 - [What You Can Reproduce](#what-you-can-reproduce)
@@ -17,6 +18,12 @@
 RPCL studies when a robot should verify its execution. This repository builds paired examples for that question. Each pair starts from an official RoboCasa Composite Pretrain human demonstration. The nominal parent shows normal execution. In the disturbed rollout, the simulator changes one task-relevant part of the scene at a selected transition and continues replaying the recorded actions. For example, D2 moves the receiving bowl during placement. This lets researchers test whether the Verification Head responds to an external change and how often it triggers during normal execution.
 
 The pipeline retains the full trajectory, action and state records, intervention evidence, and a derived event window. The event transition records when the simulator applies the intervention. When the effect first becomes visible and whether the task fails require separate evidence. Keep all variants of the same parent in the same data split. Human QA and training-label eligibility are tracked separately.
+
+### Why these four families?
+
+Stage B groups disturbances by the role that changes during execution. Moving and removing the active grasp target both change the robot's direct target (D1). Moving a bowl while carrying an object changes the destination (D2). Moving a separate object into the workspace affects access or clearance (D3). Changing a cabinet door can invalidate a condition needed for the current task (D4). The affected role guides what to inspect in the nominal parent and which evidence to collect during replay.
+
+FailCoT and ViFailback provide comparisons for failure diagnosis. In one audited FailCoT BridgeDataV2 execution pair, both records use the same images and differ in the spatial instruction. ViFailback's annotated trajectories show how failures can be localized to subtasks and keyframes. These comparisons motivate retaining both the intended task and evidence of what changed. RPCL's four family labels describe the injected scene change. Failure and correction can be assessed separately from that intervention. [FailCoT pair audit](https://github.com/Sunny-Leyang/VLM-failure-detection-notes/blob/main/failure%20dataset/FailCoT/FC-001_Execution_Pair_Provenance.md) · [ViFailback taxonomy audit](https://github.com/Sunny-Leyang/VLM-failure-detection-notes/blob/main/failure%20dataset/ViFailback/VF-002_Failure_Taxonomy.md)
 
 ## Worked Examples
 

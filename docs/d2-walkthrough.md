@@ -2,6 +2,8 @@
 
 The frozen example uses **StoreLeftoversInBowl**, Composite Pretrain human, episode **88**, version directory **20250804**. The original demonstration is the nominal parent. In the disturbed rollout, the placement bowl changes pose at transition **190** while the robot is executing the official `place` stage of `PickPlaceCounterToCounter`. The recorded stage spans frames `[151, 275)`. The derived event window is `[182, 199)`, giving 17 frames and 16 transitions. The Verification model's eight-transition input is a separate sampling unit. See the [recorded plan](../provenance/readonly-analysis.json).
 
+To choose a different environment or parent, start with [parent screening](select-parent.md). The example below uses its original frozen job.
+
 ## 1. Download and inspect the nominal parent
 
 Install RoboCasa in its own environment and use its official downloader. The task filter can retrieve other splits, so resolve the **pretrain/human** registry entry and use only that path for this example. Check that it points to the pinned version above. If the upstream version differs, treat the result as a different source until its identity and bytes are verified. See the [official installation instructions](https://robocasa.ai/docs/introduction/installation.html) and [dataset guide](https://robocasa.ai/docs/build/html/datasets/using_datasets.html).
@@ -40,16 +42,16 @@ The intended construction flow is to identify the receiver from the nominal plac
 
 With authorized archive access, use the project-provided Linux amd64 EGL environment, the matched simulator packages, and the model snapshot. Mount source data, frozen jobs, contracts and wrapper inputs read-only under the container paths recorded in the jobs. Mount the model originals read-only and keep the generated model XML in the separate writable tree created by the launcher. The [environment versions](../integration/environment.json), [simulator file hashes](../provenance/simulator-python-sha256.json) and [Torch file hashes](../provenance/torch-files.sha256) identify the verified dependencies. The complete portable image archive is still pending.
 
-On a Linux GPU host with the archived base image available locally, build and start the four-example runner:
+On a Linux GPU host with the archived base image available locally, build and start the D2 runner:
 
 ```sh
 DOCKER_BUILDKIT=0 docker build --network none \
   --build-arg BASE_IMAGE=rpcl-egl-archive:f84915ef \
   -t rpcl-egl:local -f integration/Dockerfile .
-python3 integration/run_container.py replay-config.json
+python3 integration/run_container.py replay-config.json --family D2
 ```
 
-The JSON configuration has `image`, `gpu`, `output` and `readonly_mounts`. Use a fresh output directory. The keys in `readonly_mounts` are absolute paths inside the container, and the values are host paths. The launcher accepts relative host paths and resolves them from the directory where you run it. Keep the container paths recorded in the frozen jobs so their path and hash checks still pass. Include `/model-input`, `/wrapper-hashes.json`, the archived source data and job trees, the matched Torch package directories and the checkout runtime as `/workspace/data_construction`. The [launcher](../integration/run_container.py) creates the writable output and model directories. The [container entry point](../integration/direct_run.sh) prepares the four jobs and invokes `rpcl-run queue`. To run only D2 in an already provisioned environment after preparing jobs, pass only `D2.json` to that queue command.
+The JSON configuration has `image`, `gpu`, `output` and `readonly_mounts`. Use a fresh output directory. The keys in `readonly_mounts` are absolute paths inside the container, and the values are host paths. The launcher accepts relative host paths and resolves them from the directory where you run it. Keep the container paths recorded in the frozen jobs so their path and hash checks still pass. For a single family, mount its archive tree at the corresponding frozen destination, for example `/data/rpcl/newest_disturbance_data/D2`, plus any separate receipt paths named by its Job. Include `/model-input`, `/wrapper-hashes.json`, the selected official source data and job tree, the matched Torch package directories and the checkout runtime as `/workspace/data_construction`. The [launcher](../integration/run_container.py) creates the writable output and model directories. With `--family D2`, provide just the D2 archive tree and a wrapper checksum JSON with a `D2` key. The [container entry point](../integration/direct_run.sh) prepares only D2 and invokes `rpcl-run queue`.
 
 The D2 result should reach `PENDING_ARCHIVE`. The ledger should contain rollout, telemetry, window, video and pending archive stages. Use the actual full path from the run to repeat the structural check in the analysis environment:
 

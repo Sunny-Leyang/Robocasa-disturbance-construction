@@ -2,6 +2,8 @@
 
 Change the state of the task-related cabinet door during placement. The frozen example uses **StackBowlsCabinet**, Composite Pretrain human episode **30** at transition **591**.
 
+To choose a different environment or parent, start with [parent screening](select-parent.md). The example below uses its original frozen job.
+
 ## 1. Download the official parent
 
 Run in the RoboCasa environment. Use the printed Pretrain human path for the next step. The task filter may download other splits. See the [RoboCasa dataset guide](https://robocasa.ai/docs/build/html/datasets/using_datasets.html).
@@ -61,15 +63,15 @@ Private inputs start at task-aware physical certification. Obtain the frozen acc
 
 The archive case is `D4/StackBowlsCabinet_ep000030_event0591`. Use its `full_v12/job.json` and `taskaware_code_v12/observe_worker.py`, together with the pinned source catalog, runtime and model assets. For the read-only mount configuration and EGL build commands, follow the [shared container setup in the D2 guide](d2-walkthrough.md#4-replay-and-verify-the-frozen-example).
 
-The shared launcher prepares all four configs. Preparing the configs requires the complete four-family archive, even for the single-family command below. In a provisioned container, run the preparation commands from the [container entry point](../integration/direct_run.sh) through `prepare_queue.py` before using that command. The shipped container starts with `RUN_ROOT=/isolated`. This is the container-side output mount. On the host, choose its location with the launcher configuration’s `output` field. The generated configs live under `$RUN_ROOT/jobs`. Pass this family's Job to the queue. Run with a fresh output root for a new attempt.
+Also mount the D4 source-validation receipt `source_policy_v1/D4_ep30.source_validation_v3.json` at its frozen path under the archive root. This receipt sits beside the D4 directory in the original archive.
+
+Use the shared container setup with this family's archive tree and a wrapper checksum JSON containing `D4`. From the host checkout, choose a fresh output directory in the config and run:
 
 ```sh
-RUN_ROOT=/isolated
-rpcl-run queue --ledger "$RUN_ROOT/ledger" \
-  --trusted-contracts "$RUN_ROOT/jobs/trusted.json" \
-  --launchers "$RUN_ROOT/jobs/launchers.json" \
-  "$RUN_ROOT/jobs/D4.json"
+python3 integration/run_container.py replay-config.json --family D4
 ```
+
+The launcher prepares only D4 and runs it through SQLite.
 
 Expect `PENDING_ARCHIVE` and five ledger stages covering the full rollout, telemetry, event window, video and pending review manifest. Set `FULL` to the complete rollout's HDF5 path from the ledger, then check its structure and alignment.
 

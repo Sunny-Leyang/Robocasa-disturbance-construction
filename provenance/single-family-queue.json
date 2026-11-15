@@ -1,0 +1,64 @@
+{
+  "code": "e7ee023",
+  "gpu": 1,
+  "isolated_containers_removed": true,
+  "families": {
+    "D1": {
+      "job": "519228f180e637fe53f53c959e3e7d5d85ab86b021bb907d130fb7f837aed0ec",
+      "archive_mount_targets": [
+        "/data/rpcl/newest_disturbance_data/D1"
+      ],
+      "stages": [
+        "pending_archive",
+        "rollout",
+        "telemetry",
+        "video",
+        "window"
+      ],
+      "full_sha256": "475fd7cf5253b5b261ee73e53f5fa601289e04d0733a1a189c60a9992a2441aa"
+    },
+    "D2": {
+      "job": "bde2f606a4859dd0b64fdab3fe0b5a106187bde61e7197f5ec5bbf766c1b301c",
+      "archive_mount_targets": [
+        "/data/rpcl/newest_disturbance_data/D2"
+      ],
+      "stages": [
+        "pending_archive",
+        "rollout",
+        "telemetry",
+        "video",
+        "window"
+      ],
+      "full_sha256": "506663c91714696ce1a8fb0573d32463e1d2989d66ea7b25af7ce4f7f792ad27"
+    },
+    "D3": {
+      "job": "e5a8ee20cb328d2129796b9e64efd3b43faf19b5651db7bbb6feeb057b5f3ccc",
+      "archive_mount_targets": [
+        "/data/rpcl/newest_disturbance_data/D3"
+      ],
+      "stages": [
+        "pending_archive",
+        "rollout",
+        "telemetry",
+        "video",
+        "window"
+      ],
+      "full_sha256": "af93dc9a9e4414ae016a650aa1addcd94466c9c4c88536365ec035c6ac8d5c70"
+    },
+    "D4": {
+      "job": "741c0a8c258ce1f450b7c8e60c456fa870bbe42a219675c07aeda2b8fc786dd1",
+      "archive_mount_targets": [
+        "/data/rpcl/newest_disturbance_data/D4",
+        "/data/rpcl/newest_disturbance_data/source_policy_v1/D4_ep30.source_validation_v3.json"
+      ],
+      "stages": [
+        "pending_archive",
+        "rollout",
+        "telemetry",
+        "video",
+        "window"
+      ],
+      "full_sha256": "32bb22b280eb9bc733b4a349c4207c03bb39655ea651ee2b57334be3612c4f8e"
+    }
+  }
+}
