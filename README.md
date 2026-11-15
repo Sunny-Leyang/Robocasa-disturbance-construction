@@ -14,9 +14,9 @@
 
 ## Overview
 
-RPCL studies when a robot should verify its execution. This repository constructs controlled physical disturbances in RoboCasa so researchers can compare a disturbed rollout with its nominal parent demonstration. For example, moving the bowl during a placement changes where the robot needs to place the object. A paired comparison helps evaluate whether the Verification Head responds to that change and how often it triggers during normal execution.
+RPCL studies when a robot should verify its execution. This repository builds paired examples for that question. Each pair starts from an official RoboCasa Composite Pretrain human demonstration. The nominal parent shows normal execution. In the disturbed rollout, the simulator changes one task-relevant part of the scene at a selected transition and continues replaying the recorded actions. For example, D2 moves the receiving bowl during placement. This lets researchers test whether the Verification Head responds to an external change and how often it triggers during normal execution.
 
-The source is official RoboCasa Composite Pretrain human demonstrations. Keep all variants of the same parent in the same split. The pipeline retains complete trajectories, intervention records, and derived event windows for review. Intervention time, visible onset, task failure, and Verification labels require distinct evidence. Legacy positive intervals and UNKNOWN values should not be used as onset ground truth.
+The pipeline retains the full trajectory, action and state records, intervention evidence, and a derived event window. The event transition records when the simulator applies the intervention. When the effect first becomes visible and whether the task fails require separate evidence. Keep all variants of the same parent in the same data split. Human QA and training-label eligibility are tracked separately.
 
 ## Worked Examples
 
@@ -100,13 +100,12 @@ The recorded example uses episode 88 from version directory `20250804`. A differ
 
 ## Quick Start
 
-From this checkout, activate the analysis environment created in [Installation](#installation). Replace the placeholder with the LeRobot directory printed above. The command finds episode 88, checks the official annotations, and prints the D2 plan as JSON.
+From this checkout, activate the analysis environment created in [Installation](#installation). At the prompt, paste the LeRobot directory printed above. A path relative to the checkout also works. The command finds episode 88, checks the official annotations, and prints the D2 plan as JSON.
 
 ```sh
 . .venv/bin/activate
-# Set ROBOCASA_PATH manually
-ROBOCASA_PATH="/"
-SOURCE="${ROBOCASA_PATH}/StoreLeftoversInBowl/20250804/lerobot"
+printf "Paste the RoboCasa LeRobot directory: "
+IFS= read -r SOURCE
 python - "$SOURCE" <<'PYCODE'
 import json
 import sys

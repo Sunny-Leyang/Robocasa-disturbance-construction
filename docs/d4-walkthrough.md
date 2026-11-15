@@ -19,11 +19,12 @@ For exact replay, match the version and source hashes in the frozen Job's source
 
 ## 2. Check the event window
 
-From the RPCL checkout, activate the analysis environment from [Installation](../README.md#installation). Set `SOURCE` to the printed LeRobot path. This step requires the episode Parquet annotations and the task vocabulary in `meta/tasks.jsonl`.
+From the RPCL checkout, activate the analysis environment from [Installation](../README.md#installation). At the prompt, paste the printed LeRobot path or a path relative to the checkout. This step requires the episode Parquet annotations and the task vocabulary in `meta/tasks.jsonl`.
 
 ```sh
 . .venv/bin/activate
-SOURCE="/absolute/path/to/StackBowlsCabinet/lerobot"
+printf "Paste the RoboCasa LeRobot directory: "
+IFS= read -r SOURCE
 python - "$SOURCE" <<'PYCODE'
 import json
 import sys
@@ -60,7 +61,7 @@ Private inputs start at task-aware physical certification. Obtain the frozen acc
 
 The archive case is `D4/StackBowlsCabinet_ep000030_event0591`. Use its `full_v12/job.json` and `taskaware_code_v12/observe_worker.py`, together with the pinned source catalog, runtime and model assets. For the read-only mount configuration and EGL build commands, follow the [shared container setup in the D2 guide](d2-walkthrough.md#4-replay-and-verify-the-frozen-example).
 
-The shared launcher prepares all four configs. To prepare without running the batch, execute the `prepare_queue.py` command in the container entry point, then run the single-family command below. The generated configs normally live under `/isolated/jobs`. Pass this family's Job to the queue. Run with a fresh output root for a new attempt.
+The shared launcher prepares all four configs. To prepare without running the batch, execute the `prepare_queue.py` command in the container entry point, then run the single-family command below. The shipped container starts with `RUN_ROOT=/isolated`. This is the container-side output mount. On the host, choose its location with the launcher configuration’s `output` field. The generated configs live under `$RUN_ROOT/jobs`. Pass this family's Job to the queue. Run with a fresh output root for a new attempt.
 
 ```sh
 RUN_ROOT=/isolated
