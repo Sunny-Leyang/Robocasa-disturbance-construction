@@ -15,7 +15,7 @@
 
 ## Overview
 
-RPCL studies when a robot should verify its execution. This repository builds paired examples for that question. Each pair starts from an official RoboCasa Composite Pretrain human demonstration. The nominal parent shows normal execution. In the disturbed rollout, the simulator changes one task-relevant part of the scene at a selected transition and continues replaying the recorded actions. In this pipeline, Disturbance is defined as an ask-relevant external environmental change that is not explained by the robot's current embodied state and executed action.For example, D2 moves the receiving bowl during placement. This lets researchers test whether the Verification Head responds to an external change and how often it triggers during normal execution.
+RPCL studies when a robot should verify its execution. This repository builds paired examples for that question. Each pair starts from an official RoboCasa Composite Pretrain human demonstration. The nominal parent shows normal execution. In the disturbed rollout, the simulator changes one task-relevant part of the scene at a selected transition and continues replaying the recorded actions. In this pipeline, Disturbance is defined as an ask-relevant external environmental change that is not explained by the robot's current embodied state and executed action.
 
 The pipeline retains the full trajectory, action and state records, intervention evidence, and a derived event window. The event transition records when the simulator applies the intervention. When the effect first becomes visible and whether the task fails require separate evidence. Keep all variants of the same parent in the same data split. Human QA and training-label eligibility are tracked separately.
 
