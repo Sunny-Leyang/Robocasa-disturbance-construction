@@ -7,9 +7,12 @@ import numpy as np
 from rpcl_generation_v2 import VERSION, sha256, plan_candidate
 
 FRAME_KEYS = {'rgb', 'state', 'timestamps', 'next.done', 'next.reward', 'source_next.done',
-              'source_next.reward', 'subtask_idx', 'task_index', 'annotation.human.subtask_stage'}
+              'source_next.reward', 'runtime_result_valid', 'subtask_idx', 'task_index',
+              'annotation.human.subtask_stage', 'source_frame_index', 'source_native_time',
+              'runtime_sim_time'}
 TRANSITION_KEYS = {'action', 'embodied_state', 'disturbance_label', 'disturbance_labels',
-                  'verification_label', 'verification_labels', 'ready_to_verify_label', 'ready_to_verify_labels'}
+                  'verification_label', 'verification_labels', 'ready_to_verify_label', 'ready_to_verify_labels',
+                  'disturbance_supervision_valid'}
 
 
 def metadata(h):
@@ -63,6 +66,14 @@ def validated_contract(path, *, evidence_only=False):
                 raise ValueError('INVALID_REQUIRED_DATASET:' + key)
         if not np.all(np.diff(h['timestamps'][:].reshape(-1)) > 0):
             raise ValueError('NONMONOTONIC_TIMESTAMPS')
+        if 'runtime_result_valid' in h:
+            valid = h['runtime_result_valid'][:]
+            if valid.shape != (n,) or not valid[:-1].all() or valid[-1]:
+                raise ValueError('RUNTIME_RESULT_VALIDITY_MISMATCH')
+        if ('disturbance_supervision_valid' in h
+                and h.attrs.get('disturbance_supervision_status') == 'PENDING_SCIENTIFIC_LABEL_PROTOCOL'
+                and h['disturbance_supervision_valid'][:].any()):
+            raise ValueError('PENDING_SUPERVISION_CANNOT_HAVE_VALID_LABELS')
         for key, ds in h.items():
             if not isinstance(ds, h5py.Dataset): raise ValueError('UNSUPPORTED_GROUP:' + key)
             if ds.ndim:

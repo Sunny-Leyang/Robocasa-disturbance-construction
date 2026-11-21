@@ -297,6 +297,17 @@ def _write_label_file(
     report_positive_windows_per_segment: int,
     in_place: bool,
 ) -> dict[str, Any]:
+    # This is the Completion/nominal label builder. Never overwrite or silently
+    # reuse an injected Full's legacy event labels as approved Stage-B targets.
+    # Check before copying, unlinking a destination, or opening in write mode.
+    with h5py.File(source_path, "r") as source:
+        if "metadata_json" in source:
+            raw = source["metadata_json"][()]
+            metadata = json.loads(raw.decode() if isinstance(raw, bytes) else raw)
+            event = metadata.get("event") or {}
+            if (event.get("intervention_frame") is not None
+                    or metadata.get("generation_protocol_v2", {}).get("injection_transition") is not None):
+                raise ValueError("DISTURBANCE_FULL_REQUIRES_SEPARATE_APPROVED_LABEL_PROTOCOL")
     if in_place:
         if source_path.resolve() != dest_path.resolve():
             raise ValueError("in-place label generation requires source_path == dest_path")
