@@ -1,5 +1,7 @@
 # Worked example for D4
 
+For the current task-admission, split, QA and label requirements, read the [generation pipeline](generation-pipeline.md) and [dated production status](production-status.md). This page reproduces a historical frozen example; its replay evidence does not qualify every task in the newer roster.
+
 Change the state of the task-related cabinet door during placement. The frozen example uses **StackBowlsCabinet**, Composite Pretrain human episode **30** at transition **591**.
 
 To choose a different environment or parent, start with [parent screening](select-parent.md). The example below uses its original frozen job.

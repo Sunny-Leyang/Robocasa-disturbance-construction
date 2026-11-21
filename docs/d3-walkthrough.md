@@ -1,5 +1,7 @@
 # Worked example for D3
 
+For the current task-admission, split, QA and label requirements, read the [generation pipeline](generation-pipeline.md) and [dated production status](production-status.md). This page reproduces a historical frozen example; its replay evidence does not qualify every task in the newer roster.
+
 Move an independent obstacle near the active placement workspace. Any later contact requires separate evidence. The frozen example uses **SteamInMicrowave**, Composite Pretrain human episode **20** at transition **208**.
 
 To choose a different environment or parent, start with [parent screening](select-parent.md). The example below uses its original frozen job.

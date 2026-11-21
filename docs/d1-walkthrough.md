@@ -1,5 +1,7 @@
 # Worked example for D1
 
+For the current task-admission, split, QA and label requirements, read the [generation pipeline](generation-pipeline.md) and [dated production status](production-status.md). This page reproduces a historical frozen example; its replay evidence does not qualify every task in the newer roster.
+
 Move the object the robot is about to grasp. The frozen event precedes certified first gripper contact. The frozen example uses **KettleBoiling**, Composite Pretrain human episode **60** at transition **177**.
 
 To choose a different environment or parent, start with [parent screening](select-parent.md). The example below uses its original frozen job.

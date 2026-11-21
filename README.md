@@ -3,6 +3,7 @@
 ## Table of Contents
 
 - [Overview](#overview)
+- [Current Generation Workflow](#current-generation-workflow)
 - [Worked Examples](#worked-examples)
 - [Screen Environments and Parents](docs/select-parent.md)
 - [Project Structure](#project-structure)
@@ -25,6 +26,16 @@ Stage B groups disturbances by the role that changes during execution. Moving an
 
 FailCoT and ViFailback provide comparisons for failure diagnosis. In one audited FailCoT BridgeDataV2 execution pair, both records use the same images and differ in the spatial instruction. ViFailback's annotated trajectories show how failures can be localized to subtasks and keyframes. These comparisons motivate retaining both the intended task and evidence of what changed. RPCL's four family labels describe the injected scene change. Failure and correction can be assessed separately from that intervention. [FailCoT pair audit](https://github.com/Sunny-Leyang/VLM-failure-detection-notes/blob/main/failure%20dataset/FailCoT/FC-001_Execution_Pair_Provenance.md) · [ViFailback taxonomy audit](https://github.com/Sunny-Leyang/VLM-failure-detection-notes/blob/main/failure%20dataset/ViFailback/VF-002_Failure_Taxonomy.md)
 
+## Current Generation Workflow
+
+For a first reading, follow the [researcher pipeline guide](docs/generation-pipeline.md): source and split → task/family admission → parent and event screening → physical candidate and continuous prefix → frozen job → genuine full → independent readback and deduplication → human QA and evidence-based labels. It explains what each step establishes and what inputs you need to proceed.
+
+The latest read-only production snapshot, captured **November 20, 2026 (EST)**, reports **D1: 72, D2: 51, D3: 26, D4: 7** engineering fulls. All four families still have **zero label-eligible and zero dataset-accepted samples** in that monitor. Production is in **TASK_FIRST** mode with bulk dispatch disabled; the 2,400-full quota is a configured target, not a completed dataset or a command to launch. See [status and evidence](docs/production-status.md).
+
+The November 20 roster audit describes 26 active task/family pairs across 22 tasks, including proposed train and validation probes. A roster proposal, a task admitted by the runtime, and a validated sample are separate records. The [admission guide](docs/generation-pipeline.md#2-admit-a-taskfamily-pair) explains this distinction and the current expansion beyond the internal Pretrain24 pool.
+
+This checkout's tested generation interface replays the **four frozen examples below**, including one-family-only archive mounting. The newer production task-first dispatcher and admission audit remain private operational tooling; this update documents their requirements without claiming that `rpcl-run queue` implements them. Newly downloaded official data alone supports inspection and temporal screening; exact physical replay still needs the private inputs listed below.
+
 ## Worked Examples
 
 Start with the RoboCasa download and event-window commands for your family. At the archive step, obtain the frozen job, reviewed evidence, wrapper, and matched Linux EGL runtime and model assets.
@@ -44,6 +55,9 @@ D1–D4 come from the RPCL Stage B Head Data Construction research notes, sectio
 rpcl-disturbance-data-construction-pipeline/
 ├── README.md                          # Start here for scope, setup, and reproduction
 ├── docs/
+│   ├── generation-pipeline.md          # Task admission through full rollout and label review
+│   ├── select-parent.md               # Screen official environments and temporal spans
+│   ├── production-status.md           # Dated production counts and evidence limits
 │   ├── d1-walkthrough.md              # Official demo to candidate planning, replay, and validation
 │   ├── d2-walkthrough.md              # Official demo to candidate planning, replay, and validation
 │   ├── d3-walkthrough.md              # Official demo to candidate planning, replay, and validation
@@ -68,7 +82,7 @@ rpcl-disturbance-data-construction-pipeline/
 
 Start with the D2 walkthrough to inspect a nominal demonstration and plan an event window. The `integration/` scripts handle frozen-job replay when the required private inputs and simulator are available. See the [worked D2 example](docs/d2-walkthrough.md).
 
-The [production status snapshot](docs/production-status.md) records completed fulls, human QA, and dataset acceptance for D1, D3, and D4.
+The [production status snapshot](docs/production-status.md) records completed fulls, human QA, and dataset acceptance for all four families. Historical snapshots are retained.
 
 ## What You Can Reproduce
 
