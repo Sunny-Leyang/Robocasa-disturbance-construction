@@ -20,7 +20,8 @@ def publish_without_overwrite(staged: Path, final: Path) -> None:
 
 
 class StreamingRGB:
-    def __init__(self, path: Path, frames: int, height: int, width: int):
+    def __init__(self, path: Path, frames: int, height: int, width: int,
+                 native_height: int | None = None, native_width: int | None = None):
         self.path = Path(path)
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.staged = self.path.with_suffix(self.path.suffix + ".partial")
@@ -30,6 +31,18 @@ class StreamingRGB:
         self.shape = (int(frames), int(height), int(width), 3)
         self.dataset = self.h5.create_dataset("rgb", shape=self.shape, dtype="uint8",
             chunks=(1, height, width, 3), compression="gzip")
+        self.native_dataset = None
+        self.qa_dataset = None
+        self.native_count = 0
+        self.qa_count = 0
+        if native_height is not None or native_width is not None:
+            if (native_height,native_width,height,width)!=(256,256,368,640):
+                self.h5.close()
+                raise ValueError('NATIVE256_CANONICAL_SHAPE_REQUIRED')
+            self.native_dataset = self.h5.create_dataset('rgb_native256',
+                shape=(int(frames),256,256,3),dtype='uint8',chunks=(1,256,256,3),compression='gzip')
+            self.qa_dataset = self.h5.create_dataset('rgb_qa_wide',
+                shape=(int(frames),368,640,3),dtype='uint8',chunks=(1,368,640,3),compression='gzip')
         self.count = 0
         self.write_seconds = 0.0
         self.published = False
@@ -45,6 +58,28 @@ class StreamingRGB:
         self.count += 1
         self.write_seconds += time.perf_counter() - start
 
+    def append_media(self, native: np.ndarray, canonical: np.ndarray) -> None:
+        from rpcl_native256_media_v1 import canonical_from_native
+        if self.native_dataset is None or self.native_count != self.count or self.qa_count != self.count+1:
+            raise ValueError('NATIVE_CANONICAL_STREAM_ALIGNMENT')
+        if not np.array_equal(canonical,canonical_from_native(native)):
+            raise ValueError('CANONICAL_MUST_DERIVE_FROM_NATIVE256')
+        if self.count >= self.shape[0]:
+            raise ValueError('Too many native RGB frames')
+        start=time.perf_counter()
+        self.native_dataset[self.count]=native
+        self.native_count+=1
+        self.write_seconds+=time.perf_counter()-start
+        self.append(canonical)
+
+    def append_qa(self, frame: np.ndarray) -> None:
+        if self.qa_dataset is None or self.qa_count != self.count or self.count >= self.shape[0]:
+            raise ValueError('QA_NATIVE_STREAM_ALIGNMENT')
+        if frame.dtype != np.uint8 or frame.shape != (368,640,3):
+            raise ValueError('QA_WIDE_RGB_SHAPE')
+        start=time.perf_counter();self.qa_dataset[self.count]=frame;self.qa_count+=1
+        self.write_seconds+=time.perf_counter()-start
+
     def close(self) -> None:
         if self.h5.id.valid:
             self.h5.close()
@@ -57,6 +92,8 @@ def staged_hdf5(path: Path, rgb):
     if isinstance(rgb, StreamingRGB):
         if rgb.path != path or rgb.count != rgb.shape[0]:
             raise ValueError(f"Incomplete streamed RGB: {rgb.count}/{rgb.shape[0]}")
+        if rgb.native_dataset is not None and (rgb.native_count != rgb.count or rgb.qa_count != rgb.count):
+            raise ValueError('Incomplete native RGB stream')
         h5, staged = rgb.h5, rgb.staged
     else:
         path.parent.mkdir(parents=True, exist_ok=True)

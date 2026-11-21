@@ -732,6 +732,7 @@ def _save_hdf5(
     source: str,
     source_native_times: np.ndarray | None = None,
     runtime_sim_times: np.ndarray | None = None,
+    native_media_records: list[dict[str, Any]] | None = None,
 ) -> None:
     frames = int(rgb.shape[0])
     transitions = frames - 1
@@ -773,6 +774,9 @@ def _save_hdf5(
     with staged_hdf5(path, rgb) as h5:
         if not isinstance(rgb, StreamingRGB):
             h5.create_dataset("rgb", data=rgb, dtype="uint8", compression="gzip")
+        if native_media_records is not None:
+            from rpcl_native256_media_v1 import write_media_records
+            write_media_records(h5,native_media_records)
         h5.create_dataset("state", data=state, dtype="float32", compression="gzip")
         h5.create_dataset("action", data=action, dtype="float32", compression="gzip")
         h5.create_dataset(
@@ -847,6 +851,17 @@ def replay_and_inject(
     lerobot_actions = episode["lerobot_actions"].copy()
     frame_count = len(dataframe)
     transitions = frame_count - 1
+    native_media = getattr(args,'native_media_contract',None)
+    if mode == 'disturbance' and not getattr(args,'prefix_only',False):
+        if native_media is None:
+            raise ValueError('FROZEN_NATIVE256_MEDIA_BINDING_REQUIRED_FOR_NEW_FULL')
+        from rpcl_native256_media_v1 import load_frozen_media_contract
+        if (native_media != load_frozen_media_contract(args.native_media_binding)
+                or native_media['frames'] != frame_count or native_media['camera'] != args.camera):
+            raise ValueError('FROZEN_NATIVE256_SOURCE_CAMERA_FRAME_SCOPE_CHANGED')
+        if ((int(args.output_height),int(args.output_width)) != (368,640)
+                or args.no_rgb or int(getattr(args,'video_skip',1)) != 1):
+            raise ValueError('COMPLETE_NATIVE256_AND_CANONICAL_MEDIA_REQUIRED')
     requested_intervention_frame = int(args.intervention_frame)
     intervention_frame = requested_intervention_frame
     if not 0 <= intervention_frame < transitions:
@@ -946,8 +961,10 @@ def replay_and_inject(
 
         output_states: list[np.ndarray] = []
         runtime_sim_times: list[float] = []
+        native_media_records: list[dict[str,Any]] = []
         io_timing["environment_initialization_s"] = time.perf_counter()-phase_start
-        output_rgb = StreamingRGB(output_path, frame_count, int(args.output_height), int(args.output_width))
+        output_rgb = StreamingRGB(output_path, frame_count, int(args.output_height), int(args.output_width),
+            **({'native_height':256,'native_width':256} if native_media is not None else {}))
         rewards = np.zeros(frame_count, dtype=np.float32)
         dones = np.zeros(frame_count, dtype=bool)
         event_metadata: dict[str, Any] | None = None
@@ -1007,9 +1024,25 @@ def replay_and_inject(
                         raise
             if not args.no_rgb:
                 render_start = time.perf_counter()
-                rgb = _render_frame(env, args)
+                if native_media is not None:
+                    from rpcl_native256_media_v1 import render_sample
+                    native,rgb,media_record = render_sample(env,args.camera,frame_index,
+                        float(states[frame_index,0]),float(dataframe['timestamp'].iloc[frame_index]),
+                        native_media['render']['fps'],frame_index if frame_index<transitions else -1,
+                        roles=args.native_media_roles,
+                        capture_roles=intervention_frame-8<=frame_index<intervention_frame+9,
+                        qa_sink=output_rgb.append_qa)
+                    media_record['sampling_phase'] = ('FRAME_E_PRE_INJECTION' if frame_index==intervention_frame
+                        else 'POST_INJECTION_CONTROL_BOUNDARY' if frame_index>intervention_frame
+                        else 'NOMINAL_PREFIX_CONTROL_BOUNDARY')
+                    native_media_records.append(media_record)
+                else:
+                    rgb = _render_frame(env, args)
                 io_timing["render_s"] += time.perf_counter()-render_start
-                output_rgb.append(rgb)
+                if native_media is not None:
+                    output_rgb.append_media(native,rgb)
+                else:
+                    output_rgb.append(rgb)
                 if frame_index % 25 == 0 or frame_index == frame_count-1:
                     timing_path.write_text(json.dumps({**io_timing, "phase": "replay", "frames_written": output_rgb.count, "total_frames": frame_count, "rgb_write_s": output_rgb.write_seconds}, indent=2))
 
@@ -1343,6 +1376,15 @@ def replay_and_inject(
                 "The event is applied after frame t and before transition t -> t+1.",
             ],
         }
+        if native_media is not None:
+            from rpcl_native256_media_v1 import media_contract
+            metadata['media_representation']=media_contract(args.camera,native_media['render']['fps'])
+            metadata['native_media_contract_binding']=args.native_media_binding
+            metadata['native_media_frozen_contract']=native_media
+            metadata['media_sampling_phase']={
+                'frame_E':'RENDERED_BEFORE_TRANSITION_E_INJECTION',
+                'first_post_injection_control_boundary_frame':intervention_frame+1,
+                'visible_or_physical_onset':'PENDING_NOT_INFERRED_FROM_CAPTURE_PHASE'}
         # Keep the full episode and exactly the original transition alignment.
         effective_duration = (transitions-intervention_frame if int(args.label_duration) <= 0
                               else min(int(args.label_duration), transitions-intervention_frame))
@@ -1364,6 +1406,7 @@ def replay_and_inject(
             timestamps=timestamps,
             source_native_times=states[:frame_count, 0],
             runtime_sim_times=np.asarray(runtime_sim_times, dtype=np.float64),
+            native_media_records=native_media_records if native_media is not None else None,
             disturbance_labels=disturbance_labels,
             verification_labels=verification_labels,
             next_reward=rewards,

@@ -296,6 +296,16 @@ def inspect_hdf5(path: str | Path, source_subtasks: list[dict[str, Any]] | None 
         if "source_frame_index" in h5:
             if not np.array_equal(h5["source_frame_index"][:], np.arange(frames)):
                 errors.append("SOURCE_FRAME_INDEX_BINDING")
+        native_media = {"status":"UNKNOWN_LEGACY_NATIVE256_NOT_RECORDED"}
+        if 'native256_media_contract' in h5.attrs:
+            try:
+                from rpcl_native256_media_v1 import validate_hdf5_native_media
+                # This independent contract path validates actual native/canonical
+                # pixels as well as the small arrays; old Full inspection stays read-only.
+                native_media = validate_hdf5_native_media(h5,verify_pixels=True)
+            except (ValueError,KeyError,TypeError) as error:
+                native_media = {"status":"FAIL_NATIVE256_MEDIA_CONTRACT","reason":str(error)}
+                errors.append("NATIVE256_MEDIA_CONTRACT")
         boundary = None
         if event is not None and segments is not None:
             boundary = inspect_boundaries(frames, event, segments, positive)
@@ -306,8 +316,11 @@ def inspect_hdf5(path: str | Path, source_subtasks: list[dict[str, Any]] | None 
                 "legacy_label_dataset": labels_key if labels is not None else None,
                 "media_provenance": nominal.get("media_provenance", {"status": "UNKNOWN"}),
                 "clock_binding": clock,
+                "native_media": native_media,
                 "task_outcome": reward,
-                "read_scope": "metadata,shape,small_arrays_only; RGB not read; Full SHA not recomputed"}
+                "read_scope": ("native256 profile: metadata/small arrays and all native/canonical/QA RGB frames; Full SHA not recomputed"
+                               if 'native256_media_contract' in h5.attrs else
+                               "metadata,shape,small_arrays_only; RGB not read; Full SHA not recomputed")}
 
 
 def build_sidecar(inspection: dict[str, Any], execution_identity: dict[str, Any],
@@ -331,6 +344,7 @@ def build_sidecar(inspection: dict[str, Any], execution_identity: dict[str, Any]
                            "ignore_interval": {"status": "PENDING_PROTOCOL", "transition_range": None}},
         "boundaries": copy.deepcopy(inspection.get("boundaries")),
         "media_provenance": copy.deepcopy(inspection.get("media_provenance", {"status": "UNKNOWN"})),
+        "native_media": copy.deepcopy(inspection.get("native_media", {"status": "UNKNOWN_LEGACY_NATIVE256_NOT_RECORDED"})),
         "task_outcome": copy.deepcopy(inspection.get("task_outcome", {"actual_terminal_success": "UNKNOWN"})),
         "clock_binding": copy.deepcopy(inspection.get("clock_binding", {"status": "UNKNOWN"})),
         "supervision": {"status": "PENDING", "legacy_arrays": inspection.get("legacy_label_dataset"),
