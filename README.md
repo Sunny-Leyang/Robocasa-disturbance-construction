@@ -4,6 +4,7 @@
 
 - [Overview](#overview)
 - [Current Generation Workflow](#current-generation-workflow)
+- [External GPU Handoff](docs/gpu-handoff.md)
 - [Worked Examples](#worked-examples)
 - [Screen Environments and Parents](docs/select-parent.md)
 - [Project Structure](#project-structure)
@@ -16,7 +17,7 @@
 
 ## Overview
 
-RPCL studies when a robot should verify its execution. This repository builds paired examples for that question. Each pair starts from an official RoboCasa Composite Pretrain human demonstration. The nominal parent shows normal execution. In the disturbed rollout, the simulator changes one task-relevant part of the scene at a selected transition and continues replaying the recorded actions. In this pipeline, Disturbance is defined as an task-relevant external environmental change that is not explained by the robot's current embodied state and executed action.
+RPCL studies when a robot should verify its execution. This repository builds paired examples for that question. Each pair starts from an official RoboCasa Composite Pretrain human demonstration. The nominal parent shows normal execution. In the disturbed rollout, the simulator changes one task-relevant part of the scene at a selected transition and continues replaying the recorded actions. In this pipeline, Disturbance is defined as a task-relevant external environmental change that is not explained by the robot's current embodied state and executed action.
 
 The pipeline retains the full trajectory, action and state records, intervention evidence, and a derived event window. The event transition records when the simulator applies the intervention. When the effect first becomes visible and whether the task fails require separate evidence. Keep all variants of the same parent in the same data split. Human QA and training-label eligibility are tracked separately.
 
@@ -36,9 +37,15 @@ The November 20 roster audit describes 26 active task/family pairs across 22 tas
 
 This checkout's tested generation interface replays the **four frozen examples below**, including one-family-only archive mounting. The newer production task-first dispatcher and admission audit remain private operational tooling; this update documents their requirements without claiming that `rpcl-run queue` implements them. Newly downloaded official data alone supports inspection and temporal screening; exact physical replay still needs the private inputs listed below.
 
+### CPU discovery and external GPU handoff
+
+The supplied November 20 handoff adds task-first CPU discovery and leased GPU stages. Read the [handoff guide](docs/gpu-handoff.md) before using its metadata ZIP. Its two D3 PlaceFoodInBowls jobs (episodes 32 and 76) are **Static-only**, with unassigned splits and no Prefix/Full pass. Offline review found an incompatible coordinator index shape and two Job/model SHA binding mismatches in the supplied export; it is **not ready for direct execution**. The [offline audit command](docs/gpu-handoff.md#inspect-the-supplied-metadata-without-executing-jobs) reproduces these findings without production access.
+
+The handoff's latest successful engineering examples are D1 **LoadDishwasher ep54/E485**, D2 **DeliverStraw ep33/E627**, D3 **GatherCuttingTools ep38/E604** and D4 **DryDrinkware ep51/E192**. Their recorded hashes and execution boundaries are in the guide; this update did not rerun them. For an archived cross-environment smoke test, use the existing **D2 ep88** walkthrough with `--family D2`, after verifying the matched inputs and resources. KettleBoiling and SteamInMicrowave below remain historical replay examples outside the handoff's current training plan. StackBowlsCabinet has a reported task-unique D4 assignment, which needs reconciliation with the older proposed roster.
+
 ## Worked Examples
 
-Start with the RoboCasa download and event-window commands for your family. At the archive step, obtain the frozen job, reviewed evidence, wrapper, and matched Linux EGL runtime and model assets.
+These are the original archived replay examples. For new task-first construction and latest successful cases, use the [handoff guide](docs/gpu-handoff.md). Start with the RoboCasa download and event-window commands for your family. At the archive step, obtain the frozen job, reviewed evidence, wrapper, and matched Linux EGL runtime and model assets.
 
 | Family and intervention | Verified example | Reproduction commands | Where private archive access starts |
 | --- | --- | --- | --- |
@@ -55,6 +62,7 @@ D1–D4 come from the RPCL Stage B Head Data Construction research notes, sectio
 rpcl-disturbance-data-construction-pipeline/
 ├── README.md                          # Start here for scope, setup, and reproduction
 ├── docs/
+│   ├── gpu-handoff.md                 # CPU/GPU stage ownership, latest cases and export blockers
 │   ├── generation-pipeline.md          # Task admission through full rollout and label review
 │   ├── select-parent.md               # Screen official environments and temporal spans
 │   ├── production-status.md           # Dated production counts and evidence limits
@@ -71,6 +79,7 @@ rpcl-disturbance-data-construction-pipeline/
 ├── integration/
 │   ├── Dockerfile                     # Builds from the matched Linux EGL base image
 │   ├── environment.json               # Recorded simulator and package versions
+│   ├── audit_handoff_metadata.py      # Offline ZIP integrity and manifest-binding checks
 │   ├── prepare_queue.py               # Prepares inputs from the four frozen jobs
 │   ├── launch_wrapper.py              # Runs the selected family wrapper
 │   └── run_container.py               # Sets up mounts and starts the isolated container

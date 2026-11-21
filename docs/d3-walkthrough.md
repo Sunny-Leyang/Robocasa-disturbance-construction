@@ -1,5 +1,7 @@
 # Worked example for D3
 
+The handoff identifies SteamInMicrowave as a legacy replay example outside the current training plan. Its latest recorded D3 full is GatherCuttingTools ep38/E604; the two newer PlaceFoodInBowls exports remain Static-only. See [GPU handoff, evidence and execution blockers](gpu-handoff.md).
+
 For the current task-admission, split, QA and label requirements, read the [generation pipeline](generation-pipeline.md) and [dated production status](production-status.md). This page reproduces a historical frozen example; its replay evidence does not qualify every task in the newer roster.
 
 Move an independent obstacle near the active placement workspace. Any later contact requires separate evidence. The frozen example uses **SteamInMicrowave**, Composite Pretrain human episode **20** at transition **208**.

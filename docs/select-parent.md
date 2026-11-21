@@ -1,5 +1,7 @@
 # Screen environments and parent demonstrations
 
+The later [handoff](gpu-handoff.md#current-roster-versus-historical-examples) reports task-unique family assignment constraints. Resolve the current assignment and split before promoting a screened parent; the historical proposed roster is not sufficient.
+
 Before screening a new task, check the [current task/family admission workflow](generation-pipeline.md#2-admit-a-taskfamily-pair). The November 20 proposed roster includes tasks outside the internal Pretrain24 pool. Official source membership and annotation structure must be checked for each episode; a task name in a roster is insufficient.
 
 Start with the official Composite Pretrain human registry entry for a task that exercises the intended family. Use Pretrain for disturbance construction and keep Target separate. The worked examples reproduce frozen jobs. Screening another parent starts a new candidate and requires its own evidence.

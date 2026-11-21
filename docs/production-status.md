@@ -1,5 +1,12 @@
 # Production status
 
+## Later handoff supplement
+
+The supplied November 20 handoff preserves the 156 formal full records and separately reports 10 VAL_PROBE and 54 LEGACY_VALID records, with zero new external executions or formal full increment during preparation. Latest per-family examples and their catalog/readback scope are in the [GPU handoff guide](gpu-handoff.md). These categories are not interchangeable with this monitor's engineering, QA or training-eligibility counters.
+
+Its two exported D3 jobs are Static-only with unassigned splits. The later GPU probe reports device-open EPERM, and offline inspection of the supplied ZIP found index/model-binding defects. See the [review evidence](../provenance/handoff-review-20261120.json). No new live hardware check or physical rerun was performed in this repository update. The monitor snapshot below is retained unchanged.
+
+
 ## November 20, 2026 update (EST)
 
 Read-only observation captured at `2026-11-21T02:43:06.469906+00:00`; monitor heartbeat `2026-11-21T02:42:46.975714+00:00`. The [sanitized evidence summary](../provenance/production-update-20261120.json) pins the monitor, coverage, quota, task-first mode, current core contract and roster audit with SHA-256 hashes. These are reported operational counts, not a new independent validation of every underlying full.

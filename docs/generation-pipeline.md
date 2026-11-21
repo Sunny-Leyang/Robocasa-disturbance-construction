@@ -4,6 +4,8 @@ RPCL investigates when a robot should request verification during execution. Thi
 
 This guide reflects the read-only November 20, 2026 production review. The [evidence summary](../provenance/production-update-20261120.json) records source paths and SHA-256 hashes. Those absolute paths identify private evidence inside the laboratory container; they are not installation paths that a new reader must create. The [four walkthroughs](../README.md#worked-examples) provide executable commands for the archived examples.
 
+The later [GPU handoff review](gpu-handoff.md) adds task-unique assignment constraints, current successful cases and two Static-only exports. Its reported Q9 assignment is newer than the draft roster below; the exported metadata also has unresolved binding defects. Use D2 ep88 for the recommended historical smoke test, and do not treat the four-example default queue as a new training cohort.
+
 ## 1. Establish source membership and split
 
 Download the official **Composite Pretrain human** source using the family walkthrough. Resolve its registry entry and version, then retain the episode metadata, annotation vocabulary, Parquet, simulator states, model XML and source media identity. A folder name or an object-instance split alone does not establish official Pretrain membership. The repository's `verify_source` checks a reviewed catalog against the registry and file hashes; that catalog is a private reviewed input, not an automatic result of downloading data.
@@ -27,7 +29,7 @@ The taxonomy comes from Stage B research notes §15–15.1. The stage restrictio
 
 The new task-first process qualifies task/family pairs before bulk sampling. Its recorded sampling budget is **up to five distinct full parents per qualification target**. This is a recorded production bound, not a resource reservation for readers. A target in a plan grants no physical acceptance. The observed mode has bulk dispatch disabled.
 
-The November 20 roster audit distinguishes these proposed roles:
+The earlier November 20 roster audit distinguishes the following proposed roles. This historical table is not the final Q9 assignment: the later handoff assigns StackBowlsCabinet uniquely to D4 and identifies legacy tasks separately. See the [current handoff scope](gpu-handoff.md#current-roster-versus-historical-examples).
 
 | Family | Tasks listed as proposed train in the audit | Proposed validation probe |
 | --- | --- | --- |

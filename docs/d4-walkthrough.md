@@ -1,5 +1,7 @@
 # Worked example for D4
 
+The handoff reports StackBowlsCabinet as uniquely assigned to D4 under the later task plan. Its latest recorded D4 full is DryDrinkware ep51/E192, which uses a dedicated wrapper and publication adapter rather than this example’s generic queue path. See [GPU handoff, evidence and execution blockers](gpu-handoff.md).
+
 For the current task-admission, split, QA and label requirements, read the [generation pipeline](generation-pipeline.md) and [dated production status](production-status.md). This page reproduces a historical frozen example; its replay evidence does not qualify every task in the newer roster.
 
 Change the state of the task-related cabinet door during placement. The frozen example uses **StackBowlsCabinet**, Composite Pretrain human episode **30** at transition **591**.

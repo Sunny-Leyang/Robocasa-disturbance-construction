@@ -1,5 +1,7 @@
 # Worked example for D1
 
+The handoff identifies KettleBoiling as a legacy replay example outside the current training plan. Its latest recorded D1 full is LoadDishwasher ep54/E485. See [GPU handoff, evidence and execution blockers](gpu-handoff.md).
+
 For the current task-admission, split, QA and label requirements, read the [generation pipeline](generation-pipeline.md) and [dated production status](production-status.md). This page reproduces a historical frozen example; its replay evidence does not qualify every task in the newer roster.
 
 Move the object the robot is about to grasp. The frozen event precedes certified first gripper contact. The frozen example uses **KettleBoiling**, Composite Pretrain human episode **60** at transition **177**.

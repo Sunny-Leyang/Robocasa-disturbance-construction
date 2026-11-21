@@ -1,5 +1,7 @@
 # Worked example: moving the placement receptacle
 
+This StoreLeftoversInBowl ep88 example is the handoff’s recommended archived cross-environment smoke test; use `--family D2`. Its latest recorded production D2 full is DeliverStraw ep33/E627. See [GPU handoff, evidence and execution blockers](gpu-handoff.md).
+
 For the current task-admission, split, QA and label requirements, read the [generation pipeline](generation-pipeline.md) and [dated production status](production-status.md). This page reproduces a historical frozen example; its replay evidence does not qualify every task in the newer roster.
 
 The frozen example uses **StoreLeftoversInBowl**, Composite Pretrain human, episode **88**, version directory **20250804**. The original demonstration is the nominal parent. In the disturbed rollout, the placement bowl changes pose at transition **190** while the robot is executing the official `place` stage of `PickPlaceCounterToCounter`. The recorded stage spans frames `[151, 275)`. The derived event window is `[182, 199)`, giving 17 frames and 16 transitions. The Verification model's eight-transition input is a separate sampling unit. See the [recorded plan](../provenance/readonly-analysis.json).
