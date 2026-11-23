@@ -12,6 +12,7 @@ from disturbance_release_contract_v1 import (
     validate_media_mapping, validate_release, validate_split_consistency,
 )
 from disturbance_training_manifest_v1 import guard_disturbance_manifest
+from test_rpcl_window_context_v1 import fixture as window_context_fixture
 
 
 def segments():
@@ -47,6 +48,13 @@ def inspection():
             "legacy_label_dataset": "disturbance_labels",
             "boundaries": inspect_boundaries(70, 20, segments(), list(range(20, 36))),
             "media_provenance": media(), "task_outcome": {"actual_terminal_success": "UNKNOWN"}}
+
+
+def synthetic_temporal_evidence():
+    return {name: dict(transition=value, status="VERIFIED", evidence_sha256="d"*64,
+                       evidence_path="/SYNTHETIC_TEST_ONLY/temporal.json")
+            for name,value in [("injection_transition",20), ("first_visible_transition",21),
+                               ("positive_end_transition",22)]}
 
 
 class BoundaryTests(unittest.TestCase):
@@ -163,9 +171,12 @@ class ReleaseTests(unittest.TestCase):
 
     def test_explicit_synthetic_fully_bound_protocol_can_pass(self):
         labels = {"status": "APPROVED", "approved_protocol": {"version": "SYNTHETIC_TEST_ONLY", "sha256": "c" * 64,
-                                                                 "decision_evidence": "SYNTHETIC_TEST_ONLY"},
+                                                                 "decision_evidence": "SYNTHETIC_TEST_ONLY",
+                                                                 "positive_end_convention": "inclusive"},
                   "valid_mask": "VERIFIED", "label_binding": "VERIFIED_INDEPENDENTLY",
-                  "label_origin": "SYNTHETIC_TEST_APPROVED_ONSET"}
+                  "label_origin": "SYNTHETIC_TEST_APPROVED_ONSET",
+                  "realized_window_context": window_context_fixture(),
+                  "temporal_evidence": synthetic_temporal_evidence()}
         r = build_sidecar(inspection(), identity(), labels)
         self.assertTrue(r["release_validation"]["eligible"])
         self.assertFalse(r["accepted_sets"]["training_accepted"])
@@ -284,9 +295,12 @@ class ManifestGateTests(unittest.TestCase):
         labels = None
         if approved:
             labels = {"status": "APPROVED", "approved_protocol": {"version": "SYNTHETIC_ONLY", "sha256": "c" * 64,
-                                                                     "decision_evidence": "SYNTHETIC_ONLY"},
+                                                                     "decision_evidence": "SYNTHETIC_ONLY",
+                                                                     "positive_end_convention": "inclusive"},
                       "valid_mask": "VERIFIED", "label_binding": "VERIFIED_INDEPENDENTLY",
-                      "label_origin": "SYNTHETIC_TEST_APPROVED_ONSET"}
+                      "label_origin": "SYNTHETIC_TEST_APPROVED_ONSET",
+                      "realized_window_context": window_context_fixture(),
+                      "temporal_evidence": synthetic_temporal_evidence()}
         sidecar = build_sidecar(inspection(), identity(), labels)
         sidecar_path = root / "synthetic-sidecar.json"
         sidecar_path.write_text(json.dumps(sidecar))

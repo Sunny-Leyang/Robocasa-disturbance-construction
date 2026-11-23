@@ -13,7 +13,7 @@ import math
 from pathlib import Path
 from typing import Any
 
-VERSION = "disturbance-release-contract/1"
+VERSION = "disturbance-release-contract/2"
 MANIPULATION_STAGES = {"pick", "place"}
 
 
@@ -421,6 +421,22 @@ def validate_release(manifest: dict[str, Any]) -> dict[str, Any]:
             blockers.append("PROTECTED_VERIFICATION_VAL")
     if identity.get("target_domain") is True: blockers.append("TARGET_PROTECTED")
     labels = manifest.get("supervision", {})
+    # A 17-frame engineering clip does not validate the Loader's selected
+    # 8-transition windows. Recompute the five boundary checks from frame data.
+    from rpcl_window_context_v1 import validate_window_context
+    try:
+        context = labels.get("realized_window_context")
+        validate_window_context(context)
+        if (context.get("execution_id") != identity.get("execution_id")
+                or context.get("full_sha256") != identity.get("full_sha256")
+                or not identity.get("execution_id") or not identity.get("full_sha256")):
+            raise ValueError("WINDOW_FULL_IDENTITY_MISMATCH")
+        camera = manifest.get("media_provenance", {}).get("disturbed_render", {}).get("camera")
+        if not camera or any(context['frames'][i]['camera'] != camera
+                             for w in context['windows'] for i in range(w['start'], w['end'] + 1)):
+            raise ValueError("WINDOW_MEDIA_CAMERA_MISMATCH")
+    except (ValueError, TypeError, KeyError) as error:
+        blockers.append("REALIZED_WINDOW_CONTEXT:" + str(error))
     if labels.get("status") != "APPROVED": blockers.append("SCIENTIFIC_LABEL_PROTOCOL_PENDING")
     protocol = labels.get("approved_protocol") or {}
     if not all(protocol.get(k) for k in ("version", "sha256", "decision_evidence")):
@@ -429,6 +445,24 @@ def validate_release(manifest: dict[str, Any]) -> dict[str, Any]:
     if labels.get("label_binding") != "VERIFIED_INDEPENDENTLY": blockers.append("LABEL_BINDING_PENDING")
     if labels.get("label_origin") in {None, "legacy_fixed_interval", "boundary_clipped_legacy"}:
         blockers.append("LEGACY_LABEL_NOT_APPROVED_SUPERVISION")
+    temporal = labels.get("temporal_evidence") or {}
+    count = boundary.get("transition_count") if boundary else None
+    # Evidence is supplied by independent annotation; no onset is inferred here.
+    for name in ("injection_transition", "first_visible_transition", "positive_end_transition"):
+        record = temporal.get(name) or {}
+        value, digest = record.get("transition"), record.get("evidence_sha256")
+        limit = count
+        if name == "positive_end_transition":
+            convention = protocol.get("positive_end_convention")
+            if convention not in {"inclusive", "exclusive"}:
+                blockers.append("POSITIVE_END_CONVENTION_NOT_IN_APPROVED_PROTOCOL")
+            if convention == "exclusive" and type(count) is int:
+                limit = count + 1
+        if (type(value) is not int or type(limit) is not int or not 0 <= value < limit
+                or record.get("status") != "VERIFIED"
+                or not record.get("evidence_path") or not isinstance(digest, str)
+                or len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest)):
+            blockers.append("TEMPORAL_EVIDENCE_MISSING_OR_INVALID:" + name)
     if manifest.get("media_provenance", {}).get("status") != "VERIFIED_SOURCE_RENDER_PREPROCESS_CLOCK_BINDING":
         blockers.append("MEDIA_PROVENANCE_PENDING")
     elif not validate_media_mapping(manifest["media_provenance"]).get("evidence_complete"):
