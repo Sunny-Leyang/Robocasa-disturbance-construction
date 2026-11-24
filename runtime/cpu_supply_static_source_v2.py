@@ -207,7 +207,7 @@ def recipe_restock(port):
         attempted.add(episode)
         proc = subprocess.run(
             [sys.executable, "-B",
-             "/data/rpcl/rpcl_integrated_repair_20261124_v1/static_source_v4/runtime/restock_freeze_driver_source_v2.py",
+             str(HERE / "restock_freeze_driver_source_v2.py"),
              str(episode)],
             env=dict(os.environ, CUDA_VISIBLE_DEVICES="", MUJOCO_GL="disable"),
             text=True, capture_output=True, timeout=600)
@@ -245,7 +245,7 @@ def recipe_washing(port):
         attempted.add(episode)
         proc = subprocess.run(
             [sys.executable, "-B",
-             "/data/rpcl/rpcl_integrated_repair_20261124_v1/static_source_v4/runtime/washing_freeze_driver_source_v2.py",
+             str(HERE / "washing_freeze_driver_source_v2.py"),
              str(episode)],
             env=dict(os.environ, CUDA_VISIBLE_DEVICES="", MUJOCO_GL="disable"),
             text=True, capture_output=True, timeout=600)
