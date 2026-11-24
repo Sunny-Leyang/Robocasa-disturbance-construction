@@ -1,5 +1,7 @@
 # RPCL Disturbance Data Construction Pipeline
 
+Current Stage B development status is maintained in [PROGRESS.md](PROGRESS.md), with [engineering changes](CHANGELOG.md) and the [private development/deployment workflow](docs/development-workflow.md). This branch imports sanitized engineering history and preserves the existing release branch. Historical production snapshots below retain their original dates; consult PROGRESS for the latest verified observation.
+
 ## Table of Contents
 
 - [Overview](#overview)

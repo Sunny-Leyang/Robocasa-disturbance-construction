@@ -1,0 +1,12 @@
+{
+  "schema": "rpcl-git-hygiene-scan/1",
+  "observed_at_utc": "2026-11-24T17:22:26.924958+00:00",
+  "scanned_history_tip": "51755caf840188820029b60e55bc9a386388cbb9",
+  "all_reachable_blob_versions_checked": 287,
+  "largest_blob_bytes": 1551977,
+  "pending_files_checked": 17,
+  "findings": [],
+  "scope": "Pattern-based credential scan and size check of all branch-reachable history, including superseded versions, plus current pending files. Excluded paths separately recorded. Not a guarantee of complete secret detection.",
+  "original_release_history": "Reused unchanged; no force push or history deletion.",
+  "raw_data_or_model_binary_added": false
+}

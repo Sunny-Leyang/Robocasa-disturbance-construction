@@ -1,0 +1,505 @@
+{
+  "schema": "rpcl-isolated-history-export/1",
+  "base_remote_release_commit": "0a9af7cf61c615e43e59ab8e42799155430cb9ac",
+  "source_local_head": "8fe00e8a6335fe5410a735d01744524d5e41a19c",
+  "source_local_branch": "repair/muse-source-recovery-20261123",
+  "exported_history_tip": "51755caf840188820029b60e55bc9a386388cbb9",
+  "original_repository_untouched": true,
+  "method": "Replay source trees with path exclusions in an independent clone. Preserve exact commit identity whenever the tree and parent identities remain unchanged; otherwise preserve author, dates, message and map the new commit.",
+  "commits": [
+    {
+      "original_commit": "579200ac5f9c86f15eaae948c768bcdf8a404179",
+      "export_commit": "579200ac5f9c86f15eaae948c768bcdf8a404179",
+      "identity_preserved": true,
+      "subject": "Separate disturbance engineering evidence from training release and preserve runtime outcomes"
+    },
+    {
+      "original_commit": "2c8a89ac68445a733f4f69dbbb3aa0dd8178b1dd",
+      "export_commit": "2c8a89ac68445a733f4f69dbbb3aa0dd8178b1dd",
+      "identity_preserved": true,
+      "subject": "Add direct native256 disturbed media with frozen canonical and independent readback"
+    },
+    {
+      "original_commit": "0503ecf86254b05b7e325f568831fdd25911e9d0",
+      "export_commit": "0503ecf86254b05b7e325f568831fdd25911e9d0",
+      "identity_preserved": true,
+      "subject": "Require realized training window and temporal evidence; pin 800 injection targets"
+    },
+    {
+      "original_commit": "6c29768ba6936d3f812be3ea2e68bc2e2e48053f",
+      "export_commit": "541e815032ea92bfac66b5198c23ddcba775e04b",
+      "identity_preserved": false,
+      "subject": "Separate CPU source supply from Full qualification hashing and prevent task starvation"
+    },
+    {
+      "original_commit": "e074d41b4a0e4064d7f59604a59e5d82cd87026c",
+      "export_commit": "39b467c9c628334b5bb4b9c870e3f3e3f98cafc7",
+      "identity_preserved": false,
+      "subject": "Repair Muse source routes and exact Task-first broker continuation"
+    },
+    {
+      "original_commit": "1ad9407d0e270ff471db5cc8ed6830d5fc94735f",
+      "export_commit": "1c8d271c17b8381129599da3e85509845ed807eb",
+      "identity_preserved": false,
+      "subject": "Preserve frozen D1 events and verify single-door D4 source joints"
+    },
+    {
+      "original_commit": "0334f5564cfb4b755ec01bb788680a2519afc761",
+      "export_commit": "927d5d58c1e35a79f3c0577bd67b24d2d6db29f6",
+      "identity_preserved": false,
+      "subject": "Require independent acceptance and evidence-bound canonical training targets"
+    },
+    {
+      "original_commit": "e872ce353cfa4ac01f1a9cdec1a5d99484d07bfe",
+      "export_commit": "b12cadfcb68c16714d2126c37d8e4afd1a2c692d",
+      "identity_preserved": false,
+      "subject": "Bind frozen Restock obj2 Prefix to verified Static and current Q9"
+    },
+    {
+      "original_commit": "12119f6e139716ea806abb8015326ad860fad052",
+      "export_commit": "ea14712a9520ade6f78728ef3a4c6c0425a5498d",
+      "identity_preserved": false,
+      "subject": "Reject stopped or source-drifted Restock Prefix proofs before Full"
+    },
+    {
+      "original_commit": "c259194f32587625be81d3f6d63657b20662c67e",
+      "export_commit": "424135c895aa9d3fc9a6310c41a6b0193bb1dd74",
+      "identity_preserved": false,
+      "subject": "Measure Muse replay repair on HPC and isolate composite-controller API probe"
+    },
+    {
+      "original_commit": "63d1e8fb62c18f6aad4098677f9f415590c2ee22",
+      "export_commit": "36e6d26895866607a62d8902ef7326c5350a83aa",
+      "identity_preserved": false,
+      "subject": "Record real-source replay rejection and bounded second-parent diagnosis"
+    },
+    {
+      "original_commit": "ca06b31204cc29299a104e3c8842c9d9557c8adc",
+      "export_commit": "d3a1ceda90033150cb73ae22eb062d190a5d2f04",
+      "identity_preserved": false,
+      "subject": "Repair verified collection-start replay omission and guard prior Full recovery identity"
+    },
+    {
+      "original_commit": "4d09e1d6b3b833bd13b0a377aa04b773cad2b896",
+      "export_commit": "56096b776694c99d2a7dda0f6a9fef595ea33af3",
+      "identity_preserved": false,
+      "subject": "Preserve bounded early-stop replay screens and production-first selector candidate"
+    },
+    {
+      "original_commit": "8fe00e8a6335fe5410a735d01744524d5e41a19c",
+      "export_commit": "51755caf840188820029b60e55bc9a386388cbb9",
+      "identity_preserved": false,
+      "subject": "Implement and validate isolated source-state branch restoration and CPU injection proof"
+    }
+  ],
+  "excluded_paths": [
+    {
+      "path": "diagnostics/muse_replay_fidelity_v1/compare_contact_geometry.remote.py",
+      "reason": "laboratory-specific operational launcher; retained only in original local history",
+      "excluded_sha256_versions": [
+        "8fb97f073d2d33ec7d02f369f4389b22df1fd9f7bfa0e78a9cb8740770e7bc9c"
+      ]
+    },
+    {
+      "path": "diagnostics/muse_replay_fidelity_v1/diagnose_existing_ep67.remote.py",
+      "reason": "laboratory-specific operational launcher; retained only in original local history",
+      "excluded_sha256_versions": [
+        "7737a7a49374b34cac21c09d7d4f05c00c3355b4438039dc5a027e025cca651f"
+      ]
+    },
+    {
+      "path": "diagnostics/muse_replay_fidelity_v1/diagnose_replay_v3.remote.py",
+      "reason": "laboratory-specific operational launcher; retained only in original local history",
+      "excluded_sha256_versions": [
+        "546b9150fc65d833f4f6ca055a04fb8775f6691f0bd82e76deb65f239e44ab7f"
+      ]
+    },
+    {
+      "path": "diagnostics/muse_replay_fidelity_v1/diagnose_replay_v4.remote.py",
+      "reason": "laboratory-specific operational launcher; retained only in original local history",
+      "excluded_sha256_versions": [
+        "28d0819f794dce8d4feafc62258e595d4fc5ae53842a89683e3707ced5d1d88d"
+      ]
+    },
+    {
+      "path": "diagnostics/muse_replay_fidelity_v1/hpc_regressions.v1.stderr",
+      "reason": "raw console or extracted runtime/third-party source inspection; summarized research evidence retained",
+      "excluded_sha256_versions": [
+        "1b9010f3ee76d9299c23d33a008e23fde33424e267614ab416c262a38d66483f"
+      ]
+    },
+    {
+      "path": "diagnostics/muse_replay_fidelity_v1/summarize_replays.remote.py",
+      "reason": "laboratory-specific operational launcher; retained only in original local history",
+      "excluded_sha256_versions": [
+        "5090a6170d5d6e54350194b61b8d4a2940b9b54d0c3c22ba5bb536443c37769b"
+      ]
+    },
+    {
+      "path": "diagnostics/muse_replay_fidelity_v1/verify_real_source_runs.remote.py",
+      "reason": "laboratory-specific operational launcher; retained only in original local history",
+      "excluded_sha256_versions": [
+        "6975b7f8c1b8807cac81b2141fe4e50bd6a86932a3c1befb958129e34dff6bf4"
+      ]
+    },
+    {
+      "path": "diagnostics/production_first_v1/FINAL_RESOURCE_STATE.v1.json",
+      "reason": "sensitive HPC/device/process configuration",
+      "excluded_sha256_versions": [
+        "8079cf0e4ae1db03ccd3f1c3d6743b894db4876fad688efecccad8a636865b04"
+      ]
+    },
+    {
+      "path": "diagnostics/production_first_v1/fast_screen_v1.remote.py",
+      "reason": "laboratory-specific operational launcher; retained only in original local history",
+      "excluded_sha256_versions": [
+        "ca956098b73acdd6817815db627ecc881ce2255d6f066925937730e9723fe459"
+      ]
+    },
+    {
+      "path": "diagnostics/production_first_v1/novelty.v1.txt",
+      "reason": "raw console or extracted runtime/third-party source inspection; summarized research evidence retained",
+      "excluded_sha256_versions": [
+        "52b7daf98cb49824c39867ddb57a9fe99cb108837d2e4187b54564d6252a0f77"
+      ]
+    },
+    {
+      "path": "diagnostics/production_first_v1/prepare_screen.remote.py",
+      "reason": "laboratory-specific operational launcher; retained only in original local history",
+      "excluded_sha256_versions": [
+        "3d63e1956cbfa7602fa4253d2648c432a40a5c715464e15573c4374a248c2bb1"
+      ]
+    },
+    {
+      "path": "diagnostics/replay_rootcause_v1/earliest_divergence.remote.py",
+      "reason": "laboratory-specific operational launcher; retained only in original local history",
+      "excluded_sha256_versions": [
+        "2a7d955cabd9b2bac597ef008366566b8a38f0577296f889cb66cff7bd182f69"
+      ]
+    },
+    {
+      "path": "diagnostics/replay_rootcause_v1/gpu_host_container_access.json",
+      "reason": "sensitive HPC/device/process configuration",
+      "excluded_sha256_versions": [
+        "e6ef7ccd4b046b609bff985eb3a54fab4c451e49e9bb35294d22af3108a097c2"
+      ]
+    },
+    {
+      "path": "diagnostics/replay_rootcause_v1/independent_alternative_readback.remote.py",
+      "reason": "laboratory-specific operational launcher; retained only in original local history",
+      "excluded_sha256_versions": [
+        "e1fa78571d8bfd826e23cbd1135e1343a71337de8d541a672c5e219a5d4fb69e"
+      ]
+    },
+    {
+      "path": "diagnostics/replay_rootcause_v1/prepare_alternatives.remote.py",
+      "reason": "laboratory-specific operational launcher; retained only in original local history",
+      "excluded_sha256_versions": [
+        "14f7eab75951eeab46f50c4e4f4d9f4f55910bd7eb1fc958d5a6f163b38a1d75"
+      ]
+    },
+    {
+      "path": "diagnostics/replay_rootcause_v1/prepare_extension.remote.py",
+      "reason": "laboratory-specific operational launcher; retained only in original local history",
+      "excluded_sha256_versions": [
+        "a912d426825a958d21ec78be9ded2804fe6022c8a451cdcfee60b8d8cdf699fb"
+      ]
+    },
+    {
+      "path": "diagnostics/replay_rootcause_v1/probe_extended_parent_v1.remote.py",
+      "reason": "laboratory-specific operational launcher; retained only in original local history",
+      "excluded_sha256_versions": [
+        "4b0d0803f846465b6f696d9f23834676cb6241a986abf7a6df179523598c52cf"
+      ]
+    },
+    {
+      "path": "diagnostics/replay_rootcause_v1/probe_frozen_d4_recipe_v1.remote.py",
+      "reason": "laboratory-specific operational launcher; retained only in original local history",
+      "excluded_sha256_versions": [
+        "86d45657f20a760cf9165ce6ce3373e994be3c074b4f11d445c7005a27e67c2e"
+      ]
+    },
+    {
+      "path": "diagnostics/replay_rootcause_v1/probe_qualified_parent_v1.remote.py",
+      "reason": "laboratory-specific operational launcher; retained only in original local history",
+      "excluded_sha256_versions": [
+        "077ea6d8c23f8ce46bc4e7fddbdd196316074eb22cdf66e5b9fcbc1383e748a0"
+      ]
+    },
+    {
+      "path": "diagnostics/replay_rootcause_v1/real_helper_regression.remote.py",
+      "reason": "laboratory-specific operational launcher; retained only in original local history",
+      "excluded_sha256_versions": [
+        "63b6c932ae336fdd25ce3134bb0addcae9cc0779ffaa34e76e1cd3442ad543eb"
+      ]
+    },
+    {
+      "path": "diagnostics/replay_rootcause_v1/source_collection_init_v1.remote.py",
+      "reason": "laboratory-specific operational launcher; retained only in original local history",
+      "excluded_sha256_versions": [
+        "b4f1ddbd6fc587534aabe021fa10cc155ce379840331291fa00b7389a97dfdc3"
+      ]
+    },
+    {
+      "path": "diagnostics/source_state_branch_v1/GPU_RESOURCE.v1.json",
+      "reason": "sensitive HPC/device/process configuration",
+      "excluded_sha256_versions": [
+        "596a588cc7fc5512846f1397db4192a4483658cb23a73988d24ac7b83105b452"
+      ]
+    },
+    {
+      "path": "diagnostics/source_state_branch_v1/GUIDE_CONTRACT.v1.txt",
+      "reason": "raw console or extracted runtime/third-party source inspection; summarized research evidence retained",
+      "excluded_sha256_versions": [
+        "8e06ee0b706e3c398021761e73e758d93481d64a577e098e236fa33d8ceb67e2"
+      ]
+    },
+    {
+      "path": "diagnostics/source_state_branch_v1/INJECTION_AND_MOCAP.v1.txt",
+      "reason": "raw console or extracted runtime/third-party source inspection; summarized research evidence retained",
+      "excluded_sha256_versions": [
+        "ff95013733547c4cfa9bdb08edad795c189d6be41e298b7f5bf0288418ec6a22"
+      ]
+    },
+    {
+      "path": "diagnostics/source_state_branch_v1/INJECTION_PROBE.v4.readback.txt",
+      "reason": "raw console or extracted runtime/third-party source inspection; summarized research evidence retained",
+      "excluded_sha256_versions": [
+        "8d9f90542e5a738ec3dcb837d8a8b47c67ae4cf59df13e255b428c33979f3b6f"
+      ]
+    },
+    {
+      "path": "diagnostics/source_state_branch_v1/collect.remote.py",
+      "reason": "laboratory-specific operational launcher; retained only in original local history",
+      "excluded_sha256_versions": [
+        "880f1b3f9c68cef8f528a52236c773dfcbbbfd36b9e40836c9af622e158a3250"
+      ]
+    },
+    {
+      "path": "diagnostics/source_state_branch_v1/contract_runtime.v1.txt",
+      "reason": "raw console or extracted runtime/third-party source inspection; summarized research evidence retained",
+      "excluded_sha256_versions": [
+        "543f4cd6966610d6d6d87f8321a8bb6ee43cab1e8ea4c3f3032e0dbf116be8f1"
+      ]
+    },
+    {
+      "path": "diagnostics/source_state_branch_v1/controller_apis.v1.txt",
+      "reason": "raw console or extracted runtime/third-party source inspection; summarized research evidence retained",
+      "excluded_sha256_versions": [
+        "0e5d4e4fdeca84f10e8698f7fcf2bd627989af9b0aa1f8c56db5dae2c603c491"
+      ]
+    },
+    {
+      "path": "diagnostics/source_state_branch_v1/guide_contract.remote.py",
+      "reason": "laboratory-specific operational launcher; retained only in original local history",
+      "excluded_sha256_versions": [
+        "5ce5c2c057fb67b4b2011e46386e286d8e2de8278fe1c46e5c84ac372053a335"
+      ]
+    },
+    {
+      "path": "diagnostics/source_state_branch_v1/independent_readback.remote.py",
+      "reason": "laboratory-specific operational launcher; retained only in original local history",
+      "excluded_sha256_versions": [
+        "b4d4a69b3d193e0c9817bf828657c30d08f3f2aabf3abe5c348a65a5a17eba8f"
+      ]
+    },
+    {
+      "path": "diagnostics/source_state_branch_v1/independent_readback_v2.remote.py",
+      "reason": "laboratory-specific operational launcher; retained only in original local history",
+      "excluded_sha256_versions": [
+        "d18ff77b80a5bc634b922f98aa7afebc5894140cfc9a4c2130198777842ed9d4"
+      ]
+    },
+    {
+      "path": "diagnostics/source_state_branch_v1/inspect.remote.py",
+      "reason": "laboratory-specific operational launcher; retained only in original local history",
+      "excluded_sha256_versions": [
+        "77f5c37f76cfa75bc30412a9f80c82224fd9a22cf893f3b59f80ad9fa36bc705"
+      ]
+    },
+    {
+      "path": "diagnostics/source_state_branch_v1/inspect_controller.remote.py",
+      "reason": "laboratory-specific operational launcher; retained only in original local history",
+      "excluded_sha256_versions": [
+        "a34b0d41b0fe1cce2941efae696939598d02158abb042f418972f2d8f8bf43ab"
+      ]
+    },
+    {
+      "path": "diagnostics/source_state_branch_v1/inspect_restore.remote.py",
+      "reason": "laboratory-specific operational launcher; retained only in original local history",
+      "excluded_sha256_versions": [
+        "1f35c515e80b84925935592d5a7be33e46d4a4572a69a835d550e53d86bd8a65"
+      ]
+    },
+    {
+      "path": "diagnostics/source_state_branch_v1/launch.remote.py",
+      "reason": "laboratory-specific operational launcher; retained only in original local history",
+      "excluded_sha256_versions": [
+        "18dc1482dfc6f09b2346a7d33d930beeb5a1dad400acad7d3bbf0063fa39fa5d"
+      ]
+    },
+    {
+      "path": "diagnostics/source_state_branch_v1/launch_injection.remote.py",
+      "reason": "laboratory-specific operational launcher; retained only in original local history",
+      "excluded_sha256_versions": [
+        "c9263a352f1ecfc7a464499d9cf337083cf617d92de469975793cc6d8dbc222a"
+      ]
+    },
+    {
+      "path": "diagnostics/source_state_branch_v1/launch_injection_v4.remote.py",
+      "reason": "laboratory-specific operational launcher; retained only in original local history",
+      "excluded_sha256_versions": [
+        "c560cf0e8731e2c82b51525cd7115734faeaf6995a7174437333ed007a8bf7c6"
+      ]
+    },
+    {
+      "path": "diagnostics/source_state_branch_v1/launch_v2.remote.py",
+      "reason": "laboratory-specific operational launcher; retained only in original local history",
+      "excluded_sha256_versions": [
+        "162d7449ace1aba68c1ecfae86a23038bfdb957aa28855f89fb02ee2dde812f7"
+      ]
+    },
+    {
+      "path": "diagnostics/source_state_branch_v1/ledger_cpu.remote.py",
+      "reason": "laboratory-specific operational launcher; retained only in original local history",
+      "excluded_sha256_versions": [
+        "2b57d0084471f9274d083e62f7d8eb60cfa4b293055de230cf7dd2344fba99f5"
+      ]
+    },
+    {
+      "path": "diagnostics/source_state_branch_v1/locate_settle.remote.py",
+      "reason": "laboratory-specific operational launcher; retained only in original local history",
+      "excluded_sha256_versions": [
+        "37bf4d87165ed4b022e352e22553070e771906b6c674648713c825f05e40a533"
+      ]
+    },
+    {
+      "path": "diagnostics/source_state_branch_v1/original_physical_checks.v1.txt",
+      "reason": "raw console or extracted runtime/third-party source inspection; summarized research evidence retained",
+      "excluded_sha256_versions": [
+        "bf18df1c54ad964a901ccfb26a228c8fcd6bf9cbc26a0d277377fe30e9b719af"
+      ]
+    },
+    {
+      "path": "diagnostics/source_state_branch_v1/physical_interfaces.v1.txt",
+      "reason": "raw console or extracted runtime/third-party source inspection; summarized research evidence retained",
+      "excluded_sha256_versions": [
+        "9ab4841a01a3e3c1f932150ed424b28fd7e0f21a199d1ade78decc19444fa6e9"
+      ]
+    },
+    {
+      "path": "diagnostics/source_state_branch_v1/probe_status.remote.py",
+      "reason": "laboratory-specific operational launcher; retained only in original local history",
+      "excluded_sha256_versions": [
+        "4bb797c35a993634c2a48d51923991209057ffcff41e325946fdf339f2e1676a"
+      ]
+    },
+    {
+      "path": "diagnostics/source_state_branch_v1/probe_status_v4.remote.py",
+      "reason": "laboratory-specific operational launcher; retained only in original local history",
+      "excluded_sha256_versions": [
+        "496b0254061320c2626d3425422978be8fee865a282447d7ba0badda8bd45781"
+      ]
+    },
+    {
+      "path": "diagnostics/source_state_branch_v1/read_physics.remote.py",
+      "reason": "laboratory-specific operational launcher; retained only in original local history",
+      "excluded_sha256_versions": [
+        "9d046c8fa06e247cc42a71c0ee9de624aa1ee43c603267ce3501be789859f92a"
+      ]
+    },
+    {
+      "path": "diagnostics/source_state_branch_v1/read_reset.remote.py",
+      "reason": "laboratory-specific operational launcher; retained only in original local history",
+      "excluded_sha256_versions": [
+        "89a7d8e43fefeca1c1037cc1128046190c1c26ba1f7176d33af7e64c1e219ee7"
+      ]
+    },
+    {
+      "path": "diagnostics/source_state_branch_v1/read_settle.remote.py",
+      "reason": "laboratory-specific operational launcher; retained only in original local history",
+      "excluded_sha256_versions": [
+        "fde75496e7a930c61acbca1cf07e1dc87812f3c65fd497e8e70cf11918d461e6"
+      ]
+    },
+    {
+      "path": "diagnostics/source_state_branch_v1/reset_and_static.v1.txt",
+      "reason": "raw console or extracted runtime/third-party source inspection; summarized research evidence retained",
+      "excluded_sha256_versions": [
+        "f34c31064614fe0ae7d5ccda6d6c85ce9ad07393fa7e071e6feef1f75be66e73"
+      ]
+    },
+    {
+      "path": "diagnostics/source_state_branch_v1/restore_semantics.v1.txt",
+      "reason": "raw console or extracted runtime/third-party source inspection; summarized research evidence retained",
+      "excluded_sha256_versions": [
+        "fd48008c0095556737af88e7ec9a1ed50309949126b0e4048d2719572c71d5af"
+      ]
+    },
+    {
+      "path": "diagnostics/source_state_branch_v1/settle_locations.v1.txt",
+      "reason": "raw console or extracted runtime/third-party source inspection; summarized research evidence retained",
+      "excluded_sha256_versions": [
+        "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      ]
+    },
+    {
+      "path": "diagnostics/source_state_branch_v1/status.current.txt",
+      "reason": "raw console or extracted runtime/third-party source inspection; summarized research evidence retained",
+      "excluded_sha256_versions": [
+        "4c7f8f68b0fd0a3eb4f4e9ffe27ac16c8a823b59b78bfa3bf57b14e04d39d5d0"
+      ]
+    },
+    {
+      "path": "diagnostics/source_state_branch_v1/status.remote.py",
+      "reason": "laboratory-specific operational launcher; retained only in original local history",
+      "excluded_sha256_versions": [
+        "7ac5599f1824d1e4b79be3cedffdd2a04af6a76bc7919cb32af1db512780617f"
+      ]
+    },
+    {
+      "path": "diagnostics/source_state_branch_v1/test_restore.remote.py",
+      "reason": "laboratory-specific operational launcher; retained only in original local history",
+      "excluded_sha256_versions": [
+        "75a743f486b513c9341b5382c55de5ddee4c5431e16db357fbe852073003c78e"
+      ]
+    },
+    {
+      "path": "recovery_control/activate_control_v3.remote.py",
+      "reason": "laboratory-specific operational launcher; retained only in original local history",
+      "excluded_sha256_versions": [
+        "6e70971ff68ae96412fa706f89bab3f9f2529c9f3ea280d3c1a9275e5d5de9b5"
+      ]
+    },
+    {
+      "path": "recovery_control/prepare_control_v3.remote.py",
+      "reason": "laboratory-specific operational launcher; retained only in original local history",
+      "excluded_sha256_versions": [
+        "8f20eafbfb7d99826a06c64c59c307d3df25d8539e424942678b85f8d1176d7c"
+      ]
+    },
+    {
+      "path": "recovery_control/prepare_four_retry.remote.py",
+      "reason": "laboratory-specific operational launcher; retained only in original local history",
+      "excluded_sha256_versions": [
+        "c55bfc4e92cdb4910fbe398da5acba86ab843d75f8679cb2c23656b4cc3b79fe"
+      ]
+    },
+    {
+      "path": "recovery_control/recover_four_code_failures.remote.py",
+      "reason": "laboratory-specific operational launcher; retained only in original local history",
+      "excluded_sha256_versions": [
+        "b41b57a1ed07999d09fe3963127c19260d4d65b2ccf649a2d61fc7c50895b19b"
+      ]
+    },
+    {
+      "path": "workflow_speed_v4/prepare_cpu_config.remote.py",
+      "reason": "laboratory-specific operational launcher; retained only in original local history",
+      "excluded_sha256_versions": [
+        "6da72c18b6cd6ab4e7b7a14dd4430380f71299c85f3bb14227a3188e404d095a"
+      ]
+    }
+  ],
+  "uncommitted_source_files": "Not copied; original worktrees and untracked files remain untouched.",
+  "pushed_scope": "Only dev/stageb-production and its reachable sanitized ancestry; original local source refs are not pushed."
+}
