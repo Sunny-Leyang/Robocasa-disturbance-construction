@@ -3,7 +3,7 @@ import hashlib,importlib.util,json
 from pathlib import Path
 from disturbance_release_contract_v3 import VERSION,validate_release,validate_split_consistency
 from disturbance_evidence_targets_v3 import build_targets
-Q9_PATH=Path('/data/rpcl/rpcl_q9_connection_recovery_20261122_v1/runtime/q9_guard_v1.py')
+Q9_PATH=Path(__file__).with_name('rpcl_contracts')/'q9_guard_v1.py'
 Q9_SHA='0cddfd27bcd6b3e5fe2272e5e32700cbecb910bd8f363254a6ffaa8c69395874'
 
 def original_q9(path=Q9_PATH):

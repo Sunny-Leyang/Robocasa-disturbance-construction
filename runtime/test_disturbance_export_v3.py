@@ -2,8 +2,8 @@ import copy,hashlib,json,tempfile,unittest
 from unittest.mock import patch
 from pathlib import Path
 from test_disturbance_evidence_v3 import complete_specimen
-from disturbance_training_manifest_v3 import guard_disturbance_manifest,original_q9
-ROOT=Path(__file__).resolve().parents[1];Q9=ROOT.parents[1]/'rpcl_q9_connection_recovery_20261122_v1/runtime/q9_guard_v1.py'
+from disturbance_training_manifest_v3 import guard_disturbance_manifest,original_q9,Q9_PATH
+Q9=Q9_PATH
 class ExportGuard(unittest.TestCase):
  def setUp(self):
   self.media=patch('disturbance_training_manifest_v3.verify_full_media',return_value={'fixture':'NATIVE_MEDIA_TESTED_SEPARATELY'});self.media.start();self.addCleanup(self.media.stop)
