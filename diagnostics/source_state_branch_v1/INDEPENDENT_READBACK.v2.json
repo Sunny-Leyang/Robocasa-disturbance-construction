@@ -1,0 +1,274 @@
+[
+  {
+    "directory": "1bdfdf29839adf1261829c97e6efad7f872e94d9e79da79cfe0102aff45674d0",
+    "task": "LoadDishwasher",
+    "episode": 50,
+    "event": 319,
+    "mode": "existing_official_reset_to_only_no_history_reconstruction",
+    "intervention_probe": false,
+    "initial_l2": 0.0,
+    "max_l2": 0.1509444963731482,
+    "first_over_09": 320,
+    "source_frame_identity": "PASS",
+    "native_clock": "PASS",
+    "actuator_command_bounds": "NOT_MEASURED",
+    "worst_contact": {
+      "geom1": "hingecabinet_3_right_group_1_left_door_g1",
+      "geom2": "stove_hood_right_group_1_g6",
+      "distance": -0.0003878403617685319,
+      "source_frame": 319
+    },
+    "max_body_step": 0.010616352184269196,
+    "max_abs_qacc": 29.49046491859586,
+    "restored_state_layout": {
+      "nq": 108,
+      "nv": 106,
+      "na": 0,
+      "nmocap": 2,
+      "flattened_length": 215
+    },
+    "actual_intervention": null,
+    "local_source_fidelity": "FAIL",
+    "physical_continuity": "NOT_ESTABLISHED",
+    "result_sha256": "bc0bb287b3ca6572db5befe1a0986184ece7d4a3556c9e298dfb720f17d40dff",
+    "frames_sha256": "3b8052c5f79098b2bf906214f725e348c3362759651d5d25fda538f49e6c2366",
+    "production_increment": 0
+  },
+  {
+    "directory": "1bdfdf29839adf1261829c97e6efad7f872e94d9e79da79cfe0102aff45674d0_controller_reset_v2",
+    "task": "LoadDishwasher",
+    "episode": 50,
+    "event": 319,
+    "mode": "official_current_pose_controller_reinitialization_not_source_history",
+    "intervention_probe": false,
+    "initial_l2": 0.0,
+    "max_l2": 0.1506244392103898,
+    "first_over_09": 320,
+    "source_frame_identity": "PASS",
+    "native_clock": "PASS",
+    "actuator_command_bounds": "PASS",
+    "worst_contact": {
+      "geom1": "hingecabinet_3_right_group_1_left_door_g1",
+      "geom2": "stove_hood_right_group_1_g6",
+      "distance": -0.0003878403617685319,
+      "source_frame": 319
+    },
+    "max_body_step": 0.010520415124599032,
+    "max_abs_qacc": 29.49111265332157,
+    "restored_state_layout": {
+      "nq": 108,
+      "nv": 106,
+      "na": 0,
+      "nmocap": 2,
+      "flattened_length": 215
+    },
+    "actual_intervention": null,
+    "local_source_fidelity": "FAIL",
+    "physical_continuity": "NOT_ESTABLISHED",
+    "result_sha256": "82794b80f439460c41bdd57482a4a5a51633acc5616935fc3cd2dea58898dd5d",
+    "frames_sha256": "906661de49b5a3222caf85b2c2bc48cd38a1606e25c5bd93de171e80536b6190",
+    "production_increment": 0
+  },
+  {
+    "directory": "87d5e88b4f07278e1da67c1bd7e6090828f4acc29d9885dcf6488116c1d0c217",
+    "task": "PackIdenticalLunches",
+    "episode": 6,
+    "event": 204,
+    "mode": "existing_official_reset_to_only_no_history_reconstruction",
+    "intervention_probe": false,
+    "initial_l2": 0.0,
+    "max_l2": 4.146190460733106,
+    "first_over_09": 205,
+    "source_frame_identity": "PASS",
+    "native_clock": "PASS",
+    "actuator_command_bounds": "NOT_MEASURED",
+    "worst_contact": {
+      "geom1": "gripper0_right_finger2_pad_collision",
+      "geom2": "vegetable1_g6",
+      "distance": -0.0021987430432647117,
+      "source_frame": 216
+    },
+    "max_body_step": 0.03609393065712751,
+    "max_abs_qacc": 183.2484671296515,
+    "restored_state_layout": {
+      "nq": 155,
+      "nv": 149,
+      "na": 0,
+      "nmocap": 2,
+      "flattened_length": 305
+    },
+    "actual_intervention": null,
+    "local_source_fidelity": "FAIL",
+    "physical_continuity": "NOT_ESTABLISHED",
+    "result_sha256": "bbb8212a1d490844299772414081ca12d528d1bba056ac0ab653b7dad8057678",
+    "frames_sha256": "89255f74e29de48ed3e75ed07520aa15fed404fb885f957b34cfed827a3e22ed",
+    "production_increment": 0
+  },
+  {
+    "directory": "87d5e88b4f07278e1da67c1bd7e6090828f4acc29d9885dcf6488116c1d0c217_controller_reset_v2",
+    "task": "PackIdenticalLunches",
+    "episode": 6,
+    "event": 204,
+    "mode": "official_current_pose_controller_reinitialization_not_source_history",
+    "intervention_probe": false,
+    "initial_l2": 0.0,
+    "max_l2": 0.04691095889925974,
+    "first_over_09": null,
+    "source_frame_identity": "PASS",
+    "native_clock": "PASS",
+    "actuator_command_bounds": "PASS",
+    "worst_contact": {
+      "geom1": "gripper0_right_finger2_pad_collision",
+      "geom2": "vegetable1_g6",
+      "distance": -0.0021974307392438833,
+      "source_frame": 217
+    },
+    "max_body_step": 0.01707853469126452,
+    "max_abs_qacc": 183.24846837148948,
+    "restored_state_layout": {
+      "nq": 155,
+      "nv": 149,
+      "na": 0,
+      "nmocap": 2,
+      "flattened_length": 305
+    },
+    "actual_intervention": null,
+    "local_source_fidelity": "PASS",
+    "physical_continuity": "REQUIRES_PHYSICAL_GATE_READBACK",
+    "result_sha256": "25845950add66a92612304d4d2ad2bdea86d88402d93bf38d0ab780b6cebd732",
+    "frames_sha256": "cfa6bc832015e1a62d92a9d2f41c191132fe3e6be11b501fdd7f950d0733abc3",
+    "production_increment": 0
+  },
+  {
+    "directory": "87d5e88b4f07278e1da67c1bd7e6090828f4acc29d9885dcf6488116c1d0c217_injection_probe_v4",
+    "task": "PackIdenticalLunches",
+    "episode": 6,
+    "event": 204,
+    "mode": "official_current_pose_controller_reinitialization_not_source_history",
+    "intervention_probe": true,
+    "initial_l2": 0.1200000000000001,
+    "max_l2": 0.12884381435062306,
+    "first_over_09": 204,
+    "source_frame_identity": "PASS",
+    "native_clock": "PASS",
+    "actuator_command_bounds": "PASS",
+    "worst_contact": {
+      "geom1": "gripper0_right_finger2_pad_collision",
+      "geom2": "vegetable1_g6",
+      "distance": -0.002197438335475235,
+      "source_frame": 217
+    },
+    "max_body_step": 0.01707853468817241,
+    "max_abs_qacc": 183.24846835333426,
+    "restored_state_layout": {
+      "nq": 155,
+      "nv": 149,
+      "na": 0,
+      "nmocap": 2,
+      "flattened_length": 305
+    },
+    "actual_intervention": {
+      "target_qpos": [
+        6.347853001025592,
+        -1.9535953779491164,
+        0.948684311006373,
+        0.999999880431685,
+        0.00011444422325761745,
+        -0.00046819033017088906,
+        -8.268584333600547e-05
+      ],
+      "readback": [
+        6.347853001025592,
+        -1.9535953779491164,
+        0.948684311006373,
+        0.999999880431685,
+        0.00011444422325761745,
+        -0.00046819033017088906,
+        -8.268584333600547e-05
+      ],
+      "delta_xyz": [
+        0.0,
+        0.1200000000000001,
+        0.0
+      ],
+      "time_advanced": 0.0,
+      "non_target_state_unchanged": true
+    },
+    "local_source_fidelity": "NOT_APPLICABLE_AFTER_INJECTION",
+    "physical_continuity": "REQUIRES_FULL_PHYSICAL_AND_MEDIA_GATES",
+    "result_sha256": "219955aa98083100061774449eb5d42da222ccd2e46c11c838281bcef42b5644",
+    "frames_sha256": "f33caddc7f57750f5f2a95e95309bcc75be75f1ff81f740203345f5f44810a76",
+    "production_increment": 0
+  },
+  {
+    "directory": "e603c2a07edd90f10f59cdaf6f9641bba740121b2bde83619035fd7727ac49e4",
+    "task": "AlcoholServingPrep",
+    "episode": 17,
+    "event": 927,
+    "mode": "existing_official_reset_to_only_no_history_reconstruction",
+    "intervention_probe": false,
+    "initial_l2": 0.0,
+    "max_l2": 5.371138910431242,
+    "first_over_09": 928,
+    "source_frame_identity": "PASS",
+    "native_clock": "PASS",
+    "actuator_command_bounds": "NOT_MEASURED",
+    "worst_contact": {
+      "geom1": "counter_1_left_group_top_3",
+      "geom2": "dishwasher_left_group_g18",
+      "distance": -0.0005752200900403832,
+      "source_frame": 927
+    },
+    "max_body_step": 0.026188874014976483,
+    "max_abs_qacc": 341.35948433550254,
+    "restored_state_layout": {
+      "nq": 121,
+      "nv": 116,
+      "na": 0,
+      "nmocap": 2,
+      "flattened_length": 238
+    },
+    "actual_intervention": null,
+    "local_source_fidelity": "FAIL",
+    "physical_continuity": "NOT_ESTABLISHED",
+    "result_sha256": "121784551677e23b86918f6546f7f73db7c2e15b0a9d5e0656bd44468c95708a",
+    "frames_sha256": "3e683fbbc460ca81e35efefe9d882111f21fd8f77d9b800429ff01df26d5e5a4",
+    "production_increment": 0
+  },
+  {
+    "directory": "e603c2a07edd90f10f59cdaf6f9641bba740121b2bde83619035fd7727ac49e4_controller_reset_v2",
+    "task": "AlcoholServingPrep",
+    "episode": 17,
+    "event": 927,
+    "mode": "official_current_pose_controller_reinitialization_not_source_history",
+    "intervention_probe": false,
+    "initial_l2": 0.0,
+    "max_l2": 2.0899629104054984,
+    "first_over_09": 928,
+    "source_frame_identity": "PASS",
+    "native_clock": "PASS",
+    "actuator_command_bounds": "PASS",
+    "worst_contact": {
+      "geom1": "counter_1_left_group_top_3",
+      "geom2": "dishwasher_left_group_g18",
+      "distance": -0.0005752200900403832,
+      "source_frame": 927
+    },
+    "max_body_step": 0.016500039069391483,
+    "max_abs_qacc": 19.15441413373659,
+    "restored_state_layout": {
+      "nq": 121,
+      "nv": 116,
+      "na": 0,
+      "nmocap": 2,
+      "flattened_length": 238
+    },
+    "actual_intervention": null,
+    "local_source_fidelity": "FAIL",
+    "physical_continuity": "NOT_ESTABLISHED",
+    "result_sha256": "fa33cc93bc6ff5206728587583e5904cd697cb51015c4b715624ac85b3b3b769",
+    "frames_sha256": "ed283fdcab3b688348693826f3a1aeb4a88e5fafb8f076a86550ddaed9a2c526",
+    "production_increment": 0
+  }
+]
+
