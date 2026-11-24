@@ -1,0 +1,20 @@
+{
+  "no_warmstart": {
+    "max_raw_state_difference": 0.0,
+    "max_ctrl_difference": 0.0,
+    "nonidentical_state_frames": 0,
+    "comparison": "against Muse repaired v2"
+  },
+  "no_ctrl_sync": {
+    "max_raw_state_difference": 0.0,
+    "max_ctrl_difference": 0.0,
+    "nonidentical_state_frames": 0,
+    "comparison": "against Muse repaired v2"
+  },
+  "composite_repaired": {
+    "max_raw_state_difference": 0.0,
+    "max_ctrl_difference": 0.0,
+    "nonidentical_state_frames": 0,
+    "comparison": "against Muse repaired v2"
+  }
+}
