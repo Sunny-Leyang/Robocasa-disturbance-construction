@@ -1,0 +1,32 @@
+[
+  {
+    "id": "a284beb5cbf894112f7bf7811566385199888caac77c6edb59a6d0fa343bbf5c",
+    "cpu_probe_admitted": true,
+    "task": "PackIdenticalLunches",
+    "family": "D2",
+    "split": "TRAIN",
+    "episode": 77,
+    "event": 166,
+    "prior_static_status": "STATIC_PASS"
+  },
+  {
+    "id": "f8801b5ffe4aa49c633073a6d941134877f57e43c4ab781a4b8d6f4d2a059f55",
+    "cpu_probe_admitted": true,
+    "task": "AlcoholServingPrep",
+    "family": "D3",
+    "split": "TRAIN",
+    "episode": 93,
+    "event": 888,
+    "prior_static_status": "STATIC_PASS"
+  },
+  {
+    "id": "873f71bcff6123bc79ae8e1ff7d4fe808880a09f45a1485260e02a142a435d4b",
+    "cpu_probe_admitted": true,
+    "task": "RestockPantry",
+    "family": "D4",
+    "split": "VAL",
+    "episode": 0,
+    "event": 147,
+    "prior_static_status": "STATIC_PASS"
+  }
+]
