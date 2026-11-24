@@ -1,5 +1,10 @@
 # Engineering changelog
 
+## 2026-11-24 — Branch provenance follow-up and GPU diagnosis
+
+- Added a standalone experimental suffix-window gate preserving existing clock/stage/subtask checks and rejecting cross-seam/mixed-execution context. Seven new tests plus four restore tests passed. It grants no full/labels/release and is not deployed.
+- GPU0 NVML query passed in an isolated standard-runtime container, which was confirmed removed. Production was not restarted. No EGL/CUDA/full claim; original production device access and production-mode contract remain blockers.
+
 ## 2026-11-24 — Private Stage B development export and progress tracking
 
 - Created an isolated sanitized history export for `dev/stageb-production`, preserving the existing release ancestry. Fourteen source commits are mapped; three keep their exact identities. Raw HPC configuration, operational remote wrappers and console/source-inspection dumps are excluded at every exported revision.

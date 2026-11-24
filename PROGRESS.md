@@ -5,7 +5,7 @@ Last verified source status: **2026-11-24T12:06:57-05:00 (EST)**. Collected read
 ## Development and deployment identity
 
 - Active development branch: `dev/stageb-production`; resolve its current commit with `git rev-parse HEAD` and compare the remote branch ref. The progress/documentation commit itself is identified by Git, avoiding a self-referential embedded commit SHA.
-- Latest validated development engineering commit: `24674a5052393b2423e6f2a9ad029e6b33aee60d` (portable pinned Q9 dependency and installed v3/media modules; not deployed to HPC).
+- Latest validated development engineering commit: `f6d2a6f0e88815fa80e0ee13fcafcf33ddc8fd8d` (branch provenance/seam guard and isolated GPU-access diagnosis; not deployed to HPC).
 - Imported engineering history tip: `51755caf840188820029b60e55bc9a386388cbb9`, mapped from original `8fe00e8a6335fe5410a735d01744524d5e41a19c`. [Complete mapping and exclusions](provenance/history-export-20261124.json).
 - HPC deployed Git commit: **UNKNOWN**. It is a mixed file deployment, not a verified Git checkout. All 189 configured component files matched their recorded pins at observation time; the JSON lists matches with local source where available. The deployed branch-restore helper matches the imported source bytes. This does not establish deployment of the whole development branch.
 - Existing `release/rpcl-analysis` remains preserved. GitHub synchronization is separate from HPC deployment.
@@ -40,12 +40,14 @@ Keep nominal parents and all derived variants/windows in the assigned split; exc
 
 ## Current blockers
 
-- GPU0/device-control opens returned EPERM in the production container during this observation. No authenticated active GPU lease was reported. Preserve existing processes, locks and resource policy; recovery must not bypass device restrictions or restart production.
+- GPU0/device-control opens returned EPERM in the production container during this observation. A later isolated standard-runtime NVML probe passed, but no matched EGL/CUDA executor or broker adaptation was validated. No authenticated active GPU lease was reported. Preserve existing processes, locks and resource policy; recovery must not bypass device restrictions or restart production.
 - Source-State Branching remains an isolated experiment. Its versioned production amendment is explicitly DRAFT, with continuity acceptance, full/suffix provenance, seam/loader handling and task-specific physical gates still unresolved. The existing unperturbed-prefix requirement and 0.09 legacy gate remain unchanged.
 - Some replay candidates fail source fidelity. Exact initial time/qpos/qvel does not establish correct continuation or restored controller history.
 - The deployment has code/reconciliation blockers; regular bulk dispatch remains paused. Formal task coverage, labels, masks, pairing and final training-release acceptance remain incomplete.
 
 ## Latest completed milestone
+
+After the initial verified GitHub synchronization, seven new Source-State Branch provenance regressions were added; together with the four restore tests, all 11 passed. The helper rejects mixed official-reference/simulated windows without granting full, labels or release. A temporary standard NVIDIA-runtime container queried GPU0 NVML successfully and was confirmed removed, with production still running at its unchanged start time. This is device-access diagnosis, not CUDA/EGL/full validation. See the [branch continuation](docs/source-state-branch.md) and [follow-up receipt](provenance/branch-engineering-followup-20261124.json).
 
 The isolated checkout now installs its pinned Q9 guard and native/media v3 dependencies without laboratory-relative paths. Local runtime (115 tests, one skipped), workflow (34), branch restoration (4), replay fidelity (8), production-first (11) and recovery identity (11) suites passed. The 29-test CPU analysis/media suite passed on HPC in an isolated copied-source directory; locally its ffprobe-dependent test remains blocked by the missing executable. These are regression results, not new physical fulls. See [validation](provenance/development-validation-20261124.json) and [CPU media evidence](provenance/hpc-cpu-regression-20261124.json).
 
@@ -53,6 +55,6 @@ Original commit `8fe00e8` preserves an isolated Source-State Branch experiment: 
 
 ## Next actionable milestone
 
-Continue isolated Source-State Branch engineering with explicit seam/window safeguards and measurable continuity evidence. In parallel, diagnose authorized GPU recovery without modifying live production. A first new production full requires actual resource access and broker admission plus an applicable approved execution-mode contract; an experimental suffix cannot be registered as an original full. Follow with the original independent reader, physical-content deduplication and separate acceptance dimensions. Do not reschedule failed physics merely to manufacture a passing result.
+The isolated seam/window helper is now verified; next integrate it with actual schema/loader provenance and obtain measurable continuity evidence. In parallel, diagnose authorized GPU recovery without modifying live production. A first new production full requires actual resource access and broker admission plus an applicable approved execution-mode contract; an experimental suffix cannot be registered as an original full. Follow with the original independent reader, physical-content deduplication and separate acceptance dimensions. Do not reschedule failed physics merely to manufacture a passing result.
 
 For ongoing commits/tests/pushes and deployment records, see [development workflow](docs/development-workflow.md). Experimental code stays on this development branch and is not automatically merged into release.
