@@ -1,0 +1,151 @@
+"""Bind the existing D1 physical checks to a unique bowl in LoadDishwasher."""
+import ast
+from pathlib import Path
+
+TASK = 'LoadDishwasher'
+TARGET = 'dish1'
+ROLE_VERSION = 'load-dishwasher-d1-counter-bowl/1'
+PRIMITIVE = 'PickPlaceCounterToDishwasher'
+
+
+def replace_one(source, old, new):
+    if source.count(old) != 1:
+        raise ValueError(f'D1_DISHWASHER_TEMPLATE_CHANGED: {old}')
+    return source.replace(old, new, 1)
+
+
+def verify_role(candidate, objects, stage, primitive, language):
+    import re
+    identity = candidate['object_identity']
+    proposed = candidate['candidate_intervention']
+    span = candidate['subtask_boundary']
+    match = re.fullmatch(r'pick(?: up)? the ([a-z ]+) from the counter[.!]?',
+                         ' '.join(language.casefold().replace('_', ' ').split()))
+    matching = [name for name in ('dish0', 'dish1')
+                if name in objects and objects[name]['info']['cat'].strip().casefold() == 'bowl']
+    if (
+        (candidate['disturbance_type'], candidate['task_name']) != ('D1', 'LoadDishwasher')
+        or (stage, primitive, language) != (span['stage'], span['name'], span['language'])
+        or stage != 'pick' or primitive != 'PickPlaceCounterToDishwasher'
+        or not match or match[1] != 'bowl'
+        or matching != ['dish1'] or objects['dish1'].get('graspable') is False
+        or (identity['name'], identity['body'], identity['joint'], identity['category'])
+        != ('dish1', 'dish1_main', 'dish1_joint0', 'bowl')
+        or proposed['object_name'] != 'dish1'
+    ):
+        raise ValueError('D1_DISHWASHER_COUNTER_PICK_ROLE')
+    # LoadDishwasher omits the optional graspable flag. The official instruction
+    # and unique bowl role select the body; the unchanged native contact scan is required.
+    return {'task': 'LoadDishwasher', 'target': 'dish1', 'category': 'bowl', 'phase': 'pick'}
+
+
+def patch_static(candidate, source):
+    import inspect
+
+    expected = candidate['subtask_boundary']
+    if (candidate['task_name'], candidate['object_identity']['name'], expected['name']) != (TASK, TARGET, PRIMITIVE):
+        raise ValueError('Unsupported D1 static role')
+    source = replace_one(source, 'CODE=Path(', inspect.getsource(verify_role) + '\nCODE=Path(')
+    substitutions = (
+        ("   resolve_target(pin['task'],meta)\n", """   objects={o['name']:o for o in meta['object_cfgs']}
+   if len(objects)!=len(meta['object_cfgs']) or pin['task']!='LoadDishwasher':
+    raise ValueError('D1_DISHWASHER_METADATA_IDENTITY')
+   vocabulary={r['task_index']:r['task'] for r in map(json.loads,(root/'meta/tasks.jsonl').read_text().splitlines())}
+   def source_text(frame):
+    raw=df['annotation.human.subtask'].iloc[frame]
+    return raw if isinstance(raw,str) and raw in vocabulary.values() else vocabulary[int(raw)]
+   def source_role(frame):
+    return verify_role(candidate,objects,stages[frame],names[frame],source_text(frame))
+   result['task_role_binding']=source_role(event)
+"""),
+        ("body_name2id('obj_main')", "body_name2id('dish1_main')"),
+        ("obj_body_id={'obj':target_body}", "obj_body_id={'dish1':target_body}"),
+        ("geom_sets(fake,'obj')", "geom_sets(fake,'dish1')"),
+        ("'target_object':'obj'", "'target_object':'dish1'"),
+        ("original_candidate_event_preserved=True", "original_candidate_event_preserved=(event==candidate['candidate_event']['frame'])"),
+        ("segment=subtask_span(stages,names,ids,event)", """segment=subtask_span(stages,names,ids,event)
+   if source_role(event)!=result['task_role_binding'] or any(ids[f]!=span['id'] for f in range(event-8,event+9)):
+    raise ValueError('D1_DISHWASHER_CERT_DIFFERENT_PICK')"""),
+    )
+    for old, new in substitutions:
+        source = replace_one(source, old, new)
+    ast.parse(source)
+    return source
+
+
+def patch_runtime_role(base_d1_patch, code, final, mapping):
+    if mapping['task'] != TASK or mapping['target'] != TARGET:
+        raise ValueError('D1_DISHWASHER_RUNTIME_ROLE')
+    base_d1_patch(code, final, mapping)
+    for path in (code/'run_prefix.py', code/'run_full.py', final/'independent_readback.py'):
+        source = path.read_text().replace('FoodCleanup', TASK).replace('food0 displacement', 'dish1 displacement')
+        if path.name == 'independent_readback.py':
+            source = patch_independent(source)
+        ast.parse(source)
+        path.write_text(source)
+
+
+def patch_independent(source):
+    anchor = "    role=read(CODE/'task_role_mapping.json')"
+    strict = anchor + """
+    if (role['task']!='LoadDishwasher' or spec['source']['task']!='LoadDishwasher'
+            or role['target']!='dish1' or spec['physical_contract']['mutation']['object_name']!='dish1'):
+        raise ValueError('D1_DISHWASHER_INDEPENDENT_TASK_OR_MUTATION_MISMATCH')"""
+    if 'D1_INDEPENDENT_TASK_ROLE_BINDING' not in source:
+        raise ValueError('D1_DISHWASHER_INDEPENDENT_BASE_BINDING_MISSING')
+    return replace_one(source, anchor, strict)
+
+
+def bind_evidence(item, candidate, result, scope_path, sha, read, static_pass, service):
+    pin = candidate['source_pin_draft']
+    ep = pin['episode_index']
+    event = result['event']
+    original = Path(item['candidate'])
+    evidence = Path(item['evidence'])
+    code = Path(pin['task_definition_path'])
+    scope = read(scope_path)
+    train = Path(scope['verification_train_path'])
+    val = Path(scope['verification_val_path'])
+    if (sha(train) != scope['verification_train_sha256'] or sha(val) != scope['verification_val_sha256']
+        or TASK not in train.read_text().splitlines() or TASK in val.read_text().splitlines()
+        or scope['disturbance_assignment'].get(TASK) != 'disturbance_pretrain_train'
+        or TASK in scope['heldout_test_candidates']):
+        raise ValueError('D1_DISHWASHER_SPLIT')
+    if (not static_pass(item, service/'attempts'/item['static_ancestor'])
+        or sha(original) != item['candidate_sha256']
+        or sha(evidence/'result.json') != item['result_sha256']
+        or (pin['task'], pin['domain'], pin['kind']) != (TASK, 'pretrain', 'composite')
+        or pin != result['source_pin_draft'] or candidate['parent_source_id'] != result['parent_source_id']
+        or sha(code) != pin['task_definition_sha256']):
+        raise ValueError('D1_DISHWASHER_SOURCE_STATIC_BINDING')
+    relative = f'extras/episode_{ep:06d}/ep_meta.json'
+    metadata = Path(pin['root'])/relative
+    if sha(metadata) != pin['files'][relative]:
+        raise ValueError('D1_DISHWASHER_METADATA_HASH')
+    rows = read(metadata)['object_cfgs']
+    objects = {row['name']: row for row in rows}
+    if len(objects) != len(rows):
+        raise ValueError('D1_DISHWASHER_DUPLICATE_METADATA_NAME')
+    span = candidate['subtask_boundary']
+    role = verify_role(candidate, objects, span['stage'], span['name'], span['language'])
+    plan = result['plan']
+    if ((plan['subtask_start'], plan['subtask_end_exclusive']) != (span['start'], span['end_exclusive'])
+        or plan['official_stage'] != 'pick' or plan['event_transition'] != event
+        or (plan['frame_start'], plan['frame_end_exclusive']) != (event-8, event+9)
+        or not span['start'] <= event-8 < event+9 <= span['end_exclusive']
+        or result.get('task_role_binding') != role):
+        raise ValueError('D1_DISHWASHER_STATIC_PICK_EVIDENCE')
+    certificate = evidence/'source_native_contact_certificate.json'
+    cert = read(certificate)
+    if (sha(certificate) != read(evidence/'SHA256.json')[certificate.name]
+        or cert['target_object'] != TARGET or cert['intervention_frame'] != event
+        or cert['first_native_contact_frame']-cert['margin_frames'] != event
+        or not span['start'] <= cert['first_native_contact_frame'] < span['end_exclusive']
+        or cert['source_event_state_sha256'] != result['source_event_state_sha256']):
+        raise ValueError('D1_DISHWASHER_NATIVE_CERTIFICATE')
+    return dict(version=ROLE_VERSION, family='D1', task=TASK, episode=ep, event=event,
+                parent=candidate['parent_source_id'], source_root=pin['root'],
+                candidate_sha256=sha(original), static_sha256=sha(evidence/'result.json'),
+                task_definition_sha256=sha(code), scope_sha256=sha(scope_path), scope_path=str(scope_path),
+                split='disturbance_pretrain_train', phase='pick', target=TARGET, object_bodies=['dish1_main'],
+                native_certificate_sha256=sha(certificate), support_geom=result['support_geom'])
