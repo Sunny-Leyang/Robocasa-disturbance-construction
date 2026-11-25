@@ -1,6 +1,6 @@
 # RPCL Stage B verified production progress
 
-Checkpoint: 2026-11-25 04:27 UTC / 2026-11-24 23:27 America/New_York. Live HPC evidence takes precedence over this checkpoint.
+Checkpoint: 2026-11-25 04:57 UTC / 2026-11-24 23:57 America/New_York. Live HPC evidence takes precedence over this checkpoint.
 
 Targets remain 600 successful injections per Family, 2,400 total, with 24 globally unique official Q9 Tasks (5 Train + 1 Val per Family). StackBowlsCabinet belongs exclusively to D4. New disturbance-data Stage B training has not started. Existing training workloads are untouched.
 
@@ -16,13 +16,13 @@ Six additional distinct Parents completed genuine GPU0 Source-State Branch Full 
 | D2 PackIdenticalLunches | ep84/E208 | 1455 | 0.0179937064 | PASS |
 | D1 RestockBowls | ep33/E509 | 1286 | 0.0001035296 | PASS |
 | D1 RestockBowls | ep101/E499 | 1291 | 0.0002031737 | PASS |
-| D1 RestockBowls | ep95/E740 | 1340 | 0.0032800920 | Full/Readback PASS; CPU publication recovery pending |
+| D1 RestockBowls | ep95/E740 | 1340 | 0.0032800920 | PASS; original guarded publication and independent SQL/hash check |
 
 All retain the unchanged 0.09 gate, original actions and frozen events, explicit recorded-Source-prefix / simulated-suffix provenance, seam exclusion, native256 media and canonical letterbox geometry. No legacy historical Replay PASS is granted by branching.
 
 The six new Full lease wall times were 630.18, 709.65, 687.67, 659.71, 557.86 and 657.33 seconds: about 10.84 minutes per Full, or 5.54 Full/hour for these bounded stage executions. This excludes screening, publication holds and recovery time; it is not sustained end-to-end throughput.
 
-Recovery-verified actual injection and Full/Readback lower bounds, including the prior Pack6 reference: D1=3, D2=4, D3=0, D4=0. Canonical successful-injection events at this checkpoint: D1=2, D2=4; ep95 is pending. The 163 older index rows are preserved and do not establish historical successful-injection totals. Historical injection totals remain UNKNOWN, not zero and not their engineering Full counts.
+Recovery-verified actual injection and Full/Readback lower bounds, including the prior Pack6 reference: D1=3, D2=4, D3=0, D4=0. Canonical successful-injection events at this checkpoint: D1=3, D2=4, D3=0, D4=0. ep95 is now PUBLISHED; its unique Full and injection SQL events were independently read back. The canonical index contains 170 rows; the previous 169 rows are unchanged. The 163 older index rows are preserved and do not establish historical successful-injection totals. Historical injection totals remain UNKNOWN, not zero and not their engineering Full counts.
 
 Accepted-set increment = 0; PI-positive increment = 0; training-eligible increment = 0. PI/onset labels remain UNKNOWN, and human review remains pending.
 
@@ -32,7 +32,7 @@ RestockBowls obtained a genuine new first engineering Full, canonical publicatio
 
 The original Supervisor CPU supply thread actually discovered and queued new Static candidates, reconciled completed Static results, independently checked continuity, froze Restock ep95 and enqueued its Full without a second GPU scheduler. ep95 then completed the real Full/Readback stage. Ready buffers are bounded; legitimate failures remain rejected.
 
-AlcoholServingPrep ep69/E1835 passed real Static and a new bounded CPU continuity check (maximum L2 0.0646461087). Its 101 official Parent annotations and Q9 Train membership passed read-only qualification. An isolated D3 branch Full interface, exact task-critical/distractor role binding and original physical predicates passed 16 implementation regressions and the unchanged original Broker preflight. The Full has actually started on the original GPU0 admission chain; it is RUNNING, not Full PASS. Source-only qualification is not a Task Full, dataset acceptance, or training eligibility.
+AlcoholServingPrep ep69/E1835 passed real Static and a new bounded CPU continuity check (maximum L2 0.0646461087). Its 101 official Parent annotations and Q9 Train membership passed read-only qualification. An isolated D3 branch Full interface, exact task-critical/distractor role binding and original physical predicates passed 16 implementation regressions and the unchanged original Broker preflight. The Full actually ran on the original GPU0 admission chain, then the unchanged disk gate stopped it after 523.33 seconds. It remains an incomplete partial, with no observed injection, Full PASS, Readback PASS or production credit. Its nominal local continuity passed, but that is not a full physical result. The preparation interface incorrectly bound the D3 output into the D1 namespace; the frozen job and partial are preserved as failed evidence, not exported as a completed D3 sample. Source-only qualification is not a Task Full, dataset acceptance, or training eligibility.
 
 Alcohol ep23 retains its support/visibility rejection. ep16/75 were not repeated. New ep17/85 Static failures are preserved. ReturnWashingSupplies ep17/70/5/83 retain their actual physical rejections.
 
@@ -42,17 +42,23 @@ Alcohol ep23 retains its support/visibility rejection. ep16/75 were not repeated
 - Added a nearest legal gripper command initialization without clipping or modifying recorded physical qpos, time, or actions; it never claims recorded controller history.
 - Restored quota-governed Task-first fallback and exact Static refill for covered qualified Tasks when missing Tasks have no eligible candidate. Six scheduling regressions passed.
 - Registered Restock official Source permission through an immutable monotonic quota successor, original boundary/physical locks and real Full evidence. Targets, other policy fields and historical index rows are preserved.
-- Fixed publication import shadowing, historical snapshot collisions, exact QA/annotation filename compatibility and an automatic-publication variable-scope defect. The scope repair has three regression tests and is awaiting real ep95 publication confirmation.
+- Fixed publication import shadowing, historical snapshot collisions, exact QA/annotation filename compatibility and an automatic-publication variable-scope defect. The scope repair has three regression tests and was confirmed by real ep95 guarded publication and independent SQL/hash readback.
 - Corrected measured ReturnWashingSupplies visibility failures being classified as global code failures. All 51 relevant original/new classifier tests and the two real failed receipts passed; failed candidates were not promoted.
 
 ## Current operational recovery
 
-A transient disk-budget rejection stopped Alcohol ep63 Static before a result was produced. Its outcome remains UNKNOWN / blocked reconciliation; it was not retried or counted as a physical failure. The original 200 GiB reserve and 12 GiB attempt budget remain unchanged.
+Two real disk-budget interruptions occurred. Alcohol ep63 Static has no result and remains UNKNOWN / blocked reconciliation. Alcohol ep69 Full was stopped before any injection was recorded; its partial and journal are preserved. The original 200 GiB reserve and 12 GiB attempt budget were not changed. Shared free space dropped to 227,002,478,592 bytes during the latter attempt, below the required 227,633,266,688 bytes. It later recovered to about 232.9 GB, leaving only about 5.2 GB above that admission floor. The cause of shared-space fluctuations is not established; no unrelated data was deleted or relocated.
 
-The actual production mount, fsynced write/readback, stopped attempt and two fresh space measurements were checked. The disk guard then returned ALLOW and its exact owned marker was archived and explicitly cleared; an unrelated existing refill STOP was preserved. No historical datasets were deleted.
+After checking the interrupted attempt, exact mount identity, ten fresh measurements, and an fsynced persistent write/readback, the exact disk-owned marker was preserved and cleared under the original locks. The unchanged idle RPCL Dispatcher was reloaded to clear its in-memory DRAIN latch. A first CPU-only reload wrapper rejected an already-reaped Supervisor PID; the corrected wrapper accepts an absent or correctly identified zombie process. That failed wrapper was preserved, and neither the container nor GPUs nor existing training were reset.
 
-The original Dispatcher still held its disk DRAIN in memory after file recovery. Its unchanged entry was CPU-preflighted; there are no unresolved historical claims that could be republished during startup. State and Ledger snapshots were saved, and only the verified idle RPCL Dispatcher was reloaded with its unchanged entry. It passed the original startup checks, reported fresh disk ALLOW with bulk disabled, and the same single GPU0 Supervisor resumed. No container or GPU reset is involved.
+This restored the original publication boundary. Restock ep95 was committed once through the original guarded publisher, bound to native media/origin, and marked PUBLISHED. An independent hash/SQL readback verified its Full, Readback, successful-injection event and the unchanged preceding 169 index rows. No GPU replay was used for publication recovery.
 
-Remaining required work: finish ep95 canonical publication, follow the running Alcohol Full through real gates, and register/publish Alcohol only if its genuine Full and independent Readback pass. Other uncovered Tasks and all final acceptance/label/export gates remain outstanding. Production is not complete.
+The Family/output defect now has six local and six HPC regression tests, including the real Alcohol D3-to-D1 error, cross-Family paths, traversal, symlink escape, and mismatched identities. The full original Broker chain with the new outer guard rejects the actual frozen erroneous job before physical execution. Its original gates remain in place. The corrected namespace guard is registered in the versioned configuration, which passed the original CPU preflight. The Alcohol builder derivative is still preparation-only; its full end-to-end recovery is not claimed.
+
+The same single-owner Supervisor is now running in CPU-only preparation mode. GPU dispatch and bulk dispatch are disabled while persistent storage headroom is unresolved. The bounded buffer has four actual READY Static candidates: Restock ep7/29 and ReturnWashingSupplies ep66/85. These are candidates, not successful trajectories. The latest CPU tick reports WAIT_STATIC_PASSED_NEW_PARENT. Sustained GPU production has not been re-established; additional reliable storage allocation is needed before committing more long Full attempts.
+
+Current Q9 indexed engineering coverage is 16/24 (16 Train, no indexed Val): missing LoadFridgeFifo, FreshProduceOrganization, SnackSorting, AlcoholServingPrep, SortingCleanup, ReturnWashingSupplies, StackCans and RestockPantry. This is indexed engineering coverage, not a blanket current-contract certification of historical samples.
+
+The immediate next stage is to finish the corrected Alcohol route under a new frozen attempt identity and D3 path when stable storage admission permits; preserve the interrupted attempt and require all original physical, Full, independent Readback, source admission and Ledger gates. Existing qualified Tasks may continue within quotas, and uncovered Tasks retain scheduling priority. Production, acceptance, labeling and final training admission remain incomplete.
 
 Only portable engineering code and lightweight progress are synchronized to the private development branch. Raw datasets, videos, checkpoints, production databases, credentials and sensitive infrastructure details are excluded.
