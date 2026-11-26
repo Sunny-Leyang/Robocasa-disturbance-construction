@@ -1,3 +1,47 @@
+# RPCL autonomous-service checkpoint
+
+Checkpoint: 2026-11-26T03:08:04.874375+00:00 / 2026-11-25T22:08:04.874375-05:00.
+
+The existing HPC Supervisor/operator pipeline has been upgraded to an LLM-free, detached autonomous service. **Sustained autonomous GPU production is NOT yet accepted: the original global disk HOLD is active.** This turn generated no new physical trajectories and claims no new Full PASS.
+
+Verified implementation and operational results:
+
+- Reused the same candidate database, Supervisor/controller locks, original GPU0 Broker, scientific validators, approved branching contract and canonical Ledger. No second production system, GPU3 run, container/GPU reset or training launch.
+- Added before-start-only resource retry (bound finished receipt, zero physical attempts, exact identity/hash, 60/120/240-second backoff and three-retry ceiling), preserved each lease, and excluded already-started partials from automatic retry.
+- Prevented native/external duplicate candidate claims and failed-Parent redispatch. Preserved ordinary rejection caching, bounded refill and Task-first selection; reconnected only original already-qualified native routes. LoadFridgeFifo remains explicitly blocked. Unknown/unauthorized recipes and missing Val interfaces are not automatically approved.
+- Isolated per-candidate preflight failures; quarantined an old unbound dispatch intent instead of pretending it executed. CPU ticks use one bounded main stage, authenticated CPU descendant cleanup and explicit error status.
+- Routed Full/media/independent Readback/publication through the existing lifecycle. Status counts successful injections from canonical, explicitly confirmed injection events, separately from engineering Full, Readback, acceptance, PI and eligibility.
+- HPC full regression: **109 tests PASS**, plus the original configuration/resident/pin preflight PASS. The first staged suite retained three legacy fixture/whole-workflow-immutability errors; its historical artifacts were preserved. The successor restored exact pinned-source fixtures and verifies only the explicitly reviewed operational deltas, keeping original core GPU launch and scientific code intact. No physical acceptance criterion was relaxed.
+- Real start/status/graceful-stop/resume and duplicate-start checks PASS. In a new SSH connection the only Supervisor had parent PID1, its own session and null stdin, and completed **16 automatic metadata CPU ticks** after startup. This proves session independence and live operation, not a new GPU production loop. Host/container reboot recovery was not tested.
+
+Current measured state:
+
+| Dimension | Observed result |
+|---|---|
+| Production phase | GLOBAL_RESOURCE_HOLD; GPU0 dispatch armed but no Worker dispatched |
+| Ready buffer | 4 Static candidates; no new completed sample this turn |
+| Canonical index | 170 rows, unchanged by upgrade |
+| Confirmed injection lower bounds | D1=3, D2=4, D3=0, D4=0; 163 historical rows remain unknown for injection accounting |
+| Indexed engineering Full / recorded independent Readback | D1=77, D2=56, D3=29, D4=8; not historical injection totals |
+| Q9 indexed engineering coverage | 16/24; ownership and splits unchanged |
+| Last-hour actual successful injections / publication jobs | 0 / 0 |
+| New accepted / PI-positive / training-eligible increments | 0 / 0 / 0 |
+| Disturbance Stage B training | Not started by this service |
+
+At the last command check, free persistent storage was approximately159.6GB, below the unchanged227.6GB admission floor (200GiB reserve +12GiB attempt budget). Original HOLD files and all index rows were preserved. The user deferred expansion/cleanup; no threshold change or permission to clear HOLD is inferred. The service remains alive and fail-closed. Heavy candidate preparation and new GPU completion are blocked by this genuine global resource condition.
+
+The complete autonomous prepare→dispatch→new Full→independent Readback→publish→advance demonstration is **NOT_DEMONSTRATED_RESOURCE_HOLD**. Operational fixture tests are not physical production evidence. Existing approved ready routes may continue after legitimate resource recovery; missing Task-specific/Val Full adapters and Source-admission requirements still need one-time engineering/authorization where applicable. This release does not claim it can already complete all24 Tasks unattended.
+
+The four deployed commands and recovery limitations are documented in `autonomous_service_v1/OPERATIONS.zh.md`. All commands use the existing `rpcl_pipeline` entry point. `resume` archives only its own operator STOP and never clears resource HOLD.
+
+Lightweight sanitized status is generated automatically without an LLM. An optional deterministic single-file Git synchronizer is implemented, restricted to the approved private project/development branch, with fast-forward-only updates and no raw data upload. HPC has no verified authenticated Git checkout, so remote status sync remains NOT_CONFIGURED; provisioning that once is an operator task. No credentials were copied from the ChatGPT/Codex connection. This checkpoint/code synchronization is a one-time connected-tool operation, not evidence of HPC-native automatic GitHub authentication.
+
+Targets remain600 successful injections per Family,2400 total,24 globally unique Q9 Tasks, five Train +one Val per Family; StackBowlsCabinet onlyD4. No scientific protocol,0.09 threshold, frozen Source/event/action, quality gate, human decision or label was changed.
+
+---
+
+## Preserved prior production checkpoint
+
 # RPCL Stage B verified production progress
 
 Checkpoint: 2026-11-25 04:57 UTC / 2026-11-24 23:57 America/New_York. Live HPC evidence takes precedence over this checkpoint.
