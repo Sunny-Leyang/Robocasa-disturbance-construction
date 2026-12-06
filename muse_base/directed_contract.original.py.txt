@@ -1,0 +1,69 @@
+"""Offline, versioned D4 closing semantics. Not a production Worker entry point.
+
+Physical admissibility still requires source/stage/window, full door/robot/object
+sweep, visibility, continuous online state and actual injection readback.
+"""
+import math
+import numpy as np
+VERSION = 'rpcl-d4-directed-close/1.0'
+
+def _number(v):
+    if isinstance(v, bool) or not isinstance(v, (int, float, np.number)) or not math.isfinite(v):
+        raise ValueError('D4_NONFINITE_OR_NONNUMERIC_ANGLE')
+    return float(v)
+
+def _range(side, limits):
+    if side not in ('left', 'right') or len(limits) != 2:
+        raise ValueError('D4_SIDE_OR_RANGE')
+    lo, hi = map(_number, limits)
+    if not lo < hi or (side == 'left' and not (lo < 0 and hi == 0)) or (side == 'right' and not (lo == 0 and hi > 0)):
+        raise ValueError('D4_RANGE_CLOSED_ZERO_SEMANTICS')
+    return lo, hi
+
+def draft(*, side, joint, limits, target):
+    lo, hi = _range(side, limits)
+    target = _number(target)
+    if not isinstance(joint, str) or not joint.endswith(side + 'doorhinge'):
+        raise ValueError('D4_SIDE_JOINT_BINDING')
+    if not lo <= target <= hi:
+        raise ValueError('D4_TARGET_OUTSIDE_NATIVE_RANGE')
+    return {
+        'schema_version': VERSION, 'family': 'D4', 'units': 'radian',
+        'semantic': 'closing_toward_zero', 'side': side, 'access_joint': joint,
+        'axis': [0., 0., 1.], 'joint_range_rad': [lo, hi],
+        'closed_angle_rad': 0., 'target_angle_rad': target,
+        'status': 'OFFLINE_DRAFT_NOT_FROZEN', 'execution_authorized': False,
+        'required_runtime_checks': ['verified_source_pin', 'Pick_or_Place_and_contained_window',
+            'continuous_online_source_state', 'actual_accessed_door_and_objects',
+            'full_door_robot_and_all_carried_object_sweep', 'original_clearance_and_penetration_gates',
+            'camera_evidence', 'actual_joint_readback', 'continuous_full_integrity'],
+    }
+
+def validate_direction(contract, *, joint, axis, limits, start):
+    if contract.get('schema_version') != VERSION or contract.get('family') != 'D4' or contract.get('units') != 'radian' or contract.get('semantic') != 'closing_toward_zero':
+        raise ValueError('D4_UNKNOWN_DIRECTED_CONTRACT')
+    if contract.get('closed_angle_rad') != 0. or contract.get('execution_authorized') is not False or contract.get('status') != 'OFFLINE_DRAFT_NOT_FROZEN':
+        raise ValueError('D4_OFFLINE_CAPABILITY_ONLY')
+    side = contract['side']; lo, hi = _range(side, limits)
+    # No remapping/sign guessing: joint, axis and limits must match exactly.
+    if joint != contract['access_joint'] or not joint.endswith(side+'doorhinge') or list(limits) != contract['joint_range_rad']:
+        raise ValueError('D4_NATIVE_JOINT_OR_RANGE_MISMATCH')
+    if len(axis) != 3 or list(map(_number, axis)) != contract['axis'] or contract['axis'] != [0.,0.,1.]:
+        raise ValueError('D4_NATIVE_AXIS_MISMATCH')
+    start = _number(start); target = _number(contract['target_angle_rad'])
+    if not lo <= start <= hi or not lo <= target <= hi:
+        raise ValueError('D4_ANGLE_OUTSIDE_NATIVE_RANGE')
+    if not abs(target) < abs(start):
+        raise ValueError('D4_NOT_STRICTLY_CLOSING')
+    if (side == 'left' and not start < target <= 0.) or (side == 'right' and not 0. <= target < start):
+        raise ValueError('D4_CLOSING_SIGN_MISMATCH')
+    span = abs(lo if side == 'left' else hi)
+    return {'side':side, 'start_rad':start, 'target_rad':target,
+        'signed_delta_rad':target-start, 'open_fraction_before':abs(start)/span,
+        'open_fraction_after':abs(target)/span, 'direction_semantics_pass':True,
+        'physical_sweep_pass':False, 'online_validation_pass':False}
+
+def sweep_angles(contract, **observed):
+    metrics = validate_direction(contract, **observed)
+    # Identical 65-point grid to legacy right-door validator; no QA weakening.
+    return np.linspace(metrics['start_rad'], metrics['target_rad'], 65)

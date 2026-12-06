@@ -1,0 +1,24 @@
+Status: DRAFT / NOT APPROVED FOR OFFICIAL PRODUCTION
+Scope: independent Source-State Branching experiment, not supersession of legacy Replay gates.
+
+Verified current requirement:
+/workspace/docs/data_construction/RPCL_Disturbance_Failure_Task_Selection_QA_20261117_ZH.md:183
+SHA256 57f0e8e222ede25498de9ed9b931cc109b02d0d407f461ea21be827d8e013bd3
+Requires successful unperturbed prefix reproduction before treating differences as intervention effects.
+The present request authorizes implementing and testing a separate branching pathway; it does not establish equivalence or retroactively pass historical replay failures.
+
+Minimal proposed amendment:
+1. Add distinct execution mode SOURCE_STATE_BRANCH, with frozen Parent/Task/Family/Split/event/intervention and official Source pins unchanged.
+2. Replace historical-prefix replay ONLY for this execution mode with exact event-state restoration and independently verified, bounded no-intervention continuation plus existing applicable physical, temporal, geometry, visibility and resource checks. Define/freeze continuity horizon and measurable physical acceptance criteria before official admission; current 16-transition diagnostic is an experiment, not a newly approved gate.
+3. Store the actual available time/qpos/qvel; explicitly enumerate absent controller/actuator/mocap/warm-start history. Current-pose controller initialization must be identified as new initialization, not restored Source history. No action-based history fabrication or mid-trajectory synchronization.
+4. Keep 0.09 and every legacy fidelity gate unchanged. Report local Source comparisons separately from physical-continuity measurements; do not infer physical failure solely from counterfactual deviation or declare physical continuity solely from exact initial qpos/qvel.
+5. Never call a suffix a complete original episode. Retain simulated suffix E..T as a distinct branch artifact. Any referenced official prefix 0..E must carry provenance, frame/time/camera mapping and an explicit seam; a schema/loader regression must enforce forbidden cross-seam training windows before such a mixed-origin episode is admitted. No synthetic seam equivalence, invented onset, PI, or negative labels.
+6. First official run still requires source/Q9/split/quota/novelty, all applicable physical gates, GPU device access, original Broker admission, complete output schema validation, independent Readback, execution-mode-specific Source Fidelity, and separate Ledger dimensions.
+7. Do not activate continuous production before an independently verified new Full and approval of this versioned branching contract. Targets stay 600/family,2400total,24 unique Q9 Tasks; training remains blocked until final dataset completion/acceptance.
+
+Open evidence required before approval:
+- A real Parent with validated restoration and physical continuity.
+- Recorded-vs-initialized control-state inventory, including actuator/mocap dimensions.
+- Measurable continuity acceptance and compatibility with existing physical thresholds.
+- Complete branch/full schema, seam/loader handling and media provenance.
+- Genuine intervention, independent Readback and authorized resource/Broker receipts.

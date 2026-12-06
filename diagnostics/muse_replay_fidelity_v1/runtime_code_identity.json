@@ -1,0 +1,11 @@
+{
+  "task_definition_frozen_pin": "PASS",
+  "sha256": {
+    "/workspace/robocasa/robocasa/environments/kitchen/composite/restocking_supplies/restock_bowls.py": "cf498331bc639063f678003252f7a4b3009229330754d83bc64994296f334c1c",
+    "/workspace/robosuite/robosuite/robots/wheeled_robot.py": "768f90273ddd9a3f98fbed680daa1a23072c3159b87b91f7cb74929a58220fb4",
+    "/workspace/robosuite/robosuite/controllers/composite/composite_controller.py": "28e1bd7d1f48d6f6d9799dd6ef748040fe2833d384f905bcdc6369a67cfab6d0",
+    "/workspace/robosuite/robosuite/controllers/parts/arm/osc.py": "e406c0620b039156e4643fae68983a6ca19234632897b8a87bd6062b98869796",
+    "/workspace/robocasa/robocasa/environments/kitchen/kitchen.py": "35b1395ce65d51b993296aff1881fd5371542aec4c4e8ffc38c3f775327b5c56",
+    "/workspace/robocasa/robocasa/scripts/dataset_scripts/playback_dataset.py": "9a3556e941f364862177e85d339b519f657d9be8308f76a09c642b560a9ceba7"
+  }
+}

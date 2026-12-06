@@ -1,0 +1,128 @@
+{
+  "schema": "RPCL_Q9_UNIQUE_TASK_OWNERS/1",
+  "source": "audits/rpcl_resume_scan_gpu_20261120_v1/gpu/Q9_QUEUE_REVIEW.v1.json",
+  "source_sha256": "ae88f32cbbf3ce12fd5831a0e0de39377d16fbcbd114ce50478f86ae99f24b13",
+  "remote_current_document_verified": false,
+  "rows": [
+    {
+      "task": "FoodCleanup",
+      "family": "D1",
+      "split": "TRAIN"
+    },
+    {
+      "task": "FreezeCookedFood",
+      "family": "D1",
+      "split": "TRAIN"
+    },
+    {
+      "task": "LoadDishwasher",
+      "family": "D1",
+      "split": "TRAIN"
+    },
+    {
+      "task": "LoadFridgeFifo",
+      "family": "D1",
+      "split": "TRAIN"
+    },
+    {
+      "task": "RestockBowls",
+      "family": "D1",
+      "split": "TRAIN"
+    },
+    {
+      "task": "FreshProduceOrganization",
+      "family": "D1",
+      "split": "VAL"
+    },
+    {
+      "task": "BuildAppetizerPlate",
+      "family": "D2",
+      "split": "TRAIN"
+    },
+    {
+      "task": "DeliverStraw",
+      "family": "D2",
+      "split": "TRAIN"
+    },
+    {
+      "task": "MakeFruitBowl",
+      "family": "D2",
+      "split": "TRAIN"
+    },
+    {
+      "task": "PackIdenticalLunches",
+      "family": "D2",
+      "split": "TRAIN"
+    },
+    {
+      "task": "StoreLeftoversInBowl",
+      "family": "D2",
+      "split": "TRAIN"
+    },
+    {
+      "task": "SnackSorting",
+      "family": "D2",
+      "split": "VAL"
+    },
+    {
+      "task": "AlcoholServingPrep",
+      "family": "D3",
+      "split": "TRAIN"
+    },
+    {
+      "task": "CerealAndBowl",
+      "family": "D3",
+      "split": "TRAIN"
+    },
+    {
+      "task": "GatherCuttingTools",
+      "family": "D3",
+      "split": "TRAIN"
+    },
+    {
+      "task": "OrganizeCleaningSupplies",
+      "family": "D3",
+      "split": "TRAIN"
+    },
+    {
+      "task": "PlaceFoodInBowls",
+      "family": "D3",
+      "split": "TRAIN"
+    },
+    {
+      "task": "SortingCleanup",
+      "family": "D3",
+      "split": "VAL"
+    },
+    {
+      "task": "CandleCleanup",
+      "family": "D4",
+      "split": "TRAIN"
+    },
+    {
+      "task": "DryDrinkware",
+      "family": "D4",
+      "split": "TRAIN"
+    },
+    {
+      "task": "ReturnWashingSupplies",
+      "family": "D4",
+      "split": "TRAIN"
+    },
+    {
+      "task": "StackBowlsCabinet",
+      "family": "D4",
+      "split": "TRAIN"
+    },
+    {
+      "task": "StackCans",
+      "family": "D4",
+      "split": "TRAIN"
+    },
+    {
+      "task": "RestockPantry",
+      "family": "D4",
+      "split": "VAL"
+    }
+  ]
+}

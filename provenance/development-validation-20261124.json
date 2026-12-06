@@ -1,0 +1,85 @@
+{
+  "schema": "rpcl-development-validation/1",
+  "observed_at_utc": "2026-11-24T17:20:41.480652+00:00",
+  "python": "3.12.5",
+  "scope": "Isolated local macOS regression and installed-interface checks; no Linux EGL or new genuine full claim.",
+  "results": [
+    {
+      "suite": "runtime",
+      "returncode": 0,
+      "tests": 115,
+      "skipped": 1,
+      "command": "PYTHONPATH=runtime .venv/bin/python -m unittest discover -s runtime -p test*.py"
+    },
+    {
+      "suite": "analysis",
+      "returncode": 1,
+      "tests": 29,
+      "skipped": 0,
+      "command": "PYTHONPATH=runtime .venv/bin/python -m unittest discover -s analysis_tests"
+    },
+    {
+      "suite": "workflow",
+      "returncode": 0,
+      "tests": 34,
+      "skipped": 0,
+      "command": "PYTHONPATH=workflow_speed_v4 .venv/bin/python -m unittest discover -s workflow_speed_v4 -p test*.py"
+    },
+    {
+      "suite": "source_state_branch_v1",
+      "returncode": 0,
+      "tests": 4,
+      "skipped": 0,
+      "command": "PYTHONPATH=diagnostics/source_state_branch_v1 .venv/bin/python -m unittest discover -s diagnostics/source_state_branch_v1 -p test*.py"
+    },
+    {
+      "suite": "muse_replay_fidelity_v1",
+      "returncode": 0,
+      "tests": 8,
+      "skipped": 0,
+      "command": "PYTHONPATH=diagnostics/muse_replay_fidelity_v1 .venv/bin/python -m unittest discover -s diagnostics/muse_replay_fidelity_v1 -p test*.py"
+    },
+    {
+      "suite": "production_first_v1",
+      "returncode": 0,
+      "tests": 11,
+      "skipped": 0,
+      "command": "PYTHONPATH=diagnostics/production_first_v1 .venv/bin/python -m unittest discover -s diagnostics/production_first_v1 -p test*.py"
+    },
+    {
+      "suite": "replay_rootcause_v1",
+      "returncode": 0,
+      "tests": 11,
+      "skipped": 0,
+      "command": "PYTHONPATH=diagnostics/replay_rootcause_v1 .venv/bin/python -m unittest discover -s diagnostics/replay_rootcause_v1 -p test*.py"
+    },
+    {
+      "suite": "installed_validator_help",
+      "returncode": 0
+    },
+    {
+      "suite": "installed_runner_help",
+      "returncode": 0
+    },
+    {
+      "suite": "installed_q9_dependency",
+      "returncode": 0
+    }
+  ],
+  "initial_failures": [
+    "Previous temporary environment had expired; a new checkout-local environment was created.",
+    "Imported runtime suite initially had five failures from a hardcoded external Q9 guard path.",
+    "Imported analysis suite initially had twelve failures from missing MuJoCo distribution metadata.",
+    "Initial installed validator lacked packaged rpcl_native256_media_v1; package module list was completed.",
+    "Media test additionally needs the system ffprobe executable; production-first diagnostic invocation also requires runtime on PYTHONPATH."
+  ],
+  "repairs": [
+    "Copied exact already-pinned Q9 guard and owner manifest into package data; kept both SHA checks unchanged.",
+    "Resolved Q9 default/test dependency relative to installed package.",
+    "Added missing v3/media package modules and explicit MuJoCo 3.3.1 test extra."
+  ],
+  "hpc_modified": false,
+  "new_full_runs": 0,
+  "hpc_analysis_result": "See hpc-cpu-regression-20261124.json: 29 tests passed without simulator or GPU",
+  "local_remaining_dependency": "ffprobe executable missing: 1 of 29 analysis tests infrastructure-blocked, raw local suite exit 1 retained."
+}

@@ -200,6 +200,9 @@ def main():
           verification_protocol=cfg.get('verification_protocol'),**mutation)
     args.execution_cadence=cfg.get('execution_cadence')
     args.prefix_only=cfg.get('prefix_only',False)
+    if not args.prefix_only:
+        from rpcl_native256_media_v1 import bind_args_from_job
+        bind_args_from_job(args,spec)
 
     class BoundEvidence(RuntimeEvidence):
         def before_injection(self,env,distance):

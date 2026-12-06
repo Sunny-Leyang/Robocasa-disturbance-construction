@@ -460,10 +460,48 @@ def journal_samples(done):
     return [row for row in map(json.loads, path.read_text().splitlines()) if 'interaction' in row]
 
 
-def pending_index(spec, done):
-    return {'schema_version':'rpcl-pending/1.0', 'status':'PENDING_INDEPENDENT_QA',
-            'execution_id':spec['execution_id'], 'event_transition':spec['event'],
-            'artifacts':{key:value for stage in STAGES[:-1] for key,value in done[stage].items()}}
+def pending_index(spec, done, *, include_release=True):
+    pending = {'schema_version':'rpcl-pending/1.0', 'status':'PENDING_INDEPENDENT_QA',
+               'execution_id':spec['execution_id'], 'event_transition':spec['event'],
+               'artifacts':{key:value for stage in STAGES[:-1] for key,value in done[stage].items()}}
+    if not include_release:
+        # Recovery of an already written historical engineering manifest must
+        # not relabel it or require rerunning its physical trajectory.
+        return pending
+    from disturbance_release_contract_v1 import inspect_hdf5, build_sidecar
+    import h5py
+
+    full_path = done['rollout']['full']['path']
+    with h5py.File(full_path, 'r') as full:
+        raw = full['metadata_json'][()]
+        recorded = json.loads(raw.decode() if isinstance(raw, bytes) else raw)
+    plan = recorded.get('generation_protocol_v2', {}).get('plan', {})
+    segments = None
+    if all(k in plan for k in ('subtask_start', 'subtask_end_exclusive', 'official_stage')):
+        # These are the frozen official planner fields already bound by
+        # validate_rollout, not a guess about numeric HDF annotation codes.
+        segments = [{'start': plan['subtask_start'],
+                     'end_exclusive': plan['subtask_end_exclusive'],
+                     'stage': plan['official_stage'],
+                     'name': plan.get('official_subtask_name')}]
+    inspection = inspect_hdf5(full_path, source_subtasks=segments)
+    # These fields describe the current engineering stage. Completing the five
+    # artifact stages does not invent independent readback, dedup or a split.
+    source = spec.get('source', {})
+    identity = {
+        'execution_id': spec['execution_id'], 'task': source.get('task'),
+        'family': spec['family'], 'episode': spec.get('episode'),
+        'canonical_parent': spec.get('parent_source_id'),
+        'full_sha256': done['rollout']['full']['sha256'],
+        'source_sha256': source.get('catalog_sha256'),
+        'full_completion': 'PASS',
+        'independent_readback': 'PENDING', 'content_dedup': 'PENDING',
+        'split': 'SPLIT_UNASSIGNED', 'scope': 'PENDING_ARCHIVE',
+        'source_sha256_semantics': 'catalog identity; episode membership requires separate validation',
+    }
+    release = build_sidecar(inspection, identity)
+    pending['disturbance_release'] = release
+    return pending
 
 
 def execute_stage(stage, spec, directory, done, *, allow_real=False, lease=None, launcher=None):
@@ -569,7 +607,8 @@ def validate_stage(stage, spec, files, done):
             if (int(stream['nb_read_frames']),stream['height'],stream['width'])!=full['rgb'].shape[:3]:
                 raise ValueError('VIDEO_FRAME_COUNT_OR_SIZE')
     elif stage=='pending_archive':
-        if json.loads(Path(files['manifest']['path']).read_text())!=pending_index(spec,done):
+        manifest = json.loads(Path(files['manifest']['path']).read_text())
+        if manifest != pending_index(spec, done, include_release='disturbance_release' in manifest):
             raise ValueError('PENDING_MANIFEST_BINDING')
 
 

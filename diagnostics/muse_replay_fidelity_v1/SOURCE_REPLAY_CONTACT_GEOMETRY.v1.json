@@ -1,0 +1,1979 @@
+{
+  "integrations_performed": 0,
+  "contact_provenance": "recomputed_geometry_from_recorded_qpos; NOT original source contact telemetry",
+  "rows": [
+    {
+      "frame": 60,
+      "states": {
+        "source": [],
+        "replay": []
+      }
+    },
+    {
+      "frame": 61,
+      "states": {
+        "source": [],
+        "replay": []
+      }
+    },
+    {
+      "frame": 62,
+      "states": {
+        "source": [],
+        "replay": []
+      }
+    },
+    {
+      "frame": 63,
+      "states": {
+        "source": [],
+        "replay": []
+      }
+    },
+    {
+      "frame": 64,
+      "states": {
+        "source": [
+          {
+            "geom1": "cab_2_main_group_right_door_handle_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.00041046608228078387
+          }
+        ],
+        "replay": [
+          {
+            "geom1": "cab_2_main_group_right_door_handle_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.00045693061865907295
+          }
+        ]
+      }
+    },
+    {
+      "frame": 65,
+      "states": {
+        "source": [
+          {
+            "geom1": "cab_2_main_group_right_door_handle_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.00013542136359122965
+          }
+        ],
+        "replay": [
+          {
+            "geom1": "cab_2_main_group_right_door_handle_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.00012448151901516281
+          }
+        ]
+      }
+    },
+    {
+      "frame": 66,
+      "states": {
+        "source": [
+          {
+            "geom1": "cab_2_main_group_right_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.0056545552743112685
+          },
+          {
+            "geom1": "cab_2_main_group_right_door_handle_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.00148215704609275
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_right_door_g1",
+            "dist": -0.00034762635471391294
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_right_door_g1",
+            "dist": -0.0004984566469844226
+          },
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger2_collision",
+            "dist": -0.0020374103777976225
+          }
+        ],
+        "replay": [
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -1.8133676671918145e-05
+          },
+          {
+            "geom1": "cab_2_main_group_right_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.005684193142599448
+          },
+          {
+            "geom1": "cab_2_main_group_right_door_handle_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.0013146769138309535
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_right_door_g1",
+            "dist": -0.00036898838310819566
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_right_door_g1",
+            "dist": -0.0005134666779927381
+          },
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger2_collision",
+            "dist": -0.0020367168010320845
+          }
+        ]
+      }
+    },
+    {
+      "frame": 67,
+      "states": {
+        "source": [
+          {
+            "geom1": "cab_2_main_group_right_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.006550272577016095
+          },
+          {
+            "geom1": "cab_2_main_group_right_door_handle_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.0017876278026989533
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_right_door_g1",
+            "dist": -0.0007491334357635183
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_right_door_g1",
+            "dist": -0.000907416688251774
+          },
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger2_collision",
+            "dist": -0.003280778610253382
+          }
+        ],
+        "replay": [
+          {
+            "geom1": "cab_2_main_group_right_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.006495427535516835
+          },
+          {
+            "geom1": "cab_2_main_group_right_door_handle_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.001626540238040625
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_right_door_g1",
+            "dist": -0.0007284378153106412
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_right_door_g1",
+            "dist": -0.000881140406338177
+          },
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger2_collision",
+            "dist": -0.0031051682133410867
+          }
+        ]
+      }
+    },
+    {
+      "frame": 68,
+      "states": {
+        "source": [
+          {
+            "geom1": "cab_2_main_group_right_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.0064582593238153
+          },
+          {
+            "geom1": "cab_2_main_group_right_door_handle_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.001626001236599925
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -6.558259214696054e-05
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -7.991621718500942e-05
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_right_door_g1",
+            "dist": -0.0006714577488895787
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_right_door_g1",
+            "dist": -0.0008309232457714079
+          },
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger2_collision",
+            "dist": -0.003855437578073849
+          }
+        ],
+        "replay": [
+          {
+            "geom1": "cab_2_main_group_right_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.0063423628460703
+          },
+          {
+            "geom1": "cab_2_main_group_right_door_handle_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.0015174432563621466
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.0001069970485254494
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.00011340641461672976
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_right_door_g1",
+            "dist": -0.0006183260808781646
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_right_door_g1",
+            "dist": -0.0007747412505972463
+          },
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger2_collision",
+            "dist": -0.0036298560454241053
+          }
+        ]
+      }
+    },
+    {
+      "frame": 69,
+      "states": {
+        "source": [
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -1.0763027826157242e-05
+          },
+          {
+            "geom1": "cab_2_main_group_right_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.006601251130637766
+          },
+          {
+            "geom1": "cab_2_main_group_right_door_handle_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.0015230945105215348
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -9.113247844660321e-05
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.00012651632450597287
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_right_door_g1",
+            "dist": -0.0007161525107872522
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_right_door_g1",
+            "dist": -0.000873764034536336
+          },
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger2_collision",
+            "dist": -0.004330669999279208
+          },
+          {
+            "geom1": "gripper0_right_finger2_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -5.473002850497552e-05
+          }
+        ],
+        "replay": [
+          {
+            "geom1": "cab_2_main_group_right_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.0063584813886179035
+          },
+          {
+            "geom1": "cab_2_main_group_right_door_handle_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.001449621332584023
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -9.12587342261095e-05
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.0001094799332838224
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_right_door_g1",
+            "dist": -0.0005986857241344987
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_right_door_g1",
+            "dist": -0.0007559402043617563
+          },
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger2_collision",
+            "dist": -0.003832406566073034
+          }
+        ]
+      }
+    },
+    {
+      "frame": 70,
+      "states": {
+        "source": [
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.00010298219360403028
+          },
+          {
+            "geom1": "cab_2_main_group_right_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.006766528852608795
+          },
+          {
+            "geom1": "cab_2_main_group_right_door_handle_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.001420408270890241
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.00011767475132286693
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.00017330545399688607
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_right_door_g1",
+            "dist": -0.0007670988622191974
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_right_door_g1",
+            "dist": -0.0009227652488045788
+          },
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger2_collision",
+            "dist": -0.004741971711008893
+          },
+          {
+            "geom1": "gripper0_right_finger2_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.000238067434259867
+          },
+          {
+            "geom1": "gripper0_right_finger2_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -4.962532205355215e-05
+          }
+        ],
+        "replay": [
+          {
+            "geom1": "cab_2_main_group_right_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.006442900854995486
+          },
+          {
+            "geom1": "cab_2_main_group_right_door_handle_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.001389621222981656
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -7.879486505706704e-05
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.00010744941221642635
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_right_door_g1",
+            "dist": -0.00061015787154145
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_right_door_g1",
+            "dist": -0.0007675848028208224
+          },
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger2_collision",
+            "dist": -0.0039707222141779274
+          }
+        ]
+      }
+    },
+    {
+      "frame": 71,
+      "states": {
+        "source": [
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.0002025503640424987
+          },
+          {
+            "geom1": "cab_2_main_group_right_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.006904977640195439
+          },
+          {
+            "geom1": "cab_2_main_group_right_door_handle_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.0012987519413306197
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.0001489632875765073
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.00022365128846783098
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_right_door_g1",
+            "dist": -0.0007976271731027719
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_right_door_g1",
+            "dist": -0.0009516921265892678
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_right_door_g1",
+            "dist": -6.346532330736901e-05
+          },
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger2_collision",
+            "dist": -0.00506647184537009
+          },
+          {
+            "geom1": "gripper0_right_finger2_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.0003738257331909766
+          },
+          {
+            "geom1": "gripper0_right_finger2_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.00018135351526172278
+          }
+        ],
+        "replay": [
+          {
+            "geom1": "cab_2_main_group_right_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.006514354856478159
+          },
+          {
+            "geom1": "cab_2_main_group_right_door_handle_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.001312044734200689
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -6.88205201581077e-05
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.00010698533387305486
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_right_door_g1",
+            "dist": -0.0006098570279494829
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_right_door_g1",
+            "dist": -0.0007674771018838559
+          },
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger2_collision",
+            "dist": -0.004049399138858054
+          }
+        ]
+      }
+    },
+    {
+      "frame": 72,
+      "states": {
+        "source": [
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.0003029657574138287
+          },
+          {
+            "geom1": "cab_2_main_group_right_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.007001316761519845
+          },
+          {
+            "geom1": "cab_2_main_group_right_door_handle_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.0011670137655968998
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.00018181078580505533
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.0002743203207216889
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_right_door_g1",
+            "dist": -0.000804778910752131
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_right_door_g1",
+            "dist": -0.00015372524386501825
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_right_door_g1",
+            "dist": -0.0009575984230640027
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_right_door_g1",
+            "dist": -0.0002605437884593676
+          },
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger2_collision",
+            "dist": -0.005333687300681075
+          },
+          {
+            "geom1": "gripper0_right_finger2_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.00048022203028349943
+          },
+          {
+            "geom1": "gripper0_right_finger2_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.0002831927686358618
+          }
+        ],
+        "replay": [
+          {
+            "geom1": "cab_2_main_group_right_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.00656527446750472
+          },
+          {
+            "geom1": "cab_2_main_group_right_door_handle_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.0012231277096730379
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -6.10229279115886e-05
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.00010741175265221474
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_right_door_g1",
+            "dist": -0.0005989666866471643
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_right_door_g1",
+            "dist": -0.0007564730401472758
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_right_door_g1",
+            "dist": -2.692752703953912e-05
+          },
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger2_collision",
+            "dist": -0.004092875846374017
+          }
+        ]
+      }
+    },
+    {
+      "frame": 73,
+      "states": {
+        "source": [
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.00040389279241354536
+          },
+          {
+            "geom1": "cab_2_main_group_right_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.007026221167926661
+          },
+          {
+            "geom1": "cab_2_main_group_right_door_handle_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.0010225109862379148
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.00021607754312292414
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.00032506265096554675
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_right_door_g1",
+            "dist": -0.0007777628791730839
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_right_door_g1",
+            "dist": -0.0003156045046872753
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_right_door_g1",
+            "dist": -0.0009295657766902224
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_right_door_g1",
+            "dist": -0.0004200406220219176
+          },
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger2_collision",
+            "dist": -0.005551389310157105
+          },
+          {
+            "geom1": "gripper0_right_finger2_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.0005637271807728784
+          },
+          {
+            "geom1": "gripper0_right_finger2_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -7.015921717162007e-05
+          },
+          {
+            "geom1": "gripper0_right_finger2_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.0003615748714353826
+          }
+        ],
+        "replay": [
+          {
+            "geom1": "cab_2_main_group_right_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.006540064074776078
+          },
+          {
+            "geom1": "cab_2_main_group_right_door_handle_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.0011060579674158535
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -5.751437881812484e-05
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.00010975992879067994
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_right_door_g1",
+            "dist": -0.0005533271563150617
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_right_door_g1",
+            "dist": -3.9573807839024715e-05
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_right_door_g1",
+            "dist": -0.0007101156208589266
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_right_door_g1",
+            "dist": -0.00015417266610708578
+          },
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger2_collision",
+            "dist": -0.004071875010486063
+          }
+        ]
+      }
+    },
+    {
+      "frame": 74,
+      "states": {
+        "source": [
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.0005076604076177487
+          },
+          {
+            "geom1": "cab_2_main_group_right_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.00693979056398655
+          },
+          {
+            "geom1": "cab_2_main_group_right_door_handle_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.0008516280561280926
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.00025386367188475476
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.00037685541592179716
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_right_door_g1",
+            "dist": -0.0006999988550378868
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_right_door_g1",
+            "dist": -0.0004106307562659892
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_right_door_g1",
+            "dist": -0.000850629373712402
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_right_door_g1",
+            "dist": -0.0005125412762515035
+          },
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger2_collision",
+            "dist": -0.005648192035430448
+          },
+          {
+            "geom1": "gripper0_right_finger2_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.0005902744552482857
+          },
+          {
+            "geom1": "gripper0_right_finger2_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.00026799794327830677
+          },
+          {
+            "geom1": "gripper0_right_finger2_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.0003815740014369625
+          },
+          {
+            "geom1": "gripper0_right_finger2_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -5.929748946698361e-05
+          }
+        ],
+        "replay": [
+          {
+            "geom1": "cab_2_main_group_right_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.006404239588000464
+          },
+          {
+            "geom1": "cab_2_main_group_right_door_handle_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.0009440963233778701
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -6.327490352156549e-05
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.00011765909097183715
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_right_door_g1",
+            "dist": -0.0004590886060819023
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_right_door_g1",
+            "dist": -0.00010323022012500546
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_right_door_g1",
+            "dist": -0.0006139160243862529
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_right_door_g1",
+            "dist": -0.00021655761558693666
+          },
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger2_collision",
+            "dist": -0.003929762667370667
+          }
+        ]
+      }
+    },
+    {
+      "frame": 75,
+      "states": {
+        "source": [
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.0006573602192011206
+          },
+          {
+            "geom1": "cab_2_main_group_right_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.005696492263078522
+          },
+          {
+            "geom1": "cab_2_main_group_right_door_handle_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.00022863752180781415
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.0003150123201488172
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.00044856012450712865
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_right_door_g1",
+            "dist": -6.613848701870166e-05
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_right_door_g1",
+            "dist": -0.00021166371882715054
+          },
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger2_collision",
+            "dist": -0.004918538769670426
+          },
+          {
+            "geom1": "gripper0_right_finger2_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.0002131985112395914
+          },
+          {
+            "geom1": "gripper0_right_finger2_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -7.17153461179593e-06
+          }
+        ],
+        "replay": [
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -5.37748217246116e-05
+          },
+          {
+            "geom1": "cab_2_main_group_right_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.005090665640373809
+          },
+          {
+            "geom1": "cab_2_main_group_right_door_handle_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.0003212511311977244
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.00011383962049337241
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.00015393367231196354
+          },
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger2_collision",
+            "dist": -0.0028500234750081393
+          }
+        ]
+      }
+    },
+    {
+      "frame": 76,
+      "states": {
+        "source": [
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.0007226271681135481
+          },
+          {
+            "geom1": "cab_2_main_group_right_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.003921794138217035
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.000323202599461426
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.00047602074853368367
+          },
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger2_collision",
+            "dist": -0.004039110776692139
+          }
+        ],
+        "replay": [
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.00013334345652409857
+          },
+          {
+            "geom1": "cab_2_main_group_right_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.0034167942259207443
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.00015365277262698095
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.00019035328365343525
+          },
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger2_collision",
+            "dist": -0.001986709203880605
+          }
+        ]
+      }
+    },
+    {
+      "frame": 77,
+      "states": {
+        "source": [
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.0007196252793661666
+          },
+          {
+            "geom1": "cab_2_main_group_right_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.002460770451887337
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.0002954936942504811
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.0004700213984940252
+          },
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger2_collision",
+            "dist": -0.0034629857327309853
+          }
+        ],
+        "replay": [
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.00018869860009038898
+          },
+          {
+            "geom1": "cab_2_main_group_right_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.0021297264862745646
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.00017364827678580452
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.00021496656173319233
+          },
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger2_collision",
+            "dist": -0.001526474586508849
+          }
+        ]
+      }
+    },
+    {
+      "frame": 78,
+      "states": {
+        "source": [
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.0006886117024482899
+          },
+          {
+            "geom1": "cab_2_main_group_right_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.001425401975059784
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.00025962296042273406
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.0004512539467868851
+          },
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger2_collision",
+            "dist": -0.00310444373920443
+          }
+        ],
+        "replay": [
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.00022570446414100863
+          },
+          {
+            "geom1": "cab_2_main_group_right_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.0012597339291566746
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.0001854121321316164
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.00023148386334765117
+          },
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger2_collision",
+            "dist": -0.0012694609042755809
+          }
+        ]
+      }
+    },
+    {
+      "frame": 79,
+      "states": {
+        "source": [
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.0006247324117217064
+          },
+          {
+            "geom1": "cab_2_main_group_right_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.0007133003609559093
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.00021492728281753378
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.0004172175245149028
+          },
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger2_collision",
+            "dist": -0.0028505525565102963
+          }
+        ],
+        "replay": [
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.00025163702441070623
+          },
+          {
+            "geom1": "cab_2_main_group_right_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.000691954859366643
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.00019475183631183595
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.00024347754005341597
+          },
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger2_collision",
+            "dist": -0.0011234519716789369
+          }
+        ]
+      }
+    },
+    {
+      "frame": 80,
+      "states": {
+        "source": [
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.0005325902088495141
+          },
+          {
+            "geom1": "cab_2_main_group_right_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.00030883356962805957
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.00016175728732413356
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.0003697564357254727
+          },
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger2_collision",
+            "dist": -0.0026391259487564766
+          }
+        ],
+        "replay": [
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.0003172049304014814
+          },
+          {
+            "geom1": "cab_2_main_group_right_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.0003828532303978442
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.0002257348833430985
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.00027579802082361893
+          },
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger2_collision",
+            "dist": -0.0010356188194787677
+          }
+        ]
+      }
+    },
+    {
+      "frame": 81,
+      "states": {
+        "source": [
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.0005143209672276009
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.00014517106467006583
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.00035376626572776416
+          },
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger2_collision",
+            "dist": -0.002105294948604227
+          }
+        ],
+        "replay": [
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.00043515045263386114
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.00028732709289954215
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.0003330356834799874
+          },
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger2_collision",
+            "dist": -0.000640190813808743
+          }
+        ]
+      }
+    },
+    {
+      "frame": 82,
+      "states": {
+        "source": [
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.0006404782615476502
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.00018171389804299244
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.0003910767650427673
+          },
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger2_collision",
+            "dist": -0.0007618974690500098
+          }
+        ],
+        "replay": [
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.00047355968047390587
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.0003132819136915662
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.00034577066631656406
+          }
+        ]
+      }
+    },
+    {
+      "frame": 83,
+      "states": {
+        "source": [
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.0008193107305837787
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.00021313380475762516
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.00044143686373079524
+          }
+        ],
+        "replay": [
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.0005023082284016952
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.00033911893852948055
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.00034730801471582296
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.0002765507416356934
+          }
+        ]
+      }
+    },
+    {
+      "frame": 84,
+      "states": {
+        "source": [
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.0011830570921458668
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.00033178915110205494
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.0005797788186882711
+          }
+        ],
+        "replay": [
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.0015825133521642396
+          }
+        ]
+      }
+    },
+    {
+      "frame": 85,
+      "states": {
+        "source": [
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.0013522317612066602
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.00034639357224964764
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.0006139565941639246
+          }
+        ],
+        "replay": [
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.0026496232508775616
+          }
+        ]
+      }
+    },
+    {
+      "frame": 86,
+      "states": {
+        "source": [
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.0014547737731842344
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.0003254774003603107
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.0006066494249172297
+          }
+        ],
+        "replay": [
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.00305205703729204
+          }
+        ]
+      }
+    },
+    {
+      "frame": 87,
+      "states": {
+        "source": [
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.001541106733105155
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.00028598437847118064
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.0005871019683490179
+          }
+        ],
+        "replay": [
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.003141924604055494
+          }
+        ]
+      }
+    },
+    {
+      "frame": 88,
+      "states": {
+        "source": [
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.0017301857917925549
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.00029226772824844443
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.0006180232233141923
+          },
+          {
+            "geom1": "gripper0_right_finger2_pad_collision",
+            "geom2": "cab_2_main_group_left_door_handle_g1",
+            "dist": -0.00027492668108387776
+          }
+        ],
+        "replay": [
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.0031674130444887356
+          }
+        ]
+      }
+    },
+    {
+      "frame": 89,
+      "states": {
+        "source": [
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.0019036069545766746
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.00028726318744671213
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.0006458810426128241
+          },
+          {
+            "geom1": "gripper0_right_finger2_pad_collision",
+            "geom2": "cab_2_main_group_left_door_handle_g1",
+            "dist": -0.00020982765782941892
+          }
+        ],
+        "replay": [
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.0033152154460726353
+          },
+          {
+            "geom1": "gripper0_right_finger2_pad_collision",
+            "geom2": "cab_2_main_group_left_door_handle_g1",
+            "dist": -2.193633982694209e-05
+          }
+        ]
+      }
+    },
+    {
+      "frame": 90,
+      "states": {
+        "source": [
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.002030625699178854
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.00027240664278157704
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.0006561195892998701
+          },
+          {
+            "geom1": "gripper0_right_finger2_pad_collision",
+            "geom2": "cab_2_main_group_left_door_handle_g1",
+            "dist": -0.0002586830178915933
+          }
+        ],
+        "replay": [
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.0034959490494324624
+          },
+          {
+            "geom1": "gripper0_right_finger2_pad_collision",
+            "geom2": "cab_2_main_group_left_door_handle_g1",
+            "dist": -2.142400482319419e-05
+          }
+        ]
+      }
+    },
+    {
+      "frame": 91,
+      "states": {
+        "source": [
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.002119463277602273
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.00025952797245036666
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.0006481497726559939
+          },
+          {
+            "geom1": "gripper0_right_finger2_pad_collision",
+            "geom2": "cab_2_main_group_left_door_handle_g1",
+            "dist": -0.000252853044889419
+          }
+        ],
+        "replay": [
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.003571854589907456
+          },
+          {
+            "geom1": "gripper0_right_finger2_pad_collision",
+            "geom2": "cab_2_main_group_left_door_handle_g1",
+            "dist": -3.3406850244757313e-06
+          }
+        ]
+      }
+    },
+    {
+      "frame": 92,
+      "states": {
+        "source": [
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.0021583584521546744
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.0002486891964815154
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.0006095959328749133
+          },
+          {
+            "geom1": "gripper0_right_finger2_pad_collision",
+            "geom2": "cab_2_main_group_left_door_handle_g1",
+            "dist": -0.0002243949119050364
+          }
+        ],
+        "replay": [
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.003500212838952468
+          },
+          {
+            "geom1": "gripper0_right_finger2_pad_collision",
+            "geom2": "cab_2_main_group_left_door_handle_g1",
+            "dist": -7.64637394279449e-06
+          }
+        ]
+      }
+    },
+    {
+      "frame": 93,
+      "states": {
+        "source": [
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.002188103245425198
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.00022857857542032375
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.0005595689438877851
+          },
+          {
+            "geom1": "gripper0_right_finger2_pad_collision",
+            "geom2": "cab_2_main_group_left_door_handle_g1",
+            "dist": -0.00023751224590546507
+          }
+        ],
+        "replay": []
+      }
+    },
+    {
+      "frame": 94,
+      "states": {
+        "source": [
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.002227784278124756
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.00020343909983990373
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.0005101048732968779
+          },
+          {
+            "geom1": "gripper0_right_finger2_pad_collision",
+            "geom2": "cab_2_main_group_left_door_handle_g1",
+            "dist": -0.0002489934995987334
+          }
+        ],
+        "replay": []
+      }
+    },
+    {
+      "frame": 95,
+      "states": {
+        "source": [
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.0022085570485928523
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.0001512620948593375
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.0004290918705493992
+          },
+          {
+            "geom1": "cab_2_main_group_left_door_handle_g1",
+            "geom2": "gripper0_right_finger2_collision",
+            "dist": -5.2326046398755904e-05
+          }
+        ],
+        "replay": []
+      }
+    },
+    {
+      "frame": 96,
+      "states": {
+        "source": [
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.0020473518550795516
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -4.434649447440569e-05
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.00027894706658727897
+          },
+          {
+            "geom1": "cab_2_main_group_left_door_handle_g1",
+            "geom2": "gripper0_right_finger2_collision",
+            "dist": -0.0006944940254551606
+          }
+        ],
+        "replay": []
+      }
+    },
+    {
+      "frame": 97,
+      "states": {
+        "source": [
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.001891723542140613
+          },
+          {
+            "geom1": "gripper0_right_finger1_pad_collision",
+            "geom2": "cab_2_main_group_left_door_g1",
+            "dist": -0.00013600695623968112
+          },
+          {
+            "geom1": "cab_2_main_group_left_door_handle_g1",
+            "geom2": "gripper0_right_finger2_collision",
+            "dist": -0.0006320626918016097
+          }
+        ],
+        "replay": []
+      }
+    },
+    {
+      "frame": 98,
+      "states": {
+        "source": [
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.0014937765307410213
+          }
+        ],
+        "replay": []
+      }
+    },
+    {
+      "frame": 99,
+      "states": {
+        "source": [
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.0007478030216643188
+          }
+        ],
+        "replay": []
+      }
+    },
+    {
+      "frame": 100,
+      "states": {
+        "source": [
+          {
+            "geom1": "cab_2_main_group_left_door_g1",
+            "geom2": "gripper0_right_finger1_collision",
+            "dist": -0.00010589015958959373
+          }
+        ],
+        "replay": []
+      }
+    },
+    {
+      "frame": 101,
+      "states": {
+        "source": [],
+        "replay": []
+      }
+    },
+    {
+      "frame": 102,
+      "states": {
+        "source": [],
+        "replay": []
+      }
+    },
+    {
+      "frame": 103,
+      "states": {
+        "source": [],
+        "replay": []
+      }
+    },
+    {
+      "frame": 104,
+      "states": {
+        "source": [],
+        "replay": []
+      }
+    },
+    {
+      "frame": 105,
+      "states": {
+        "source": [],
+        "replay": []
+      }
+    },
+    {
+      "frame": 106,
+      "states": {
+        "source": [],
+        "replay": []
+      }
+    },
+    {
+      "frame": 107,
+      "states": {
+        "source": [],
+        "replay": []
+      }
+    },
+    {
+      "frame": 108,
+      "states": {
+        "source": [],
+        "replay": []
+      }
+    },
+    {
+      "frame": 109,
+      "states": {
+        "source": [],
+        "replay": []
+      }
+    },
+    {
+      "frame": 110,
+      "states": {
+        "source": [],
+        "replay": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "independent_readback": "PASS",
+  "candidate_sha256": "872dfe3e8a4a869a5633ba2b86d1611812d6f84e3eb3ac6689ae540e2b870772",
+  "source_clock": "PASS",
+  "frames": 648,
+  "first_over_09": 101,
+  "max_error": 2.7853142879551562,
+  "event_error": 0.40623863199719834,
+  "replay_fidelity": "FAIL",
+  "key_frames": [
+    {
+      "frame": 0,
+      "l2": 0.0,
+      "qpos_l2": 0.0,
+      "qvel_l2": 0.0,
+      "time_error": 0.0
+    },
+    {
+      "frame": 1,
+      "l2": 0.012273553439809362,
+      "qpos_l2": 0.0019345392746444893,
+      "qvel_l2": 0.012120134975928041,
+      "time_error": 0.0
+    },
+    {
+      "frame": 74,
+      "l2": 0.00938961379682037,
+      "qpos_l2": 0.0023604326497321357,
+      "qvel_l2": 0.009088080378139157,
+      "time_error": 0.0
+    },
+    {
+      "frame": 100,
+      "l2": 0.04785672251933865,
+      "qpos_l2": 0.03136297528836985,
+      "qvel_l2": 0.03614733283873206,
+      "time_error": 0.0
+    },
+    {
+      "frame": 647,
+      "l2": 0.40623863199719834,
+      "qpos_l2": 0.07662106261702985,
+      "qvel_l2": 0.3989474136905669,
+      "time_error": 0.0
+    }
+  ],
+  "canonical_status": [
+    [
+      67,
+      647,
+      "PHYSICAL_REJECTED"
+    ],
+    [
+      25,
+      694,
+      "BLOCKED_CODE"
+    ]
+  ],
+  "diagnostic_only": true,
+  "new_gpu_prefix": "NOT_RUN"
+}

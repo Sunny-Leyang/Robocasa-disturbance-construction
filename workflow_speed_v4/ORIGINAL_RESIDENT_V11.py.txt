@@ -1,0 +1,770 @@
+"""Durable CPU discovery and serialized isolated GPU-stage admission."""
+import fcntl
+import sys
+sys.path.insert(0,'/data/rpcl/rpcl_q9_connection_recovery_20261122_v1/runtime')
+import q9_guard_v1 as q9_guard
+import hashlib
+import json
+import os
+from pathlib import Path
+import sqlite3
+import subprocess
+import sys
+import threading
+import time
+
+import psutil
+import resident_native256_scope_v11 as export_scope
+import deliver_full_path_repair as path_repair
+import task_first_policy as task_first
+from first_task_priority_q9_v3 import rank_candidates, cost_evidence
+import task_first_controlled_train_v2 as controlled_train
+import controlled_train_context_v1 as controlled_context
+from lease_ticket_task_first_v1_11_3_dry51_docs2 import (
+    CEREAL, PACKETS, PRIORITY_PRECLAIM, PRIORITY_SPECS, SAFE_PRECLAIM, SERVICE, TASKS, RESTOCK0, RESTOCK0_PREFIX,
+)
+from lease_ticket_v4e_deliver_pin import verify as verify_previous_spec
+from lease_ticket_task_first_v1_11_3_dry51_docs2 import verify as verify_task_first_spec
+# Delegate frozen pause/entry checks, adding Q9 ownership only.
+task_first=export_scope.ScopePolicy(task_first)
+
+HERE=Path('/data/rpcl/rpcl_task_admission_resident_20261117_v1')
+SUCCESSOR=Path('/data/rpcl/rpcl_q9_connection_recovery_20261122_v1/runtime')
+SUCCESSOR_BROKER=Path('/data/rpcl/rpcl_task_admission_runtime_20261122_v11_candidate_v1/lease_ticket_resident_native256_v11.py')
+EXPORT_BLOCKERS={}
+SUCCESSOR_BROKER_SHA='5bd1e70639445fa8d3f061b183f16dd0ff50e717ee9c0da98813721ae92ac3cb'
+EXPORT_SCOPE_SHA='32f7bcc110a356992ffdc10750fac58ae3d4c68a54045f4b8cbe91a40096f5ac'
+DISCOVERY=PACKETS.parent/'code/admission_discovery.py'
+PREPARER=DISCOVERY.with_name('prepare_static.py')
+STACK_PREPARER=DISCOVERY.with_name('prepare_stack_static.py')
+LEFTOVERS=Path('/data/rpcl/rpcl_task_first_20261118_v1/d1_leftovers_v2')
+LEFTOVERS_DISCOVERY=LEFTOVERS/'admission_leftovers_v2.py'
+LEFTOVERS_PREPARER=LEFTOVERS/'prepare_leftovers_static_v1.py'
+FULL_PREPARERS={'AlcoholServingPrep':DISCOVERY.with_name('prepare_alcohol_full_taskfirst_v2.py'),
+                'DeliverStraw':DISCOVERY.with_name('prepare_deliver_full_v3.py'),
+                'LoadDishwasher':Path('/data/rpcl/rpcl_task_first_20261118_v1/d1_stack_v2/prepare_dishwasher_full_v2.py'),
+                'StackBowlsCabinet':Path('/data/rpcl/rpcl_task_first_20261118_v1/d1_stack_v2/prepare_stack_full_v3.py')}
+PREFIX_PREPARERS={task:DISCOVERY.with_name(name) for task,name in
+                   {'LoadDishwasher':'prepare_dishwasher_prefix.py',
+                    'DeliverStraw':'prepare_deliver_prefix.py'}.items()}
+PREFIX_PREPARERS.update(StackBowlsCabinet=Path('/data/rpcl/rpcl_task_first_20261118_v1/d1_stack_v2/prepare_stack_prefix_v2.py'),
+                        AlcoholServingPrep=DISCOVERY.with_name('prepare_alcohol_prefix_taskfirst_v1.py'))
+TASK_ORDER=(('D1','LoadDishwasher'),('D2','PackIdenticalLunches'),('D1','StackBowlsCabinet'),
+            ('D2','DeliverStraw'),('D1','StoreLeftoversInBowl'),('D2','StoreLeftoversInBowl'))
+
+PLACE_HOME=Path('/data/rpcl/rpcl_physical_frontier_20261118_v2')
+PLACE_DISCOVERY=PLACE_HOME/'place_discovery_resident_v1.py'
+PLACE_STATIC=PLACE_HOME/'place_static_resident_v2.py'
+TASK_ORDER=TASK_ORDER+(('D3','PlaceFoodInBowls'),)
+FULL_PREPARERS['PlaceFoodInBowls']=PLACE_HOME/'place_full_resident_v1.py'
+PREFIX_PREPARERS['PlaceFoodInBowls']=PLACE_HOME/'place_prefix_resident_v1.py'
+FAMILY_ORDER=('D1','D2','D3','D4')
+MAX_READY=2
+IDLE_RECHECK=900
+PRODUCTION_LEASE_GAP_S=480
+FULL_LEASE_GAP_S=7200
+SPEC_STAGES={'STATIC_PROBE_SPEC.json':'static','PREFIX_PROBE_SPEC.json':'prefix','FULL_PROBE_SPEC.json':'full',
+             path_repair.NEW_SPEC:'full','FULL_PROBE_SPEC.export579200ac_v1.json':'full',
+             'NATIVE256_FULL_PROBE_SPEC.v1.json':'full',
+             'NATIVE256_FULL_PROBE_SPEC.production_d3.v1.json':'full',
+             'NATIVE256_FULL_PROBE_SPEC.d3.v1.json':'full',
+             'FULL_PROBE_SPEC.native256_load.v1.json':'full',
+             'FULL_PROBE_SPEC.native256_dry.v1.json':'full'}
+
+
+def read(path):
+    return json.loads(path.read_bytes())
+
+
+def write(path,value):
+    temp=path.with_suffix('.tmp')
+    with temp.open('w') as w:
+        json.dump(value,w,indent=2,ensure_ascii=False,allow_nan=False)
+        w.flush()
+        os.fsync(w.fileno())
+    temp.replace(path)
+
+
+def sha(path):
+    with path.open('rb') as f:
+        return hashlib.file_digest(f,'sha256').hexdigest()
+
+
+def setup(db):
+    db.executescript('''
+        CREATE TABLE IF NOT EXISTS kv (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS candidate (
+            id TEXT PRIMARY KEY, family TEXT NOT NULL, task TEXT NOT NULL, parent TEXT, episode INTEGER,
+            event INTEGER, status TEXT NOT NULL, spec TEXT, spec_sha TEXT, lease TEXT,
+            earliest REAL DEFAULT 0, attempts INTEGER DEFAULT 0, updated REAL NOT NULL);
+        CREATE TABLE IF NOT EXISTS scanned (
+            family TEXT NOT NULL, task TEXT NOT NULL, parent TEXT NOT NULL, version TEXT NOT NULL,
+            episode INTEGER NOT NULL, status TEXT NOT NULL, evidence TEXT NOT NULL,
+            PRIMARY KEY(family,task,parent,version));
+    ''')
+    db.commit()
+
+
+def kv(db,key,default=None):
+    row=db.execute('SELECT value FROM kv WHERE key=?',(key,)).fetchone()
+    return json.loads(row[0]) if row else default
+
+
+def put(db,key,value):
+    db.execute('INSERT OR REPLACE INTO kv VALUES (?,?)',(key,json.dumps(value)))
+    db.commit()
+
+
+def reduced_health():
+    return (not (SERVICE/'DISK_PAUSE_2400.json').exists()
+            and not (SERVICE/'DISK_PAUSE_2400_HOLD.json').exists()
+            and psutil.virtual_memory().available>=8*2**30
+            and os.getloadavg()[0] <= .75*len(os.sched_getaffinity(0)))
+
+
+def cli(argv, seconds, *, env=None):
+    # Discovery can overlap replay only with simulator imports prohibited.
+    command=[sys.executable,'-B',*map(str,argv)]
+    if str(argv[0]) in {str(PLACE_DISCOVERY),str(PLACE_STATIC),str(DISCOVERY),str(LEFTOVERS_DISCOVERY),str(PREPARER),str(LEFTOVERS_PREPARER),str(STACK_PREPARER),str(HERE/'fill_saved_alcohol_v3.py')}:
+        command=[sys.executable,'-B',str(HERE/'pure_cpu_entry_v1.py'),*map(str,argv)]
+        env=dict(env or os.environ,CUDA_VISIBLE_DEVICES='',MUJOCO_GL='disable',
+                 OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1')
+    result=subprocess.run(command,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=seconds,env=env)
+    if result.returncode:
+        error=result.stderr.decode(errors='replace').strip().splitlines()
+        raise ValueError(f'CPU_CHILD_EXIT_{result.returncode}: {error[-1:]!r}')
+    return json.loads(result.stdout)
+
+
+def enqueue(db, ident, family, task, episode, event, parent, spec, digest):
+    pending=dict(id=ident,family=family,task=task,episode=episode,event=event,parent=parent,
+                 spec=str(spec),spec_sha=digest)
+    try:
+        q9_guard.require_frozen(pending,spec,digest)
+    except (ValueError,KeyError,OSError) as error:
+        q9_guard.rejected(db,pending,str(error),'ENQUEUE_BEFORE_JOB_ADMISSION')
+        return
+    db.execute('''INSERT OR IGNORE INTO candidate
+               (id,family,task,parent,episode,event,status,spec,spec_sha,updated)
+               VALUES (?,?,?,?,?,?,?,?,?,?)''',
+               (ident,family,task,parent,episode,event,
+                'READY_'+SPEC_STAGES.get(Path(spec).name,'static').upper(),str(spec),digest,time.time()))
+    db.commit()
+
+
+def gpu_pickable(db, now, idle):
+    last=kv(db,'last_physical_admission',0)
+    if not idle and now-last<PRODUCTION_LEASE_GAP_S:
+        return None
+    previous=kv(db,'last_family','D3')
+    begin=(FAMILY_ORDER.index(previous)+1)%len(FAMILY_ORDER)
+    full_eligible=idle and now-kv(db,'last_isolated_full_admission',0)>=FULL_LEASE_GAP_S
+    for family in FAMILY_ORDER[begin:]+FAMILY_ORDER[:begin]:
+        row=db.execute('''SELECT * FROM candidate
+                       WHERE family=? AND earliest<=? AND
+                       (status IN ('READY_STATIC','READY_PREFIX') OR (status='READY_FULL' AND ?))
+                       ORDER BY CASE status WHEN 'READY_FULL' THEN 0 WHEN 'READY_PREFIX' THEN 1 ELSE 2 END,
+                       updated,id LIMIT 1''',(family,now,full_eligible)).fetchone()
+        if row:
+            return row
+
+
+def resource_retry_at_boundary(db, now, stage):
+    """Reserve one safe preclaim boundary for the frozen D3 resource retry."""
+    if stage not in ('BETWEEN_JOBS','GPU_PREFLIGHT','BLOCKED_NO_ELIGIBLE_CANDIDATE'):
+        return None
+    if now-kv(db,'last_isolated_full_admission',0)<FULL_LEASE_GAP_S:
+        return None
+    return db.execute("""SELECT * FROM candidate WHERE status='READY_FULL'
+                         AND spec=? AND earliest<=?""",(str(CEREAL),now)).fetchone()
+
+
+def priority_full_at_boundary(db, now, stage):
+    if stage not in PRIORITY_PRECLAIM:
+        return None
+    for ident, (_, _, digest) in PRIORITY_SPECS.items():
+        row = db.execute("""SELECT * FROM candidate WHERE id=? AND status='READY_FULL'
+                         AND spec_sha=? AND earliest<=?""",(ident,digest,now)).fetchone()
+        if row:
+            return row
+
+
+def full_parent_keys(db, family, task, index=None):
+    index=index if index is not None else read(SERVICE/'production_index.json')
+    parents={r.get('parent_source_id') or ('official_episode',r.get('source_episode'))
+        for r in index['samples'] if r.get('engineering')=='AUTO_ENGINEERING_PASS'
+        and r.get('family')==family and r.get('source_task')==task}
+    passed=db.execute("""SELECT parent,episode FROM candidate WHERE family=? AND task=?
+                      AND status IN ('FULL_READBACK_PASSED_AWAITING_VERSIONED_TASK_ADMISSION',
+                                     'FORMAL_FULL_PUBLISHED','FORMAL_TASK_APPROVED')""",(family,task))
+    parents.update(parent or ('official_episode',episode)for parent,episode in passed)
+    return parents
+
+
+def qualification_capacity(db, row, parents=None, context=None, quota=None):
+    # Only the workflow sampling hold changes. Q9/Factory/resource gates remain.
+    quota=read(SERVICE/'quota.json') if quota is None else quota
+    if context is None:
+        context=controlled_context.build_context(read(SERVICE/'production_index.json'),q9_guard.owners())
+    try:pair=controlled_train.identity(dict(row),q9_guard.owners())
+    except ValueError:return False
+    count=context['formal_counts'].get(pair)
+    if type(count)is not int or count<0 or count>=100:return False
+    approved=pair[1]in quota['approved_tasks'].get(pair[0],{})
+    if approved:
+        return export_scope.export_adapter(row)is not None
+    if count>0:return False  # Complete CPU registration before another first Full.
+    budget=task_first.control()['qualification_sampling_budget_distinct_full_parents_per_target']
+    parents=full_parent_keys(db,row['family'],row['task'])if parents is None else parents
+    return len(parents)<budget
+
+
+def task_first_candidate_key(db,row,parents=None):
+    # Per-family new Task qualification precedes further Parent capacity sampling.
+    # Family rotation is still selected outside this key.
+    parents=full_parent_keys(db,row['family'],row['task']) if parents is None else parents
+    known=bool(parents)
+    stage={'full':0,'prefix':1,'static':2}[SPEC_STAGES.get(Path(row['spec']).name,'static')]
+    return known,stage,row['updated'],row['id']
+
+
+def select_gpu(db, external_missing_ready=None):
+    quota_hold=task_first.HOME/'QUOTA_HANDOFF_HOLD.stack_D1_v1.json'
+    if quota_hold.exists():
+        if sha(quota_hold)!='52ea6ad9d6dae59cc089c85b0e17517bd822462feae47e5d45a0698cad5e3ef4':
+            raise ValueError('TASK_FIRST_QUOTA_HANDOFF_HOLD_CHANGED')
+        return None
+    hold=HERE/'GPU_ENABLE_AFTER'
+    if (not reduced_health() or (SERVICE/'PAUSE').exists() or kv(db,'gpu_reconciliation_required')
+            or (hold.is_file() and time.time()<float(hold.read_text()))):
+        return None
+    task_first.verify_entry()
+    snapshot=read(SERVICE/'dispatch.json')
+    if snapshot['stage'] != task_first.BULK_PAUSED_STAGE or snapshot.get('attempt_id'):
+        return None
+    if time.time()-kv(db,'last_physical_admission',0)<15:
+        return None
+    now=time.time()
+    if now>=kv(db,'physical_lock_preflight_recovery_due',0):
+        put(db,'physical_lock_preflight_recovered',recover_physical_lock_preflight(db))
+        put(db,'physical_lock_preflight_recovery_due',now+30)
+    index=read(SERVICE/'production_index.json')
+    quota=read(SERVICE/'quota.json')
+    splits=read(task_first.HOME/'split_draft_v4/SPLIT_ASSIGNMENT_DRAFT.taskfirst_v1.json')['global_task_assignments']
+    candidates=list(db.execute("""SELECT * FROM candidate WHERE earliest<=? AND
+                     status IN ('READY_STATIC','READY_PREFIX','READY_FULL','WAIT_PHYSICAL_LOCK')
+                     ORDER BY updated,id""",(now,)))
+    # The old all-completed-Task hold is superseded by authorized N=1 controlled
+    # Train work. The unchanged Q9 filter still enforces identity/ownership.
+    candidates=q9_guard.filter_candidates(db,candidates,set())
+    context=controlled_context.build_context(index,q9_guard.owners())
+    eligible=[]
+    for candidate in candidates:
+        # The v4 D3 producer has a proven Source-alias postprocess defect.
+        # A v5 adapter/closure must replace this explicit hold before deployment.
+        if candidate['family']=='D3' and export_scope.stage_of(candidate)=='full':
+            EXPORT_BLOCKERS[candidate['id']]='ALL_D3_FULL_HELD_PENDING_EXACT_V5_FACTORY_INTEGRATION'
+            continue
+        if export_gpu_eligible(candidate)and qualification_capacity(db,candidate,context=context,quota=quota):
+            eligible.append(candidate)
+    history=list(db.execute("SELECT * FROM candidate ORDER BY updated DESC LIMIT 1000"))
+    costs=cost_evidence(history,read)
+    pending_parent_failures=controlled_context.include_completed_probe_parents(context,history,q9_guard.owners())
+    rows,normalization_failures=controlled_context.normalize_eligible_rows(eligible,q9_guard.owners())
+    normalization_failures.extend(pending_parent_failures)
+    # Retain the original measured Static failure cooldown exactly.
+    cooled=[]
+    for candidate in rows:
+        h=costs.get((candidate['family'],candidate['task']),{})
+        if (candidate['stage']=='static' and h.get('failed_parents',0)>=3
+                and now-h.get('last_failure_at',0)<900 and not h.get('has_new_height_revision',False)):
+            normalization_failures.append(dict(id=candidate['id'],reason='ORIGINAL_STATIC_FAILURE_COOLDOWN'))
+        else:cooled.append(candidate)
+    # The resident DB is not the full independent frontier. Root's global
+    # coordinator must supply a fresh empty external-ready set to authorize
+    # controlled validation/refill. Default remains first-Task-only.
+    if external_missing_ready:
+        return None  # the independently routed missing-Task Job takes priority
+    if external_missing_ready is None:
+        cooled=[r for r in cooled if r['task']not in quota['approved_tasks'].get(r['family'],{})]
+    row,reason=controlled_train.select_one(cooled,q9_guard.owners(),quota['approved_tasks'],
+        context['formal_counts'],context['native_evidence'],context['completed_parent_configs'],
+        controlled_train.fingerprint([context['snapshot_id'],now,[(r['id'],r['spec_sha'])for r in cooled]]))
+    reason.update(global_frontier_checked=external_missing_ready is not None,
+                  controlled_refill_enabled_for_this_one_job=external_missing_ready==[],
+                  native_binding_failures=context['native_binding_failures'],
+                  normalization_failures=normalization_failures,production_bulk_still_paused=True)
+    if row is not None:
+        with (HERE/'FIRST_TASK_SELECTION.v1.jsonl').open('a') as decision:
+            decision.write(json.dumps(dict(at_unix=now,family=row['family'],task=row['task'],
+                                          episode=row['episode'],event=row['event'],**reason))+'\n')
+    if row is None:
+        return None
+    stage=export_scope.stage_of(row)
+    log_root=HERE/'leases'/f"{row['id']}_{stage}_{row['attempts']+1:02d}"
+    db.execute("UPDATE candidate SET status='LEASE_IN_FLIGHT',lease=?,attempts=attempts+1,updated=? WHERE id=?",
+               (str(log_root),time.time(),row['id']))
+    db.commit()
+    log=log_root.with_suffix('.launcher.log')
+    with log.open('xb') as output:
+        broker_path=SUCCESSOR_BROKER
+        if sha(broker_path)!=SUCCESSOR_BROKER_SHA:raise ValueError('SUCCESSOR_BROKER_CHANGED')
+        p=subprocess.Popen([sys.executable,'-B',str(broker_path),row['spec'],
+                            row['spec_sha'],str(log_root)],stdout=output,stderr=subprocess.STDOUT)
+    return p
+
+
+def settle_gpu(db, child):
+    row=db.execute("SELECT * FROM candidate WHERE status='LEASE_IN_FLIGHT'").fetchone()
+    if row is None or (child is not None and child.poll() is None):
+        return
+    receipt=Path(row['lease'])/'RESULT.json'
+    r=read(receipt) if receipt.is_file() else {}
+    if not r.get('finished'):
+        marker=SERVICE/'PAUSE'
+        if marker.is_file():
+            try:
+                p=read(marker)
+                if p.get('purpose')=='RESIDENT_TASK_ADMISSION' and psutil.pid_exists(p.get('lease_pid',0)):
+                    return
+            except (OSError,ValueError):
+                return
+        if child is None:
+            put(db,'gpu_reconciliation_required',row['id'])
+            return
+        status='LEASE_LAUNCH_BLOCKED'
+    elif r['status']=='STATIC_PASS':
+        status='STATIC_PASSED_PREFIX_ADAPTER_REQUIRED'
+    elif r['status']=='PREFIX_PASS':
+        status='PREFIX_PASSED_FULL_ADAPTER_REQUIRED'
+    elif r['status']=='FULL_PASS':
+        status='FULL_READBACK_PASSED_AWAITING_VERSIONED_TASK_ADMISSION'
+    elif r['status']=='ADMISSION_RECONCILIATION_REQUIRED':
+        put(db,'gpu_reconciliation_required',row['id'])
+        status=r['status']
+    elif r.get('phase_started'):
+        status=r.get('phase','static').upper()+'_REJECTED_OR_INTERRUPTED'
+    elif physical_lock_wait(r):
+        status='WAIT_PHYSICAL_LOCK'
+    elif row['attempts']<4:
+        status='READY_'+SPEC_STAGES.get(Path(row['spec']).name,'static').upper()
+    else:
+        status='SAFE_GPU_BOUNDARY_UNAVAILABLE'
+    if r.get('phase_started'):
+        put(db,'last_physical_admission',time.time())
+        put(db,'last_family',row['family'])
+        if r.get('phase')=='full':
+            put(db,'last_isolated_full_admission',time.time())
+    db.execute('UPDATE candidate SET status=?,earliest=?,updated=? WHERE id=?',
+               (status,time.time()+(min(300,30*row['attempts']) if status=='WAIT_PHYSICAL_LOCK' else 35*row['attempts']),time.time(),row['id']))
+    db.commit()
+
+
+def load_inventory(family,task):
+    path=HERE/'inventory'/(f'{family}_{task}_role_v2.json' if (family,task)==('D1','StoreLeftoversInBowl') else f'{family}_{task}.json')
+    if path.is_file() and time.time()-path.stat().st_mtime < IDLE_RECHECK:
+        return read(path)
+    command=[PLACE_DISCOVERY,'inventory',family,task] if (family,task)==('D3','PlaceFoodInBowls') else [LEFTOVERS_DISCOVERY,'inventory'] if (family,task)==('D1','StoreLeftoversInBowl') else [DISCOVERY,'inventory',family,task]
+    result=cli(command,30)
+    write(path,result)
+    return result
+
+
+def inventory_rows(data):
+    for key in ('parents','records','episodes'):
+        rows=data.get(key)
+        if isinstance(rows,list):
+            return rows
+    raise ValueError('DISCOVERY_INVENTORY_FIELDS')
+
+
+def seed_cpu_evidence(db,adapter_sha):
+    seed=HERE/'SEED_SCAN_EVIDENCE.json'
+    if not seed.is_file():
+        return
+    for case in read(seed):
+        if case.get('status') not in ('CANDIDATES_PREPARED','CPU_PRECHECK_REJECTED'):
+            continue
+        db.execute('INSERT OR IGNORE INTO scanned VALUES (?,?,?,?,?,?,?)',
+                   (case['family'],case['task'],case['parent_source_id'],adapter_sha,
+                    case['episode'],case['status'],str(seed)))
+    db.commit()
+
+
+def known_fingerprint(db, ident):
+    return db.execute('SELECT 1 FROM candidate WHERE id=?',(ident,)).fetchone() is not None
+
+
+def code_pins():
+    pins=read(HERE/'CODE_PINS_V4D.json')
+    for name,digest in read(HERE/'ADMISSION_V11_2_EXTRA_PINS.json').items():
+        pins[str(HERE/name)]=digest
+    pins[str(FULL_PREPARERS['DeliverStraw'])]='4e20e34c23224fcba167b1573015038c75a639954cfd8ae5255297bf2f0d2eb0'
+    pins[str(FULL_PREPARERS['StackBowlsCabinet'])]='696aa52174a3576096128082f3b860a54292b5ec6f649d11e8ee8d40343db218'
+    pins[str(PREFIX_PREPARERS['StackBowlsCabinet'])]='34e9f48eea27d052d83c69be177af5cd3460bc39cf6a70872ef543c446f10dec'
+    pins[str(PREFIX_PREPARERS['AlcoholServingPrep'])]='63308edda50a4016da1ef8da471476c0d19263e120ba3ab5716f1d86b5ddb3c4'
+    pins[str(FULL_PREPARERS['LoadDishwasher'])]='9566539fbcfb667c9c7ee42499a562e29b085e8d730803de97ac7612851a9d47'
+    pins[str(LEFTOVERS_DISCOVERY)]='59eafe01da582c1bb8dce63468cd9af6e8b700d07c288c7e67060a51cbb9ce8a'
+    pins[str(LEFTOVERS_PREPARER)]='e3755262c0060d55d43ae4adda1f6ddca92c698a72a02e3bd87b7ff079c4ad7d'
+    pins[str(DISCOVERY.with_name('prepare_restock0_prefix_taskfirst_v1.py'))]='3230df67bb6c411411b34edc7c3e61355f64c98d2266708bce313c061c60df7b'
+    pins[str(FULL_PREPARERS['AlcoholServingPrep'])]='defccd25cbcf4e45efd52a5d42393eafe4cbe8fe1a67e3d46e8a927315bc75dc'
+    pins.update({'/data/rpcl/rpcl_task_admission_resident_20261117_v1/lease_ticket_task_first_v1_11_3_dry51_docs2.py': '46302a3805e0ef0db7d6e7c84dfe775b2aab9ea578759245cf34e91ea5c2c735', '/data/rpcl/rpcl_physical_frontier_20261118_v2/place_d3_source_v2.py': 'd5673892e8844d05d2e5f74d209b218395f79728e4d94b4cb1bfe669daeb3653', '/data/rpcl/rpcl_physical_frontier_20261118_v2/prepare_place_static_v1.py': 'e5a13bfbdf31e018baacde1a651f46ace2cfe4d8dbaf79e696ecee5c0fac409d', '/data/rpcl/rpcl_physical_frontier_20261118_v2/place_discovery_resident_v1.py': '6f0f3c7a93b9052bb0e4456499242f70b1a81fa812ed62b8e9339064ae9308dd', '/data/rpcl/rpcl_physical_frontier_20261118_v2/place_static_resident_v2.py': 'f0e1651a0cc0dcd3dc3a93de50312b9e085a11b46af15d9eb3aef16dd8e07a2b', '/data/rpcl/rpcl_physical_frontier_20261118_v2/place_prefix_factory_resident_v1.py': 'cd543bea5548327e2b1b9678261fc3b403a202ae60daa0aa226f14435e1dc3fb', '/data/rpcl/rpcl_physical_frontier_20261118_v2/place_prefix_resident_v1.py': 'f82982007f5bb6730cfc18a28734bfaefb1325dd13c5b96aeae508c7b688a00e', '/data/rpcl/rpcl_physical_frontier_20261118_v2/run_place_prefix_v1.py': '0946f64965256d6f03d8ea879e067a2f37a8a4e33e6528326e8d6e0e0d8075cd', '/data/rpcl/rpcl_physical_frontier_20261118_v2/place_full_resident_v1.py': 'e073d45bcd80dc7b92059dce3d192f4b44e3f5a392dd6873064c8e6912e01504'})
+    pins.update({'/data/rpcl/rpcl_task_admission_resident_20261117_v1/quota_task_first_dry51_pin_v1.py': 'f7d6a5f30691077cbd61c69e0861a6cc161ff598fb112c6ed86537f073636006', '/data/rpcl/rpcl_task_admission_resident_20261117_v1/lease_ticket_task_first_v1_11_3_dry51_docs2.py': '388943e2ebba54e0add7be248c72444cae544afe9b24d515a173e42ed21317c5', '/data/rpcl/rpcl_physical_frontier_20261119_v3/dry_admission/DRY51_BROKER_PIN.v1.json': '749397f1e87ac27a26bf3de503e5534af4da103dd98af83c3aef8fa049a37f4a', '/data/rpcl/rpcl_task_admission_resident_20261117_v1/activate_dry51_taskfirst_v1.py': '3292c4a3ca56c5dd08da700df0cd74dadfc571aef079fa260751a4c4edfc5419', '/data/rpcl/rpcl_physical_frontier_20261119_v3/dry_admission/DRY51_TASK_ADMISSION_PLAN.v1.json': '336a46cb5d7b820ae7a95475fe37220e376112443a9ea9666d7a96b2351a4fb5'})
+    pins.update({'/data/rpcl/rpcl_task_admission_resident_20261117_v1/activate_dry51_taskfirst_v2.py': 'ce2c6f60c9cd2dcaa58a28381255d88d104b6ef6989d92473a37078d625b6aae', '/data/rpcl/rpcl_physical_frontier_20261119_v3/dry_admission/DRY51_TASK_ADMISSION_PLAN.v2.json': 'ffccfafeb2874e5c6276bf17f85683d4f80150b80b642bb3719368569d36c2a1', '/data/rpcl/rpcl_task_admission_resident_20261117_v1/quota_task_first_dry51_pin_v2.py': 'b04003a17b86c31cc9810537c4996ff2641a1a0c5c581e3db2ceacfc321598db', '/data/rpcl/rpcl_task_admission_resident_20261117_v1/lease_ticket_task_first_v1_11_3_dry51_docs2.py': 'efa59575022be15f8a6be33088255d9d6782407c8d1b2fc3ace5fe6d82af966a', '/data/rpcl/rpcl_physical_frontier_20261119_v3/dry_admission/DRY51_BROKER_PIN.v2.json': '452de39aab20c3ed55ba622dfb1422c769bbe55e7d616a0d5a03eb30dfce74fd', '/data/rpcl/rpcl_physical_frontier_20261119_v3/dry_admission/verify_document_compatibility_v2.py': 'cdc5a07c82f65b8c215e142cb429fab895830de5c49225cc25845e03d7f9f8f0', '/data/rpcl/rpcl_physical_frontier_20261119_v3/dry_admission/doc_compat_v1/README_COMPATIBILITY_SCOPE.v1.json': 'fb346d875c758c0621321dbe6ccaeb7186cb9bf63d3d5616564f5b4ddfd69879'})
+    pins[str(SUCCESSOR/'q9_guard_v1.py')]='0cddfd27bcd6b3e5fe2272e5e32700cbecb910bd8f363254a6ffaa8c69395874'
+    pins[str(SUCCESSOR/'first_task_priority_q9_v3.py')]='cde0e1a77ed7c23de2cdac5b485def28c32d65b27bc009f8854ec3fd1dad0fcb'
+    pins[str(SUCCESSOR/'Q9_OWNERS.v1.json')]='f33024109dcc581fb58cef0631f2a861acea7ac8556bd421f48069d55ebbace5'
+    pins[str(SUCCESSOR_BROKER)]=SUCCESSOR_BROKER_SHA
+    pins[str(Path(export_scope.__file__).resolve())]=EXPORT_SCOPE_SHA
+    pins.update(export_scope.component_pins())
+    pins[str(Path(__file__).resolve().parent/'task_first_controlled_train_v2.py')]='d3fc34045de710d5d8b6178f2f83b47ea2a4a2f3e3246b3cf3753e378eb6adf0'
+    pins[str(Path(__file__).resolve().parent/'controlled_train_context_v1.py')]='721b3282fd81a1f82ff0e8efa9345ba89792a015ff91131fd7db7c17c6bdad8e'
+    return pins
+
+
+def export_gpu_eligible(row):
+    try:
+        allowed=export_scope.gpu_row_allowed(row,task_first)
+        if not allowed:
+            EXPORT_BLOCKERS[row['id']]='Q9_SCOPE_OR_NATIVE256_FACTORY_NOT_READY'
+        else:
+            EXPORT_BLOCKERS.pop(row['id'],None)
+        return allowed
+    except (ValueError,OSError,KeyError) as error:
+        EXPORT_BLOCKERS[row['id']]=str(error)
+        return False
+
+
+def prepare_next_stage(db):
+    pins=code_pins()
+    restock=db.execute("SELECT * FROM candidate WHERE family='D4' AND task='RestockPantry' AND spec=? AND status='STATIC_PASSED_PREFIX_ADAPTER_REQUIRED'",(str(RESTOCK0),)).fetchone()
+    if restock:
+        return advance_restock0_prefix(db,restock,pins)
+    # Old Full factories and old frozen Full paths are never reattached here.
+    # Export adapters are enabled individually after real regression acceptance.
+    for done in db.execute(
+        "SELECT * FROM candidate WHERE status IN ('PREFIX_PASSED_FULL_ADAPTER_REQUIRED','FULL_EXPORT_PREPARATION_BLOCKED') ORDER BY updated"):
+        adapter=export_scope.export_adapter(done)
+        if task_first.task_allowed(done) and adapter is not None:
+            result=adapter.prepare_next_stage(db,done)
+            if result is not None:return result
+    # Legacy LoadDishwasher Full recovery is intentionally retained in history,
+    # and excluded from new execution until its 579 successor is registered.
+    row=next((r for r in db.execute("""SELECT * FROM candidate
+              WHERE task IN ('LoadDishwasher','DeliverStraw','StackBowlsCabinet','AlcoholServingPrep','PlaceFoodInBowls') AND
+              status='STATIC_PASSED_PREFIX_ADAPTER_REQUIRED' ORDER BY updated""")
+              if task_first.task_allowed(r) and str(PREFIX_PREPARERS[r['task']]) in pins),None)
+    if row is None:
+        return None
+    return advance_stage(db,row,'prefix',PREFIX_PREPARERS[row['task']],'static',90)
+
+
+def advance_restock0_prefix(db,row,pins):
+    preparer=DISCOVERY.with_name('prepare_restock0_prefix_taskfirst_v1.py')
+    lease=Path(row['lease'])/'RESULT.json'
+    output=HERE/'scan'/f"{row['id']}_restock0_prefix_prepare.json"
+    try:
+        if sha(preparer)!=pins[str(preparer)]:
+            raise ValueError('RESTOCK0_PREFIX_PREPARER_CHANGED')
+        if RESTOCK0_PREFIX.exists():
+            spec=read(RESTOCK0_PREFIX)
+            if spec.get('anchor_static_lease_sha256')!=sha(lease):
+                raise ValueError('RESTOCK0_EXISTING_PREFIX_STATIC_ANCHOR')
+            packet=dict(path=str(RESTOCK0_PREFIX),sha256=sha(RESTOCK0_PREFIX),status='EXISTING_FROZEN_PREFIX_REATTACHED')
+        else:
+            packet=cli([preparer,lease],90)
+        if packet['path']!=str(RESTOCK0_PREFIX) or sha(RESTOCK0_PREFIX)!=packet['sha256']:
+            raise ValueError('RESTOCK0_FROZEN_PREFIX_PATH_OR_SHA')
+        _,spec,phase=verify_task_first_spec(RESTOCK0_PREFIX,packet['sha256'])
+        if phase['phase']!='prefix':
+            raise ValueError('RESTOCK0_PREFIX_PHASE')
+        write(output,packet)
+        db.execute("UPDATE candidate SET status='READY_PREFIX',spec=?,spec_sha=?,attempts=0,earliest=0,updated=? WHERE id=?",(str(RESTOCK0_PREFIX),packet['sha256'],time.time(),row['id']))
+        db.commit()
+        return 'RESTOCK0_PREFIX_CASE_FROZEN'
+    except (ValueError,KeyError,OSError,subprocess.TimeoutExpired) as error:
+        write(output,dict(status='PREFIX_PREPARATION_BLOCKED',reason=str(error),previous_lease=str(lease)))
+        db.execute("UPDATE candidate SET status='PREFIX_PREPARATION_BLOCKED',updated=? WHERE id=?",(time.time(),row['id']))
+        db.commit()
+        return 'PREFIX_PREPARATION_BLOCKED'
+
+
+def advance_stage(db,row,stage,preparer,previous,timeout,*,evidence_output=None):
+    case=Path(row['spec']).parent
+    lease=Path(row['lease'])/'RESULT.json'
+    stage_name=stage.upper()
+    output=evidence_output or HERE/'scan'/f"{row['id']}_{stage}_prepare.json"
+    try:
+        spec=case/f'{stage_name}_PROBE_SPEC.json'
+        if spec.is_file():
+            old=read(spec)
+            if old.get(f'anchor_{previous}_lease_sha256')!=sha(lease):
+                raise ValueError('EXISTING_SPEC_PREVIOUS_LEASE_ANCHOR')
+            packet=dict(path=str(spec),spec_sha256=sha(spec),canonical_event=old['event'],
+                        status='EXISTING_FROZEN_STAGE_PACKAGE_REATTACHED')
+        else:
+            argv=[preparer,case,lease] if row['task']=='AlcoholServingPrep' else [preparer,'--prepare',case,lease]
+            env = None
+            if (row['family'],row['task'],stage)==('D1','LoadDishwasher','full'):
+                module = PREFIX_PREPARERS['LoadDishwasher']
+                if sha(module)!="c6b18dfe72142e38f1bc9ce4ad784dbe9e4e741ff3249193e1e092b01d2ded2d":
+                    raise ValueError("DISHWASHER_ORIGINAL_PREFIX_IMPORT_CHANGED")
+                env = dict(os.environ, PYTHONPATH=os.pathsep.join(
+                    [str(module.parent),os.environ.get("PYTHONPATH","")]))
+            packet=cli(argv,timeout,env=env)
+            if row['task']=='AlcoholServingPrep':
+                packet=dict(packet,spec_sha256=packet['sha256'],canonical_event=packet['event'])
+        digest=sha(spec)
+        if digest!=packet['spec_sha256']:
+            raise ValueError('NEXT_STAGE_WORKER_SPEC_HASH')
+        write(output,packet)
+        db.execute("""UPDATE candidate SET status=?,spec=?,spec_sha=?,event=?,
+                     attempts=0,earliest=0,updated=? WHERE id=?""",
+                   ('READY_'+stage_name,str(spec),digest,packet.get('canonical_event',read(spec)['event']),
+                    time.time(),row['id']))
+        db.commit()
+        return stage_name+'_CASE_FROZEN'
+    except (ValueError,KeyError,OSError,subprocess.TimeoutExpired) as error:
+        blocked=stage_name+'_PREPARATION_BLOCKED'
+        write(output,dict(status=blocked,reason=str(error),previous_lease=str(lease)))
+        db.execute("UPDATE candidate SET status=?,updated=? WHERE id=?",(blocked,time.time(),row['id']))
+        db.commit()
+        return blocked
+
+
+def cpu_step(db, adapter_sha, *, source_only=False):
+    if not reduced_health() or ((SERVICE/'PAUSE').exists() and not source_only):
+        return 'WAIT_CPU_RESOURCE_OR_PAUSE'
+    next_stage=None if source_only else prepare_next_stage(db)
+    if next_stage:
+        return next_stage
+    cursor=kv(db,'cpu_cursor',0)%len(TASK_ORDER)
+    for i in range(len(TASK_ORDER)):
+        index=(cursor+i)%len(TASK_ORDER)
+        family,task=TASK_ORDER[index]
+        generation_sha=sha(PLACE_DISCOVERY) if (family,task)==('D3','PlaceFoodInBowls') else sha(LEFTOVERS_DISCOVERY) if (family,task)==('D1','StoreLeftoversInBowl') else adapter_sha
+        if not task_first.task_allowed(dict(family=family,task=task)):
+            continue
+        if task in read(SERVICE/'quota.json')['approved_tasks'].get(family,{}):
+            continue
+        if kv(db,f'wait.{family}.{task}',0)>time.time():
+            continue
+        ready=db.execute("SELECT count(*) FROM candidate WHERE family=? AND task=? AND status IN ('READY_STATIC','LEASE_IN_FLIGHT')",
+                         (family,task)).fetchone()[0]
+        if ready>=MAX_READY:
+            continue
+        put(db,'cpu_cursor',index+1)
+        try:
+            data=load_inventory(family,task)
+            rows=inventory_rows(data)
+        except (OSError,ValueError,KeyError,subprocess.TimeoutExpired) as e:
+            put(db,f'inventory_error.{family}.{task}',str(e))
+            put(db,f'wait.{family}.{task}',time.time()+120)
+            return 'INVENTORY_BLOCKED'
+        seen={row[0] for row in db.execute(
+              'SELECT parent FROM scanned WHERE family=? AND task=? AND version=?',(family,task,generation_sha))}
+        selected=next((r for r in rows if r['parent_source_id'] not in seen),None)
+        put(db,f'coverage.{family}.{task}',dict(inventory=len(rows),scanned=len(seen),
+            unscanned=sum(r['parent_source_id'] not in seen for r in rows)))
+        if selected is None:
+            put(db,f'wait.{family}.{task}',time.time()+IDLE_RECHECK)
+            continue
+        ep=selected.get('episode',selected.get('episode_index'))
+        parent=selected['parent_source_id']
+        try:
+            command=[PLACE_DISCOVERY,'scan',family,task,'--episode',ep] if (family,task)==('D3','PlaceFoodInBowls') else [LEFTOVERS_DISCOVERY,'scan','--episode',ep] if (family,task)==('D1','StoreLeftoversInBowl') else [DISCOVERY,'scan',family,task,'--episode',ep]
+            result=cli(command,44)
+        except (ValueError,OSError,subprocess.TimeoutExpired) as e:
+            result=dict(status='CPU_SCAN_INFRASTRUCTURE_BLOCKED',reason=str(e),candidates=[])
+        out=HERE/'scan'/f'{family}_{task}_{ep:04d}_{generation_sha[:8]}.json'
+        write(out,result)
+        db.execute('INSERT INTO scanned VALUES (?,?,?,?,?,?,?)',
+                   (family,task,parent,generation_sha,ep,result['status'],str(out)))
+        db.commit()
+        if result['status']!='CANDIDATES_PREPARED' or task not in TASKS.get(family,()):
+            return result['status']
+        for candidate in result['candidates']:
+            ident=candidate['proposal_fingerprint']
+            if known_fingerprint(db,ident):
+                continue
+            src=HERE/'candidates'/f'{ident}.json'
+            write(src,candidate)
+            packet=PACKETS/f'case_{ident}'
+            try:
+                prepared=cli([PLACE_STATIC if (family,task)==('D3','PlaceFoodInBowls') else STACK_PREPARER if (family,task)==('D1','StackBowlsCabinet') else LEFTOVERS_PREPARER if (family,task)==('D1','StoreLeftoversInBowl') else PREPARER,
+                              src,packet],44)
+                spec=packet/'STATIC_PROBE_SPEC.json'
+                digest=sha(spec)
+                if digest!=prepared['spec_sha256']:
+                    raise ValueError('PREPARER_FROZEN_SPEC_HASH')
+                enqueue(db,ident,family,task,ep,candidate['candidate_event']['frame'],parent,spec,digest)
+                return 'STATIC_CASE_FROZEN'
+            except (OSError,KeyError,ValueError,subprocess.TimeoutExpired) as error:
+                write(HERE/'scan'/f'{ident}_prepare_failure.json',dict(reason=str(error),candidate=str(src)))
+        return 'CPU_CANDIDATES_WITHOUT_STATIC_PACKAGE'
+    return cli([HERE/'fill_saved_alcohol_v3.py'],60)['status']
+
+
+def report(db,status):
+    jobs=[dict(r) for r in db.execute(
+         'SELECT id,family,task,parent,episode,event,status,spec,lease,attempts FROM candidate ORDER BY updated')]
+    scans=[dict(r) for r in db.execute('SELECT family,task,status,count(*) AS count FROM scanned GROUP BY family,task,status')]
+    source=[dict(key=r[0],value=json.loads(r[1])) for r in db.execute("SELECT key,value FROM kv WHERE key LIKE 'coverage.%'")]
+    write(HERE/'STATUS.json',dict(schema='rpcl-task-admission-resident/1',pid=os.getpid(),phase=status,
+          production_mode='TASK_FIRST', bulk_dispatch_enabled=False,
+          heartbeat_unix=time.time(),jobs=jobs,scan_counts=scans,source_cursor=source,
+          gpu_reconciliation_required=kv(db,'gpu_reconciliation_required'),
+          historical_seeds_only=False, export579_blockers=dict(EXPORT_BLOCKERS)))
+
+
+def prepare_cpu(db_path,adapter_sha):
+    with sqlite3.connect(db_path,timeout=15) as db:
+        db.row_factory=sqlite3.Row
+        try:
+            physical=db.execute("SELECT 1 FROM candidate WHERE status='LEASE_IN_FLIGHT'").fetchone() is not None
+            phase=cpu_step(db,adapter_sha,source_only=physical)
+            put(db,'cpu_last_phase',phase)
+        except (KeyError,ValueError,OSError,sqlite3.Error) as error:
+            put(db,'cpu_last_error',str(error))
+
+
+def recover_unassigned_scope_preflight(db):
+    changed=[]
+    for row in db.execute("SELECT * FROM candidate WHERE status IN ('SAFE_GPU_BOUNDARY_UNAVAILABLE','READY_STATIC','LEASE_LAUNCH_BLOCKED')").fetchall():
+        if not task_first.task_allowed(row) or not row['lease']:
+            continue
+        path=Path(row['lease'])/'RESULT.json'
+        if not path.is_file():
+            continue
+        result=read(path)
+        if (result.get('phase_started') is not False or result.get('attempts')
+                or result.get('error')!='FROZEN_TRAIN_OR_VAL_SCOPE'
+                or result.get('spec')!=row['spec'] or result.get('spec_sha256')!=row['spec_sha']):
+            continue
+        _,spec,phase=verify_task_first_spec(Path(row['spec']),row['spec_sha'])
+        if phase['phase']!='static':
+            continue
+        scope=read(SERVICE/'pretrain24_production_scope_v11.json')
+        if scope['disturbance_assignment'].get(row['task']) is not None:
+            continue
+        train=Path(scope['verification_train_path']);val=Path(scope['verification_val_path'])
+        if (sha(train)!=scope['verification_train_sha256'] or sha(val)!=scope['verification_val_sha256']
+                or row['task'] not in train.read_text().splitlines() or row['task'] in val.read_text().splitlines()):
+            continue
+        history=HERE/'scan'/f"{row['id']}_taskfirst_scope_preflight_recovery_v1.json"
+        if not history.exists():
+            with history.open('x') as output:
+                json.dump(dict(previous=dict(row),previous_receipt=str(path),previous_receipt_sha256=sha(path),
+                    reason='Explicit user-authorized Task-first feasibility replaces missing legacy task assignment',
+                    new_control_sha256=task_first.EXPECTED_CONTROL_SHA,physical_retry=False),output,indent=2)
+        db.execute("UPDATE candidate SET status='READY_STATIC',earliest=0,updated=? WHERE id=? AND spec_sha=?",
+                   (time.time(),row['id'],row['spec_sha']))
+        changed.append(row['id'])
+    db.commit()
+    return changed
+
+
+def physical_lock_wait(result):
+    return (result.get('status')=='ADMISSION_LEASE_BLOCKED'
+            and result.get('phase_started') is False and result.get('attempts')==[]
+            and result.get('error_type')=='RuntimeError'
+            and result.get('error','').startswith('blocked by active dispatch lock: '))
+
+
+def recover_physical_lock_preflight(db):
+    from contextlib import ExitStack
+    from run_d1_composite_guarded import acquire_locks,active_simulations
+    pending=[]
+    for row in db.execute("SELECT * FROM candidate WHERE status='SAFE_GPU_BOUNDARY_UNAVAILABLE'").fetchall():
+        if not task_first.task_allowed(row) or not row['lease']:
+            continue
+        path=Path(row['lease'])/'RESULT.json'
+        if path.is_file() and physical_lock_wait(read(path)):
+            pending.append((row,path))
+    if not pending:
+        return []
+    try:
+        with ExitStack() as held:
+            for handle in acquire_locks():held.enter_context(handle)
+            if active_simulations():return []
+            recovered=[]
+            for row,path in pending:
+                result=read(path)
+                if (result['spec']!=row['spec'] or result['spec_sha256']!=row['spec_sha']):
+                    continue
+                try:verify_task_first_spec(Path(row['spec']),row['spec_sha'])
+                except (OSError,ValueError,KeyError):continue
+                history=HERE/'scan'/f"{row['id']}_physical_lock_wait_recovery_v1.json"
+                if not history.exists():
+                    with history.open('x') as output:
+                        json.dump(dict(previous=dict(row),previous_receipt=str(path),previous_receipt_sha256=sha(path),
+                            reason='All original shared physical locks verified clear after an external resource wait',
+                            physical_retry=False,monotonic_lease_attempts_preserved=True),output,indent=2)
+                db.execute("UPDATE candidate SET status='WAIT_PHYSICAL_LOCK',earliest=?,updated=? WHERE id=? AND spec_sha=?",
+                           (time.time()+5,time.time(),row['id'],row['spec_sha']))
+                recovered.append(row['id'])
+            db.commit()
+            return recovered
+    except RuntimeError:
+        return []
+
+
+def main():
+    if os.environ.get('CUDA_VISIBLE_DEVICES') not in ('','-1'):
+        raise ValueError('CPU_ONLY_COORDINATOR_REQUIRED')
+    paths=('inventory','scan','candidates','leases')
+    for name in paths:
+        (HERE/name).mkdir(exist_ok=True)
+    task_first.verify_entry()
+    if not export_scope.enable_export_adapters():
+        raise ValueError('NATIVE256_RESIDENT_SAFE_INITIALIZATION_FAILED')
+    pins=code_pins()
+    for path, digest in pins.items():
+        if sha(Path(path))!=digest:
+            raise ValueError('ADMISSION_EXECUTABLE_DRIFT:'+path)
+    adapter=sha(DISCOVERY)
+    with (HERE/'controller.lock').open('a') as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        db_path=HERE/'admission.sqlite3'
+        with sqlite3.connect(db_path,timeout=15) as db:
+            db.row_factory=sqlite3.Row
+            setup(db)
+            seed_cpu_evidence(db,adapter)
+            for row in read(HERE/'SEED_CASES_V4B.json'):
+                path=Path(row['spec'])
+                if sha(path)!=row['spec_sha256']:
+                    raise ValueError('SEED_CASE_HASH_CHANGED')
+                enqueue(db,row['id'],row['family'],row['task'],row['episode'],row['event'],
+                        row.get('parent'),path,row['spec_sha256'])
+            # Preserve old frozen Full packages and queued rows; no legacy path migration.
+            put(db,'export579_legacy_path_migration','NOT_RUN_PRESERVE_ORIGINAL_QUEUE')
+            put(db,'task_first_scope_preflight_recovered',recover_unassigned_scope_preflight(db))
+            child=None
+            cpu_due=0
+            report_due=0
+            cpu=None
+            while (not (HERE/'STOP').exists() or child is not None or (cpu and cpu.is_alive())):
+                settle_gpu(db,child)
+                if child is not None and child.poll() is not None:
+                    child=None
+                stopping=(HERE/'STOP').exists()
+                if not stopping and child is None and not db.execute(
+                             "SELECT 1 FROM candidate WHERE status='LEASE_IN_FLIGHT'").fetchone():
+                    child=select_gpu(db)
+                if cpu is not None and not cpu.is_alive():
+                    cpu.join()
+                    cpu=None
+                    prior=kv(db,'cpu_last_phase','CPU_IDLE')
+                    cpu_due=time.monotonic()+(35 if prior.startswith('WAIT') else 5)
+                if not stopping and cpu is None and time.monotonic()>=cpu_due:
+                    cpu=threading.Thread(target=prepare_cpu,args=(db_path,adapter),name='official-source-preflight')
+                    cpu.start()
+                if time.monotonic()>=report_due:
+                    report(db,'GPU_LEASE_IN_PROGRESS' if child else
+                           'CPU_SCANNING' if cpu else kv(db,'cpu_last_phase','CPU_IDLE'))
+                    report_due=time.monotonic()+3
+                time.sleep(.25)
+
+
+if __name__=='__main__':
+    main()

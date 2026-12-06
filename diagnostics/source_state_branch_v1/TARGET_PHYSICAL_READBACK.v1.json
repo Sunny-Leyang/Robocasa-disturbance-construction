@@ -1,0 +1,34 @@
+{
+  "scope": "CPU_ONLY_16_TRANSITIONS_DESCRIPTIVE_NOT_FULL_ADMISSION",
+  "target": "tupperware1",
+  "max_target_position_drift_m": 9.095803379499826e-06,
+  "max_target_z_drift_m": 9.076382805561778e-06,
+  "target_contact_count": 68,
+  "minimum_target_contact_m": -3.2853320990122725e-05,
+  "support_contact_frames": [
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210,
+    211,
+    212,
+    213,
+    214,
+    215,
+    216,
+    217,
+    218,
+    219,
+    220
+  ],
+  "contact_pairs": [
+    [
+      "counter_1_right_group_1_top_2",
+      "tupperware1_g2"
+    ]
+  ],
+  "native_duration_s": 0.8000000000002672
+}

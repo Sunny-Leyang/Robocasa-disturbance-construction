@@ -1,5 +1,10 @@
 # From an official demonstration to an RPCL disturbance sample
 
+The [November 21 export safeguards](export-contract-repair.md) add explicit
+legacy-label validity, runtime outcome and clock provenance, and fail-closed
+training-release checks. They have CPU regression evidence; historical frozen
+Jobs retain their original code identities and are not silently upgraded.
+
 RPCL investigates when a robot should request verification during execution. This dataset construction changes one task-relevant scene condition during a nominal demonstration and records the resulting execution. The research question is whether the model can recognize a relevant external change from its causal image, action and state history. An intervention can occur without causing failure, and a physically changed scene may only become visible later.
 
 This guide reflects the read-only November 20, 2026 production review. The [evidence summary](../provenance/production-update-20261120.json) records source paths and SHA-256 hashes. Those absolute paths identify private evidence inside the laboratory container; they are not installation paths that a new reader must create. The [four walkthroughs](../README.md#worked-examples) provide executable commands for the archived examples.

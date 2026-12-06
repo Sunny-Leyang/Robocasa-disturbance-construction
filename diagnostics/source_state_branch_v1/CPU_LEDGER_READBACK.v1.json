@@ -1,0 +1,45 @@
+{
+  "cpu_audit_events": [
+    {
+      "key": "cpu-source-state-branch-v1.bc0bb287b3ca6572db5befe1a0986184ece7d4a3556c9e298dfb720f17d40dff",
+      "inserted": true,
+      "directory": "1bdfdf29839adf1261829c97e6efad7f872e94d9e79da79cfe0102aff45674d0"
+    },
+    {
+      "key": "cpu-source-state-branch-v1.82794b80f439460c41bdd57482a4a5a51633acc5616935fc3cd2dea58898dd5d",
+      "inserted": true,
+      "directory": "1bdfdf29839adf1261829c97e6efad7f872e94d9e79da79cfe0102aff45674d0_controller_reset_v2"
+    },
+    {
+      "key": "cpu-source-state-branch-v1.bbb8212a1d490844299772414081ca12d528d1bba056ac0ab653b7dad8057678",
+      "inserted": true,
+      "directory": "87d5e88b4f07278e1da67c1bd7e6090828f4acc29d9885dcf6488116c1d0c217"
+    },
+    {
+      "key": "cpu-source-state-branch-v1.25845950add66a92612304d4d2ad2bdea86d88402d93bf38d0ab780b6cebd732",
+      "inserted": true,
+      "directory": "87d5e88b4f07278e1da67c1bd7e6090828f4acc29d9885dcf6488116c1d0c217_controller_reset_v2"
+    },
+    {
+      "key": "cpu-source-state-branch-v1.219955aa98083100061774449eb5d42da222ccd2e46c11c838281bcef42b5644",
+      "inserted": true,
+      "directory": "87d5e88b4f07278e1da67c1bd7e6090828f4acc29d9885dcf6488116c1d0c217_injection_probe_v4"
+    },
+    {
+      "key": "cpu-source-state-branch-v1.121784551677e23b86918f6546f7f73db7c2e15b0a9d5e0656bd44468c95708a",
+      "inserted": true,
+      "directory": "e603c2a07edd90f10f59cdaf6f9641bba740121b2bde83619035fd7727ac49e4"
+    },
+    {
+      "key": "cpu-source-state-branch-v1.fa33cc93bc6ff5206728587583e5904cd697cb51015c4b715624ac85b3b3b769",
+      "inserted": true,
+      "directory": "e603c2a07edd90f10f59cdaf6f9641bba740121b2bde83619035fd7727ac49e4_controller_reset_v2"
+    }
+  ],
+  "production_injection_increment": 0,
+  "full_pass_increment": 0,
+  "accepted_increment": 0,
+  "training_eligible_increment": 0,
+  "production_index_sha256": "63303ee59ae5ceaf509cdb290df174aee8b0ac1c2f0ceb5ca0321bc204121243"
+}
+

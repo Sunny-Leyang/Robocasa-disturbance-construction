@@ -7,9 +7,14 @@ import numpy as np
 from rpcl_generation_v2 import VERSION, sha256, plan_candidate
 
 FRAME_KEYS = {'rgb', 'state', 'timestamps', 'next.done', 'next.reward', 'source_next.done',
-              'source_next.reward', 'subtask_idx', 'task_index', 'annotation.human.subtask_stage'}
+              'source_next.reward', 'runtime_result_valid', 'subtask_idx', 'task_index',
+              'annotation.human.subtask_stage', 'source_frame_index', 'source_native_time',
+              'runtime_sim_time'}
+from rpcl_native256_media_v1 import FRAME_DATASETS as NATIVE_MEDIA_FRAME_KEYS
+FRAME_KEYS |= NATIVE_MEDIA_FRAME_KEYS
 TRANSITION_KEYS = {'action', 'embodied_state', 'disturbance_label', 'disturbance_labels',
-                  'verification_label', 'verification_labels', 'ready_to_verify_label', 'ready_to_verify_labels'}
+                  'verification_label', 'verification_labels', 'ready_to_verify_label', 'ready_to_verify_labels',
+                  'disturbance_supervision_valid'}
 
 
 def metadata(h):
@@ -63,6 +68,17 @@ def validated_contract(path, *, evidence_only=False):
                 raise ValueError('INVALID_REQUIRED_DATASET:' + key)
         if not np.all(np.diff(h['timestamps'][:].reshape(-1)) > 0):
             raise ValueError('NONMONOTONIC_TIMESTAMPS')
+        if 'runtime_result_valid' in h:
+            valid = h['runtime_result_valid'][:]
+            if valid.shape != (n,) or not valid[:-1].all() or valid[-1]:
+                raise ValueError('RUNTIME_RESULT_VALIDITY_MISMATCH')
+        if ('disturbance_supervision_valid' in h
+                and h.attrs.get('disturbance_supervision_status') == 'PENDING_SCIENTIFIC_LABEL_PROTOCOL'
+                and h['disturbance_supervision_valid'][:].any()):
+            raise ValueError('PENDING_SUPERVISION_CANNOT_HAVE_VALID_LABELS')
+        if 'native256_media_contract' in h.attrs:
+            from rpcl_native256_media_v1 import validate_hdf5_native_media
+            validate_hdf5_native_media(h,verify_pixels=True)
         for key, ds in h.items():
             if not isinstance(ds, h5py.Dataset): raise ValueError('UNSUPPORTED_GROUP:' + key)
             if ds.ndim:
@@ -110,6 +126,9 @@ def extract_window(full_path, output_path, *, evidence_only=False):
                 count = b-a if key in FRAME_KEYS else b-a-1
                 for i in range(count):
                     if not np.array_equal(ds[a+i], dst[key][i]): raise ValueError('SLICE_MISMATCH:' + key)
+        if 'native256_media_contract' in dst.attrs:
+            from rpcl_native256_media_v1 import validate_hdf5_native_media
+            validate_hdf5_native_media(dst,verify_pixels=True)
     if sha256(full_path) != full_hash: raise ValueError('FULL_CHANGED_DURING_EXTRACTION')
     receipt = {**mapping, 'hdf5_path': str(output_path), 'window_sha256': sha256(output_path),
                'sequence_id': cropped['episode_id'], 'num_frames': b-a, 'num_transitions': b-a-1,
