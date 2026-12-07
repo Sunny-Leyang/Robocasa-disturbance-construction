@@ -1,0 +1,361 @@
+{
+  "audit_version": "2026-12-05.4",
+  "audit_sha256": "41fbb04e692f3a47ce560146fa7aad9947a64ae5d44619a2e1747f64a2950269",
+  "schema": "evert_disturbance_hybrid_v1",
+  "started_utc": "2026-12-06T00:03:08.793674+00:00",
+  "finished_utc": "2026-12-06T00:07:46.372514+00:00",
+  "task_split_sha256": "2862ff7ca94c00870137536c1f7ce8be62e0f3f8d7eac0164a41c709c336466d",
+  "metrics": {
+    "rows": 2358,
+    "unique_tasks": 24,
+    "unique_parents": 1628,
+    "valid_numeric_rows": 2358,
+    "unique_source_videos": 3256,
+    "hdf5_hashes_verified": 24,
+    "official_clock_rows": 2358,
+    "excluded_error_samples": 0,
+    "reasons": {},
+    "verification_unknown": 2946922,
+    "model_loader_hybrid_readback_cases": 8,
+    "verification_only_eligible_windows": 0
+  },
+  "labels": {
+    "fused": {
+      "known": {
+        "positive": 9432,
+        "negative": 695073,
+        "unknown": 2242417
+      },
+      "windows_all": {
+        "positive": 9432,
+        "negative": 639651,
+        "unknown": 819383
+      },
+      "windows_stride16": {
+        "positive": 6,
+        "negative": 44475,
+        "unknown": 52378
+      },
+      "positive_run_distribution": {
+        "4": 2358
+      },
+      "onset_known": 2358,
+      "first_onset_has_k8_endpoint": 2358,
+      "positive_outside_legal_transition": 0
+    },
+    "agent": {
+      "known": {
+        "positive": 8832,
+        "negative": 695073,
+        "unknown": 2243017
+      },
+      "windows_all": {
+        "positive": 8832,
+        "negative": 639651,
+        "unknown": 819983
+      },
+      "windows_stride16": {
+        "positive": 10,
+        "negative": 44475,
+        "unknown": 52374
+      },
+      "positive_run_distribution": {
+        "4": 2208
+      },
+      "onset_known": 2208,
+      "first_onset_has_k8_endpoint": 2208,
+      "positive_outside_legal_transition": 0
+    },
+    "wrist": {
+      "known": {
+        "positive": 6356,
+        "negative": 695073,
+        "unknown": 2245493
+      },
+      "windows_all": {
+        "positive": 6356,
+        "negative": 639651,
+        "unknown": 822459
+      },
+      "windows_stride16": {
+        "positive": 63,
+        "negative": 44475,
+        "unknown": 52321
+      },
+      "positive_run_distribution": {
+        "4": 1589
+      },
+      "onset_known": 1589,
+      "first_onset_has_k8_endpoint": 1589,
+      "positive_outside_legal_transition": 0
+    }
+  },
+  "by_split": {
+    "train": {
+      "fused": {
+        "known": {
+          "positive": 7832,
+          "negative": 564969,
+          "unknown": 1969343
+        },
+        "windows_all": {
+          "positive": 7832,
+          "negative": 518319,
+          "unknown": 689033
+        },
+        "windows_stride16": {
+          "positive": 5,
+          "negative": 36163,
+          "unknown": 44175
+        },
+        "positive_run_distribution": {
+          "4": 1958
+        },
+        "onset_known": 1958,
+        "first_onset_has_k8_endpoint": 1958,
+        "positive_outside_legal_transition": 0
+      },
+      "agent": {
+        "known": {
+          "positive": 7416,
+          "negative": 564969,
+          "unknown": 1969759
+        },
+        "windows_all": {
+          "positive": 7416,
+          "negative": 518319,
+          "unknown": 689449
+        },
+        "windows_stride16": {
+          "positive": 8,
+          "negative": 36163,
+          "unknown": 44172
+        },
+        "positive_run_distribution": {
+          "4": 1854
+        },
+        "onset_known": 1854,
+        "first_onset_has_k8_endpoint": 1854,
+        "positive_outside_legal_transition": 0
+      },
+      "wrist": {
+        "known": {
+          "positive": 5504,
+          "negative": 564969,
+          "unknown": 1971671
+        },
+        "windows_all": {
+          "positive": 5504,
+          "negative": 518319,
+          "unknown": 691361
+        },
+        "windows_stride16": {
+          "positive": 54,
+          "negative": 36163,
+          "unknown": 44126
+        },
+        "positive_run_distribution": {
+          "4": 1376
+        },
+        "onset_known": 1376,
+        "first_onset_has_k8_endpoint": 1376,
+        "positive_outside_legal_transition": 0
+      }
+    },
+    "val": {
+      "fused": {
+        "known": {
+          "positive": 1600,
+          "negative": 130104,
+          "unknown": 273074
+        },
+        "windows_all": {
+          "positive": 1600,
+          "negative": 121332,
+          "unknown": 130350
+        },
+        "windows_stride16": {
+          "positive": 1,
+          "negative": 8312,
+          "unknown": 8203
+        },
+        "positive_run_distribution": {
+          "4": 400
+        },
+        "onset_known": 400,
+        "first_onset_has_k8_endpoint": 400,
+        "positive_outside_legal_transition": 0
+      },
+      "agent": {
+        "known": {
+          "positive": 1416,
+          "negative": 130104,
+          "unknown": 273258
+        },
+        "windows_all": {
+          "positive": 1416,
+          "negative": 121332,
+          "unknown": 130534
+        },
+        "windows_stride16": {
+          "positive": 2,
+          "negative": 8312,
+          "unknown": 8202
+        },
+        "positive_run_distribution": {
+          "4": 354
+        },
+        "onset_known": 354,
+        "first_onset_has_k8_endpoint": 354,
+        "positive_outside_legal_transition": 0
+      },
+      "wrist": {
+        "known": {
+          "positive": 852,
+          "negative": 130104,
+          "unknown": 273822
+        },
+        "windows_all": {
+          "positive": 852,
+          "negative": 121332,
+          "unknown": 131098
+        },
+        "windows_stride16": {
+          "positive": 9,
+          "negative": 8312,
+          "unknown": 8195
+        },
+        "positive_run_distribution": {
+          "4": 213
+        },
+        "onset_known": 213,
+        "first_onset_has_k8_endpoint": 213,
+        "positive_outside_legal_transition": 0
+      }
+    }
+  },
+  "eligibility_assessment": {
+    "label_semantics": "Visible local disturbance change onset plus fixed four transitions",
+    "pi_ground_truth": "Not established by EVERT visibility labels",
+    "verified_existing_verification_only_k8_windows": 0,
+    "visual_review_is_nonexcluding": true,
+    "independent_strict_stride16_anchor": "Start of each contiguous legal stage, Subtask, clock and provenance run",
+    "loader_comparison_stride16_anchor": "Original stored Subtask start with seam masking, before additional text or balance filters"
+  },
+  "finding_counts_including_visual": {
+    "ERROR": 0,
+    "REVIEW": 7,
+    "ACCEPTABLE": 26
+  },
+  "manifests": {
+    "train": {
+      "sha256": "d7a7d509e5f7c85b359521cb84ef4941afab983b797ae900e702e0ba8838a644",
+      "count": 1958,
+      "by_family": {
+        "D1": 458,
+        "D3": 500,
+        "D4": 500,
+        "D2": 500
+      },
+      "by_task": {
+        "FreezeCookedFood": 100,
+        "LoadFridgeFifo": 58,
+        "FoodCleanup": 100,
+        "PlaceFoodInBowls": 100,
+        "GatherCuttingTools": 100,
+        "AlcoholServingPrep": 100,
+        "DryDrinkware": 100,
+        "ReturnWashingSupplies": 100,
+        "RestockBowls": 100,
+        "PackIdenticalLunches": 100,
+        "MakeFruitBowl": 100,
+        "DeliverStraw": 100,
+        "StoreLeftoversInBowl": 100,
+        "BuildAppetizerPlate": 100,
+        "OrganizeCleaningSupplies": 100,
+        "CerealAndBowl": 100,
+        "StackBowlsCabinet": 100,
+        "LoadDishwasher": 100,
+        "StackCans": 100,
+        "CandleCleanup": 100
+      }
+    },
+    "val": {
+      "sha256": "502e6248f034d1e886e9ff7b48aed88dc69ca36191a190c34d7544d662cb45b7",
+      "count": 400,
+      "by_family": {
+        "D1": 100,
+        "D2": 100,
+        "D3": 100,
+        "D4": 100
+      },
+      "by_task": {
+        "FreshProduceOrganization": 100,
+        "SnackSorting": 100,
+        "SortingCleanup": 100,
+        "RestockPantry": 100
+      }
+    }
+  },
+  "loader_anchor_label_census": {
+    "agent/negative": 695073,
+    "agent/positive": 8832,
+    "agent/sequences_with_positive": 2208,
+    "agent/unknown": 2243017,
+    "camera_onset_sequences/agent": 769,
+    "camera_onset_sequences/both": 1439,
+    "camera_onset_sequences/wrist": 150,
+    "dual_onset_known_true_with_missing_view": 919,
+    "fused/negative": 695073,
+    "fused/positive": 9432,
+    "fused/sequences_with_positive": 2358,
+    "fused/unknown": 2242417,
+    "stride1/agent/negative": 639651,
+    "stride1/agent/onset_endpoint_covered": 2208,
+    "stride1/agent/positive": 8832,
+    "stride1/agent/sequences_with_positive_endpoint": 2208,
+    "stride1/agent/unknown": 2155866,
+    "stride1/agent/windows": 648483,
+    "stride1/candidate_windows": 2804349,
+    "stride1/fused/negative": 639651,
+    "stride1/fused/onset_endpoint_covered": 2358,
+    "stride1/fused/positive": 9432,
+    "stride1/fused/sequences_with_positive_endpoint": 2358,
+    "stride1/fused/unknown": 2155266,
+    "stride1/fused/windows": 649083,
+    "stride1/verification/unknown": 2804349,
+    "stride1/wrist/negative": 639651,
+    "stride1/wrist/onset_endpoint_covered": 1589,
+    "stride1/wrist/positive": 6356,
+    "stride1/wrist/sequences_with_positive_endpoint": 1589,
+    "stride1/wrist/unknown": 2158342,
+    "stride1/wrist/windows": 646007,
+    "stride16/agent/negative": 42161,
+    "stride16/agent/onset_endpoint_covered": 40,
+    "stride16/agent/positive": 645,
+    "stride16/agent/sequences_with_positive_endpoint": 645,
+    "stride16/agent/unknown": 139538,
+    "stride16/agent/windows": 42806,
+    "stride16/candidate_windows": 182344,
+    "stride16/fused/negative": 42161,
+    "stride16/fused/onset_endpoint_covered": 39,
+    "stride16/fused/positive": 682,
+    "stride16/fused/sequences_with_positive_endpoint": 682,
+    "stride16/fused/unknown": 139501,
+    "stride16/fused/windows": 42843,
+    "stride16/verification/unknown": 182344,
+    "stride16/wrist/negative": 42161,
+    "stride16/wrist/onset_endpoint_covered": 53,
+    "stride16/wrist/positive": 483,
+    "stride16/wrist/sequences_with_positive_endpoint": 483,
+    "stride16/wrist/unknown": 139700,
+    "stride16/wrist/windows": 42644,
+    "trajectory_hdf5_read": 2358,
+    "verification/unknown": 2946922,
+    "wrist/negative": 695073,
+    "wrist/positive": 6356,
+    "wrist/sequences_with_positive": 1589,
+    "wrist/unknown": 2245493
+  },
+  "archive_scope": "Selected fields from preserved Dec 5 audit; no new dataset audit or model forward."
+}

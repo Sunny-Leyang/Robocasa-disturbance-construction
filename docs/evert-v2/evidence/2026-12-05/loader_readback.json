@@ -1,0 +1,134 @@
+{
+  "loader_sha256": "23b397930ebee3d2d8ee33385ea3fe0046dabec7c620ff1590f2e20e089b478d",
+  "cases": [
+    {
+      "split": "train",
+      "family": "D1",
+      "episode": "LoadFridgeFifo_da93558ca589abc2",
+      "frames": 547,
+      "first_simulated_frame": 39,
+      "visible_transition": 47,
+      "model_video_shape": [
+        9,
+        368,
+        640,
+        3
+      ],
+      "both_views": "readback_pass",
+      "verification_valid_count": 0
+    },
+    {
+      "split": "train",
+      "family": "D2",
+      "episode": "StoreLeftoversInBowl_01457513503e04a2",
+      "frames": 1305,
+      "first_simulated_frame": 136,
+      "visible_transition": 144,
+      "model_video_shape": [
+        9,
+        368,
+        640,
+        3
+      ],
+      "both_views": "readback_pass",
+      "verification_valid_count": 0
+    },
+    {
+      "split": "train",
+      "family": "D3",
+      "episode": "AlcoholServingPrep_f147b8589280b36f",
+      "frames": 1500,
+      "first_simulated_frame": 1393,
+      "visible_transition": 1401,
+      "model_video_shape": [
+        9,
+        368,
+        640,
+        3
+      ],
+      "both_views": "readback_pass",
+      "verification_valid_count": 0
+    },
+    {
+      "split": "train",
+      "family": "D4",
+      "episode": "StackCans_5cc41f67e8e326a7",
+      "frames": 874,
+      "first_simulated_frame": 190,
+      "visible_transition": 198,
+      "model_video_shape": [
+        9,
+        368,
+        640,
+        3
+      ],
+      "both_views": "readback_pass",
+      "verification_valid_count": 0
+    },
+    {
+      "split": "val",
+      "family": "D1",
+      "episode": "FreshProduceOrganization_6691e8c819d4633e",
+      "frames": 1058,
+      "first_simulated_frame": 50,
+      "visible_transition": 58,
+      "model_video_shape": [
+        9,
+        368,
+        640,
+        3
+      ],
+      "both_views": "readback_pass",
+      "verification_valid_count": 0
+    },
+    {
+      "split": "val",
+      "family": "D2",
+      "episode": "SnackSorting_d127dfc59790cad8",
+      "frames": 710,
+      "first_simulated_frame": 375,
+      "visible_transition": 383,
+      "model_video_shape": [
+        9,
+        368,
+        640,
+        3
+      ],
+      "both_views": "readback_pass",
+      "verification_valid_count": 0
+    },
+    {
+      "split": "val",
+      "family": "D3",
+      "episode": "SortingCleanup_6afc819dc2777365",
+      "frames": 1608,
+      "first_simulated_frame": 888,
+      "visible_transition": 896,
+      "model_video_shape": [
+        9,
+        368,
+        640,
+        3
+      ],
+      "both_views": "readback_pass",
+      "verification_valid_count": 0
+    },
+    {
+      "split": "val",
+      "family": "D4",
+      "episode": "RestockPantry_fa436d70050bb796",
+      "frames": 915,
+      "first_simulated_frame": 707,
+      "visible_transition": 715,
+      "model_video_shape": [
+        9,
+        368,
+        640,
+        3
+      ],
+      "both_views": "readback_pass",
+      "verification_valid_count": 0
+    }
+  ],
+  "scope": "Archived CPU readback; not a model forward or sampler acceptance."
+}
