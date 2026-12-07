@@ -1,0 +1,22 @@
+{
+  "source_sha256": {
+    "quality_summary.json": "a36466caaedae87e0b6cbe67d34c23331ee1890409736a2b93e1481ee72f9d3d",
+    "sample_findings.csv": "40d889cc41d83f1c58af0e6d5b4effeb380dd03bdcf3e8dcc7748157c289ae8e",
+    "QA_REPORT.md": "d60c6e87e76153814d9d9031dcdcdd2dfddbad246437aa0cacccf4010ef2fbef",
+    "HYBRID_LOADER_READBACK_HPC.log": "78a07090f0550bfc21077bc64a4589264efa4d95800438ca6d966ff75ce23c17",
+    "LABEL_SCAN.v1.json": "101b0287e8da04a4a053f40510cef5c68962f70e1d71ed1304f91197b31e3c24",
+    "LABEL_QA.md": "fd05d9f10d7be9dd1696beaad79d6937f5ed861ac72c04344792ffe0515244d3",
+    "audit_v2.py": "41fbb04e692f3a47ce560146fa7aad9947a64ae5d44619a2e1747f64a2950269",
+    "publication_receipt.v3.log": "da8b925300b6691fb8cd0103cb084c4645395943318b280218c60eb8404826ec",
+    "source_train_manifest.json": "d7a7d509e5f7c85b359521cb84ef4941afab983b797ae900e702e0ba8838a644",
+    "source_val_manifest.json": "502e6248f034d1e886e9ff7b48aed88dc69ca36191a190c34d7544d662cb45b7"
+  },
+  "derivative_sha256": {
+    "quality_summary.selected.json": "9b8b3bf7a9183c70c38fd2514fb2db08b2e5cdf055f508cb19c8f10d84717bb1",
+    "sample_findings.sanitized.csv": "d67958d496a67dbea416095ab9bc667cca2c4d742c659afaa517f1640b98a38b",
+    "loader_readback.json": "b0cafb9d197806dfe25e89ccf692d9be9fcb3cedfe9ff9f2de4d6f3e74e42332"
+  },
+  "transform": "Selected summary fields; CSV drops path/observation_assets; loader log parsed to JSON.",
+  "omitted": "Raw datasets, manifests, video, third-party source, operational logs and host paths.",
+  "verification": "Local artifact readback and hash checks only; preserved reports are not a new audit."
+}
