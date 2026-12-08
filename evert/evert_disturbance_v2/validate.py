@@ -2,9 +2,8 @@
 from pathlib import Path
 import json
 import hashlib
-import sys
 
-from .common import SCHEMA, atomic, read, sha, utc, recipe_key
+from .common import SCHEMA, atomic, configure_runtime_imports, read, sha, utc, recipe_key
 
 
 _progress_path=None
@@ -27,7 +26,7 @@ def advance(stage,path=None):
 def validate_file(path):
     import h5py
     import numpy as np
-    sys.path.insert(0,'/home/keymanip')
+    configure_runtime_imports(['/home/keymanip'])
     from rpcl_v1.generated_disturbance_data import validate_layout
     from robocasa_lerobot_to_rpcl import build_embodied_state_26d,load_required_dependencies
     load_required_dependencies()

@@ -2,11 +2,23 @@ from pathlib import Path
 import hashlib
 import json
 import os
+import sys
 import time
 
 SCHEMA = 'evert_disturbance_hybrid_v1'
 DEFAULT_ROOT = Path('/data/rpcl/evert_disturbance_20261203/v2')
 CAMERAS = {'agent': 'robot0_agentview_right', 'wrist': 'robot0_eye_in_hand'}
+
+
+def configure_runtime_imports(defaults=()):
+    """Use the release's external Python roots in the same order for each stage."""
+    configured = os.environ.get('EVERT_RUNTIME_PATH')
+    paths = [p for p in configured.split(os.pathsep) if p] if configured else list(defaults)
+    sys.path[:] = paths + [p for p in sys.path if p not in paths]
+
+
+def registry_path():
+    return os.environ.get('RPCL_V2_REGISTRY', '/workspace/robocasa/robocasa/utils/dataset_registry.py')
 
 
 def read(path):

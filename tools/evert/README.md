@@ -7,7 +7,7 @@ python3 tools/evert/manifest_summary.py "$EVERT_ROOT/train_manifest.json" "$EVER
 python3 -B -m unittest discover -s tools/evert -p test_manifest_summary.py
 ```
 
-The report includes manifest byte hashes, row counts by Family and Task, unique official Parent IDs per split and globally, shared IDs across splits, and repeated recipe, episode, artifact-path or recorded artifact-hash values within splits. Reusing a Parent in one split may produce multiple distinct recipes. The script checks both digests again at the end. For a definitive production snapshot, supply two manifests from the same completed publication. Counts establish publication membership. Verifying the underlying artifacts requires the second command group below.
+The report includes manifest byte hashes, row counts by Family and Task, unique official Parent IDs per split and globally, shared IDs across splits, and repeated recipe, episode, artifact-path or recorded artifact-hash values within splits. Reusing a Parent in one split may produce multiple distinct recipes. The script checks both digests again at the end. For a definitive production snapshot, supply two manifests from the same completed publication. Counts establish publication membership. For checks on the underlying artifacts, see [Inspect the underlying trajectories](#inspect-the-underlying-trajectories).
 
 ### Reproduce the December 5 manifest counts
 
@@ -22,7 +22,7 @@ The archived pair contains 1,958 Train and 400 Val sequences spanning 24 Tasks a
 
 ### Inspect the underlying trajectories
 
-The independent December 5 auditor reads HDF5 state/label arrays, physical readback receipts, the declared Train/Val ownership, official Parquet source and camera timestamps, generated dual-view media and production provenance. The original manifests, official prefixes, generated suffixes, release records and artifacts must be accessible at the absolute paths recorded at publication. A checkout without those data can exercise the manifest identity tests above. The auditor SHA256 is recorded in [provenance.json](../../docs/evert-v2/evidence/2026-12-05/provenance.json).
+The independent December 5 auditor reads HDF5 state/label arrays, physical readback receipts, the declared Train/Val ownership, official Parquet source and camera timestamps, generated dual-view media and production provenance. Point `EVERT_ROOT` at a complete dataset snapshot containing both manifests, `TASK_SPLIT.json`, `PRODUCTION_RELEASE.json` and `BATCH_STATUS.json`. The auditor reads those release and status records even for a completed dataset. It also resolves the original source files, generated suffixes and readback receipts at their recorded paths. For a single job output with two manifests, use the manifest summary above. The auditor SHA256 is recorded in [provenance.json](../../docs/evert-v2/evidence/2026-12-05/provenance.json).
 
 ```sh
 python3 -m venv .venv-evert-audit

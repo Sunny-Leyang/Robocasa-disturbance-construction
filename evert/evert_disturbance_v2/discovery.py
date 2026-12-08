@@ -7,21 +7,23 @@ from pathlib import Path
 import hashlib
 import inspect
 import json
+import os
 import time
 
-from .common import atomic,fingerprint,read,sha,utc
+from .common import atomic,configure_runtime_imports,fingerprint,read,registry_path,sha,utc
 from .interventions.d4_door import access_subtask_is_grounded  # Historical import path.
 
 
 def inventory(root):
+    configure_runtime_imports()
     from rpcl_generation_v2 import official_composite_registry
     root=Path(root)
-    registry=official_composite_registry('/workspace/robocasa/robocasa/utils/dataset_registry.py')
+    registry=official_composite_registry(registry_path())
     import pyarrow.parquet as pq
     rows=[]
     for owner in read(root/'TASK_SPLIT.json')['owners']:
         relative=registry[owner['task']]['pretrain']['human_path']
-        source=Path('/data/robocasa')/relative/'lerobot'
+        source=Path(os.environ.get('EVERT_DATASET_ROOT', '/data/robocasa'))/relative/'lerobot'
         episodes=[];missing=[];unannotated=[];annotation_rejected=[]
         qa_path=source/'subtask_annotation_qa_20261109.json'
         # New annotations are eligible only when official rules have no hard
@@ -61,7 +63,7 @@ def inventory(root):
 
 
 def source_pin(dep,source,task,episode):
-    root=source['root'];registry=dep.official_composite_registry('/workspace/robocasa/robocasa/utils/dataset_registry.py')
+    root=source['root'];registry=dep.official_composite_registry(registry_path())
     from robosuite.environments.base import REGISTERED_ENVS
     definition=Path(inspect.getfile(REGISTERED_ENVS[task]))
     records=[json.loads(s) for s in (root/'meta/episodes.jsonl').read_text().splitlines() if s.strip()]

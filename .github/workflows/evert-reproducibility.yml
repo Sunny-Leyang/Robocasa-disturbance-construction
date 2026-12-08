@@ -1,6 +1,8 @@
 name: EVERT offline reproduction
 
 on:
+  push:
+    branches: [release/rpcl-analysis]
   pull_request:
     paths:
       - "README.md"

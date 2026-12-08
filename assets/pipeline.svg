@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="492" viewBox="0 0 960 492" role="img" aria-labelledby="title description">
+  <title id="title">EVERT disturbance generation and validation</title>
+  <desc id="description">An official RoboCasa demonstration supplies the state, actions and subtask annotations for a family-specific intervention. Both simulations restore at B and warm up to E. The disturbed trajectory combines the official prefix with a simulated suffix to episode end. A separate nominal branch supplies the same-action right and wrist camera comparison during a short post-event probe. Visible-onset annotation is followed by independent physical readback, validation and train or validation manifest admission.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" markerWidth="7" markerHeight="7" refX="6.5" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1 6 4 1 7" fill="none" stroke="#667788" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      text { font-family: Inter, "Helvetica Neue", Arial, sans-serif; fill: #182c40; }
+      .heading { font-size: 18px; font-weight: 700; }
+      .detail { font-size: 15px; fill: #374e62; }
+      .tick { font-size: 13px; fill: #40576b; }
+      .row { font-size: 16px; font-weight: 700; }
+      .bar { font-size: 14px; font-weight: 600; text-anchor: middle; }
+      .line { fill: none; stroke: #667788; stroke-width: 1.6; marker-end: url(#arrow); }
+      .guide { stroke: #93a4af; stroke-width: 1; stroke-dasharray: 3 4; }
+      .card { fill: #fff; stroke: #b7c5ce; stroke-width: 1.2; }
+    </style>
+  </defs>
+  <!-- The opaque canvas keeps contrast independent of the host page theme. -->
+  <rect x=".75" y=".75" width="958.5" height="490.5" rx="14" fill="#f7f9fa" stroke="#b7c5ce" stroke-width="1.5"/>
+
+  <rect class="card" x="20" y="20" width="274" height="76" rx="8"/>
+  <text class="heading" x="36" y="45">RoboCasa demonstration</text>
+  <text class="detail" x="36" y="68">Official states, actions, cameras</text>
+  <text class="detail" x="36" y="86">and subtask annotations</text>
+  <path class="line" d="M295 58H332"/>
+
+  <rect class="card" x="335" y="20" width="274" height="76" rx="8"/>
+  <text class="heading" x="351" y="45">Task-aware event discovery</text>
+  <text class="detail" x="351" y="68">Locate the manipulation subtask</text>
+  <text class="detail" x="351" y="86">and identify the relevant object.</text>
+  <path class="line" d="M610 58H647"/>
+
+  <rect class="card" x="650" y="20" width="290" height="76" rx="8"/>
+  <text class="heading" x="666" y="45">D1–D4 intervention proposal</text>
+  <text class="detail" x="666" y="68">Select the event, target object or</text>
+  <text class="detail" x="666" y="86">hinge, and the change to apply.</text>
+  <path class="line" d="M795 97V116"/>
+
+  <rect x="20" y="119" width="920" height="230" rx="9" fill="#fff" stroke="#9bafbd" stroke-width="1.2"/>
+  <text class="heading" x="38" y="146">State restoration and continuous warm-up</text>
+  <text class="detail" x="38" y="169">Both branches replay the recorded actions. Apply the disturbance after observing frame E and before executing action E.</text>
+
+  <g class="tick">
+    <text x="399" y="198" text-anchor="middle">B · restore</text>
+    <text x="544" y="198" text-anchor="middle">E · intervene</text>
+    <text x="726" y="198" text-anchor="middle">Probe ends</text>
+    <text x="920" y="198" text-anchor="end">Episode ends</text>
+  </g>
+  <path class="guide" d="M399 204V304 M544 204V304 M726 204V304 M920 204V250"/>
+  <text class="row" x="38" y="231">Disturbed trajectory</text>
+  <rect x="213" y="209" width="186" height="33" fill="#eaf0f3" stroke="#a9b8c3"/>
+  <rect x="399" y="209" width="145" height="33" fill="#e5f1ef" stroke="#80aba2"/>
+  <rect x="544" y="209" width="376" height="33" fill="#196a67" stroke="#145853"/>
+  <text class="bar" x="306" y="231">Official video prefix</text>
+  <text class="bar" x="471.5" y="231">Simulated warm-up</text>
+  <text class="bar" x="732" y="231" style="fill:#fff">Disturbed simulation to final frame</text>
+
+  <text class="row" x="38" y="283">Nominal control</text>
+  <rect x="399" y="261" width="145" height="33" fill="#e5f1ef" stroke="#80aba2"/>
+  <rect x="544" y="261" width="182" height="33" fill="#dce9f8" stroke="#7594bd"/>
+  <text class="bar" x="471.5" y="283">Simulated warm-up</text>
+  <text class="bar" x="635" y="283">Unmodified simulation</text>
+  <path d="M544 301v5h182v-5" fill="none" stroke="#627c98" stroke-width="1.3"/>
+  <text class="detail" x="635" y="330" text-anchor="middle">Compare synchronized right and wrist RGB during the probe.</text>
+  <path class="line" d="M160 350V371"/>
+
+  <rect class="card" x="20" y="374" width="274" height="84" rx="8"/>
+  <text class="heading" x="36" y="400">Visible-onset annotation</text>
+  <text class="detail" x="36" y="424">Find the first visible change in either</text>
+  <text class="detail" x="36" y="443">camera using the matched control.</text>
+  <path class="line" d="M295 414H332"/>
+
+  <rect class="card" x="335" y="374" width="274" height="84" rx="8"/>
+  <text class="heading" x="351" y="400">Readback and validation</text>
+  <text class="detail" x="351" y="424">Independently check physical states,</text>
+  <text class="detail" x="351" y="443">file integrity, labels and split.</text>
+  <path class="line" d="M610 414H647"/>
+
+  <rect x="650" y="374" width="290" height="84" rx="8" fill="#e5f1ef" stroke="#80aba2" stroke-width="1.2"/>
+  <text class="heading" x="666" y="400">EVERT dataset</text>
+  <text class="detail" x="666" y="424">Hybrid trajectory, readback receipt</text>
+  <text class="detail" x="666" y="443">and verified split manifest entry</text>
+
+  <text class="tick" x="22" y="479">The onset label measures visibility. Establishing physical inconsistency requires separate evidence.</text>
+</svg>
