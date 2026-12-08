@@ -6,7 +6,8 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-sys.path.insert(0,str(Path(__file__).parent))
+SOURCE_DIR = str(Path(__file__).resolve().parent)
+sys.path.insert(0, SOURCE_DIR)
 from evert_disturbance_v2.common import atomic,read,recipe_key
 from evert_disturbance_v2.watchdog import run_guarded
 
@@ -76,8 +77,8 @@ class SupervisorTests(unittest.TestCase):
         import subprocess
         with tempfile.TemporaryDirectory() as d:
             root=Path(d);atomic(root/'QUEUE.json',dict(jobs=[]))
-            code="import sys;  from evert_disturbance_v2.common import register_jobs; register_jobs(sys.argv[1],[{'id':sys.argv[2]}])"
-            ps=[subprocess.Popen([sys.executable,'-c',code,str(root),f'D{n}']) for n in range(1,5)]
+            code="import sys; sys.path.insert(0, sys.argv.pop(1)); from evert_disturbance_v2.common import register_jobs; register_jobs(sys.argv[1],[{'id':sys.argv[2]}])"
+            ps=[subprocess.Popen([sys.executable,'-c',code,SOURCE_DIR,str(root),f'D{n}']) for n in range(1,5)]
             for process in ps:self.assertEqual(process.wait(timeout=10),0)
             self.assertEqual({j['id'] for j in read(root/'QUEUE.json')['jobs']},{'D1','D2','D3','D4'})
 
@@ -144,8 +145,8 @@ class SupervisorTests(unittest.TestCase):
     def test_chunk_progress_prevents_false_stall(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d);marker=root/'progress.json'
-            code="import sys,time;from evert_disturbance_v2.common import atomic;from pathlib import Path;p=Path(sys.argv[1]);[(atomic(p,dict(stage='FORMAT_RGB_CHUNKS',frame=i)),time.sleep(.1)) for i in range(8)]"
-            result=run_guarded([sys.executable,'-c',code,str(marker)],root=root,
+            code="import sys,time;sys.path.insert(0, sys.argv.pop(1));from evert_disturbance_v2.common import atomic;from pathlib import Path;p=Path(sys.argv[1]);[(atomic(p,dict(stage='FORMAT_RGB_CHUNKS',frame=i)),time.sleep(.1)) for i in range(8)]"
+            result=run_guarded([sys.executable,'-c',code,SOURCE_DIR,str(marker)],root=root,
                 log=root/'progress.log',stage='TEST',timeout=5,stall=.6,progress=[marker])
             self.assertEqual(result['returncode'],0)
             self.assertIsNone(result['reason'])

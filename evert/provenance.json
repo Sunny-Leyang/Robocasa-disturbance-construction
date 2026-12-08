@@ -68,6 +68,13 @@
       "release": "1e0f3d0ead07cadef39b9a7c20c692a718b74838f13e7817d06cec135737468d"
     }
   },
+  "portable_test_adaptations": {
+    "test_evert_disturbance_v2_supervisor.py": {
+      "changes": "Child interpreters receive the checkout source directory explicitly. Linux procfs process ownership coverage runs only when procfs exists.",
+      "checkout_sha256": "68592c0cd5fb0ac270762ae1b6cc0afc219da85ce105d78b2fe965d9ce746c96",
+      "source_sha256": "583b26e8729e104ba6e4282c3ae05073cdda50c3a74a588972911c313846b966"
+    }
+  },
   "snapshot_sha256": {
     "CONFIG.json": "e8ae854120e1944a137692e0dd578d0991acbd363a218e275c8edac109bb25e8",
     "GPU_RECOVERY_REQUEUE_20261204.json": "b955dc8d603ba2378723c63d4fad2abf499d00e02db86781bb4e8a469e3ce3b6",
