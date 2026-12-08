@@ -1,5 +1,9 @@
 # Engineering changelog
 
+## 2026-12-08 · EVERT v2 research release candidate
+
+Added the archived generator, offline checks, isolated recipe walkthrough and manifest comparison. The [earlier RPCL guide](docs/historical-rpcl-guide.md) retains the previous installation and reproduction instructions.
+
 ## 2026-11-24 — Branch provenance follow-up and GPU diagnosis
 
 - Added a standalone experimental suffix-window gate preserving existing clock/stage/subtask checks and rejecting cross-seam/mixed-execution context. Seven new tests plus four restore tests passed. It grants no full/labels/release and is not deployed.

@@ -1,5 +1,9 @@
 # RPCL Stage B progress
 
+## 2026-12-08 · EVERT v2 reproducibility
+
+The [method and reproduction guide](README.md) identifies the generator, source prerequisites and supervision target. The [dated manifest recount](docs/evert-v2/production-record.md) covers 2,358 sequences. The December 8 live check could not resolve the research host.
+
 Last verified source status: **2026-11-24T12:06:57-05:00 (EST)**. Collected read-only at `2026-11-24T17:14:41.021929+00:00`. This is a dated observation, not a live dashboard. Source hashes and exact metric scope: [HPC observation](provenance/hpc-status-20261124.json).
 
 ## Development and deployment identity
