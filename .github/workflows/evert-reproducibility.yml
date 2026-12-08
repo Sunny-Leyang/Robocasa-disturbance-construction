@@ -3,6 +3,8 @@ name: EVERT offline reproduction
 on:
   pull_request:
     paths:
+      - "README.md"
+      - "runtime/**"
       - "evert/**"
       - "tools/evert/**"
       - "examples/evert-v2/**"

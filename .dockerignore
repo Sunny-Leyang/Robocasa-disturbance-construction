@@ -1,8 +1,0 @@
-*
-!pyproject.toml
-!runtime/
-!runtime/**
-!integration/
-!integration/**
-**/__pycache__
-**/*.egg-info

@@ -16,18 +16,22 @@ EVERT replays a RoboCasa demonstration with one change: move the grasp target (D
 ## Project Structure
 
 ```text
-evert/                       # Generator, physical readback, and regression tests
-examples/evert-v2/           # Runner for a single intervention recipe
-tools/evert/                 # Independent manifest and trajectory checks
-docs/evert-v2/method.md      # Intervention selection, replay, and label definitions
+.github/workflows/    # Offline reproduction tests
+docs/evert-v2/        # Generation method and dated audit evidence
+evert/                # Generator, physical readback, and regression tests
+examples/evert-v2/    # Single-recipe runner
+runtime/              # Archived RPCL replay helpers used for reference
+tools/evert/          # Independent manifest and trajectory checks
 ```
+
+Start with the [generation method](docs/evert-v2/method.md) or the [single-recipe example](examples/evert-v2/README.md).
 
 ## Installation
 
 ```bash
 git clone https://github.com/Sunny-Leyang/rpcl-disturbance-data-construction-pipeline.git
 cd rpcl-disturbance-data-construction-pipeline
-git checkout a1037f9         # Pinned generator revision
+git rev-parse HEAD           # Record the revision used for this run
 python3 examples/evert-v2/reproduce_one.py --help
 ```
 
