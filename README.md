@@ -1,8 +1,8 @@
-# EVERT v2 · RoboCasa Disturbance Generation
+# RoboCasa Disturbance Generation
 
 EVERT replays a RoboCasa demonstration with one change: move the grasp target (D1), shift the receiving object (D2), introduce an obstacle (D3), or change a door angle (D4). Paired nominal and disturbed views identify when the change first becomes visible. The resulting data can train or evaluate a disturbance detector using the robot’s right and wrist cameras.
 
-## 📝 Table of Contents
+## Table of Contents
 
 - [Project Structure](#project-structure)
 - [Installation](#installation)
