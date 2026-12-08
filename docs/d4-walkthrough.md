@@ -25,7 +25,7 @@ The verified example uses dataset directory `20250717/lerobot`. For exact replay
 
 ## 2. Check the event window
 
-From the RPCL checkout, activate the analysis environment from [Installation](../README.md#installation). At the prompt, paste the printed LeRobot path or a path relative to the checkout. This step requires the episode Parquet annotations and the task vocabulary in `meta/tasks.jsonl`.
+From the RPCL checkout, activate the analysis environment from [Installation](historical-rpcl-guide.md#installation). At the prompt, paste the printed LeRobot path or a path relative to the checkout. This step requires the episode Parquet annotations and the task vocabulary in `meta/tasks.jsonl`.
 
 ```sh
 . .venv/bin/activate

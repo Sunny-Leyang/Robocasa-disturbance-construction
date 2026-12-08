@@ -32,7 +32,7 @@ find "$SOURCE/videos" -path '*/observation.images.robot0_agentview_right/episode
 
 ## 2. Check the event window
 
-Run the [README Quick Start](../README.md#quick-start) from the RPCL checkout. It prompts for the LeRobot directory, locates the episode Parquet, and checks the required annotation columns.
+Run the [README Quick Start](historical-rpcl-guide.md#quick-start) from the RPCL checkout. It prompts for the LeRobot directory, locates the episode Parquet, and checks the required annotation columns.
 
 This checks temporal eligibility. For the pinned example, compare its result with the recorded stage and frame bounds above. It does not establish the receiving object's role, the feasibility of a replacement pose, or the rendered effect.
 
