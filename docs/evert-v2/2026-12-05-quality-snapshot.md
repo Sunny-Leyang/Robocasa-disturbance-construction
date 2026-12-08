@@ -108,4 +108,4 @@ SwanLab 运行链接与代码 commit：
 
 ## 9. 2026-12-07 归档补充
 
-本地现已取得并核对上述成功审计原文件，新增[带来源哈希的脱敏证据包](evidence/2026-12-05/README.md)与[实践科研工作流](../research/research-first-workflow.md)。第 1、7 节保留 12 月 5 日整理时的历史状态；本补充没有重跑数据审计、关闭 REVIEW 或验证正式模型训练。原数据、第三方源码与主机配置未上传。
+本地现已取得并核对上述成功审计原文件，新增[带来源哈希的脱敏证据包](evidence/2026-12-05/README.md)与[实践科研工作流](https://github.com/Sunny-Leyang/rpcl-disturbance-data-construction-pipeline/blob/ac505e66b35923fb659d472c0c984abb6d4adbcf/docs/research/research-first-workflow.md)。第 1、7 节保留 12 月 5 日整理时的历史状态；本补充没有重跑数据审计、关闭 REVIEW 或验证正式模型训练。原数据、第三方源码与主机配置未上传。

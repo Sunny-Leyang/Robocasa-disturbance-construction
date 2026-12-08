@@ -37,7 +37,7 @@ python3 docs/evert-v2/evidence/2026-12-05/archive_evidence.py \
 
 比较四个输出文件字节和 `provenance.json` 的摘要。此命令只重建分析归档，不重新运行实验。完全复现原审计仍需原始脚本、数据、相机视频、实际依赖环境与版本；这些不随本仓库提供，不能宣称仓库已有端到端 EVERT 复现能力。
 
-本次未连接生产容器、使用 GPU、运行训练或改变生产／标签规则。实践建议见 [研究工作流](../../../research/research-first-workflow.md)。
+本次未连接生产容器、使用 GPU、运行训练或改变生产／标签规则。实践建议见 [研究工作流](https://github.com/Sunny-Leyang/rpcl-disturbance-data-construction-pipeline/blob/ac505e66b35923fb659d472c0c984abb6d4adbcf/docs/research/research-first-workflow.md)。
 
 ```text
 Stage: 2026-12-07 文档与证据归档
