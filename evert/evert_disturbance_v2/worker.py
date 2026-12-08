@@ -402,10 +402,14 @@ def run(root, job_id, *, check_only=False, smoke_steps=None):
     atomic(dest/'JOB.json',job)
     atomic(dest/'CONFIG.json',config)
     code=dest/'code';code.mkdir(exist_ok=True)
-    for source_file in (*Path(__file__).parent.glob('*.py'),
-                        Path('/workspace/data_construction/rpcl_branch_controller_frame_fix.py')):
-        snapshot=code/source_file.name
-        if not snapshot.exists():snapshot.write_bytes(source_file.read_bytes())
+    package = Path(__file__).parent
+    controller = Path('/workspace/data_construction/rpcl_branch_controller_frame_fix.py')
+    for source_file in (*package.rglob('*.py'), controller):
+        relative = source_file.name if source_file == controller else source_file.relative_to(package)
+        snapshot = code / relative
+        if not snapshot.exists():
+            snapshot.parent.mkdir(parents=True, exist_ok=True)
+            snapshot.write_bytes(source_file.read_bytes())
     atomic(dest/'STATUS.json',result)
     try:
         atomic(dest/'STATUS.json',dict(result,stage='LOADING_SOURCE'))

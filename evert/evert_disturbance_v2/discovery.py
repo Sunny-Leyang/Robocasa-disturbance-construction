@@ -10,6 +10,7 @@ import json
 import time
 
 from .common import atomic,fingerprint,read,sha,utc
+from .interventions.d4_door import access_subtask_is_grounded  # Historical import path.
 
 
 def inventory(root):
@@ -106,22 +107,6 @@ def spans(source,dep):
     return stages,names,ids,result
 
 
-def access_subtask_is_grounded(task,name,episode_meta):
-    """Resolve fixture-local task names without inventing an access operation.
-
-    The pinned official StackCans labeler calls its cabinet-local operation
-    StackCan. Its fixture and original episode instruction must also identify
-    the cabinet; the later geometric obstruction proof remains mandatory.
-    """
-    if any(term in name.lower() for term in ('cabinet','fridge','drawer')):
-        return True
-    if task!='StackCans' or name!='StackCan':return False
-    refs=episode_meta.get('fixture_refs',{})
-    cabinet=refs.get('cab')
-    return bool(isinstance(cabinet,str) and cabinet and
-                'cabinet' in episode_meta.get('lang','').lower())
-
-
 def contact_scan(env,source,a,b,objects,fingers,dep,status_path):
     from .worker import require
     cache_root=Path(__import__('os').environ.get('EVERT_V2_CACHE_ROOT','/data/rpcl/evert_disturbance_20261203/v2/cache'))
@@ -139,9 +124,8 @@ def contact_scan(env,source,a,b,objects,fingers,dep,status_path):
 
 
 def propose(root,task,episode,round_index):
-    from .worker import dependencies,make_env,geometric_gate,Rejected,body_geoms,initialize,fidelity,assert_fidelity,native_step
-    from .geometry import collision_points
-    import copy
+    from .worker import dependencies,make_env,geometric_gate,Rejected,initialize,fidelity,assert_fidelity,native_step
+    from .interventions import SpanRejected, d1_grasp_target, d2_receiver, d3_obstacle, d4_door
     root=Path(root);config=read(root/'CONFIG.json');dep=dependencies(False,3);np=dep.np
     entry,=[r for r in read(root/'PARENT_INVENTORY.json')['tasks'] if r['task']==task]
     folder=root/'proposals'/task/f'ep{episode:06d}_round{round_index:02d}'
@@ -173,94 +157,42 @@ def propose(root,task,episode,round_index):
         cadence=dep.cadence_plan(source['states'][:,0],env.model_timestep)
         for a,b,stage,name in runs[:4]:
             atomic(status,dict(stage='GROUNDING_ROLE',subtask_start=a,subtask_end=b,updated_utc=utc()))
-            proposals=[];native=None
-            if family=='D1':
-                contacts=contact_scan(env,source,a,b,objects,fingers,dep,status)
-                contact=next(((frame,max(found,key=found.get)) for frame,found in contacts if found),None)
-                if contact is None:rejected.append('NO_NATIVE_GRIPPER_OBJECT_CONTACT');continue
-                first,role=contact
-                for margin in (5,8,12):
-                    event=first-margin
-                    if event<a+8 or event+16>=b:continue
-                    cert=dict(status='NATIVE_PRECONTACT_CERTIFIED',version='evert-native-parent-scan/2',
-                        target_object=role,target_collision_geom_ids=sorted(objects[role]),gripper_collision_geom_ids=sorted(fingers),
-                        first_native_contact_frame=first,intervention_frame=event,margin_frames=margin,
-                        source_root=str(source['root']),source_episode_index=episode,source_parquet_sha256=sha(source['parquet_path']),
-                        source_event_state_sha256=hashlib.sha256(source['states'][event].tobytes()).hexdigest(),
-                        contact_sampling='OFFICIAL_RECORDED_STATE_GEOMETRY_EVERY_NATIVE_OBSERVATION_FRAME')
-                    for distance in (.10,.07,.14):
-                        for direction in directions:proposals.append((event,role,dict(object_name=role,joint_name=None,delta_xyz=(distance*direction).tolist()),cert))
-                if not proposals:rejected.append('CONTACT_HAS_NO_COMPLETE_CONTEXT');continue
+            carried = None
+            if family == 'D1':
+                contacts = contact_scan(env, source, a, b, objects, fingers, dep, status)
             else:
-                event=min(b-18,a+12+8*((round_index-1)%5))
-                if event<a+8:continue
-                rows=contact_scan(env,source,a,min(b,a+20),objects,fingers,dep,status);totals={}
-                for _,found in rows:
-                    for obj,count in found.items():totals[obj]=totals.get(obj,0)+count
-                carried=max(totals,key=totals.get) if totals else None
-                releases=[i for i in range(a+8,b-8) if source['env_actions'][i-1,6]>.1 and source['env_actions'][i,6]<-.1]
-                release=releases[0] if releases else b-8
-                env.sim.set_state_from_flattened(source['states'][release]);env.sim.forward()
-                eef=env.robots[0].eef_site_id;sid=eef['right'] if isinstance(eef,dict) else eef
-                destination=np.asarray(env.sim.data.site_xpos[sid]).copy()
-                if family=='D2':
-                    receivers=[]
-                    for obj,cfg in cfgs.items():
-                        groups=cfg.get('info',{}).get('groups_containing_sampled_obj',[])
-                        if obj==carried or obj not in objects or 'receptacle' not in groups:continue
-                        pos=env.sim.data.body_xpos[env.obj_body_id[obj]];distance=float(np.linalg.norm(pos[:2]-destination[:2]))
-                        if distance<.20:receivers.append((distance,obj))
-                    receivers.sort()
-                    if not receivers or (len(receivers)>1 and receivers[1][0]-receivers[0][0]<.025):
-                        rejected.append('AMBIGUOUS_OR_MISSING_MOVABLE_RECIPIENT');continue
-                    role=receivers[0][1];event=min(event,release-8)
-                    if event<a+8 or event+16>=b:continue
-                    for distance in (.10,.07,.14):
-                        for direction in directions:proposals.append((event,role,dict(object_name=role,joint_name=None,delta_xyz=(distance*direction).tolist()),None))
-                elif family=='D3':
-                    distractors=[obj for obj in cfgs if obj.startswith('distr') and obj in objects and obj!=carried]
-                    if not distractors or carried is None:rejected.append('NO_INDEPENDENT_DISTRACTOR_OR_HELD_OBJECT_PROOF');continue
-                    role=distractors[(round_index-1)%len(distractors)]
-                    env.sim.set_state_from_flattened(source['states'][min(event+8,b-1)]);env.sim.forward();future=np.asarray(env.sim.data.site_xpos[sid]).copy()
-                    env.sim.set_state_from_flattened(source['states'][event]);env.sim.forward()
-                    _,pose,_=dep.engine._object_pose(env,role);points=collision_points(env.sim.model,env.sim.data,objects[role],dep.mujoco)
-                    if points is None:rejected.append('UNSUPPORTED_DISTRACTOR_GEOMETRY');continue
-                    bottom=float(points[:,2].min());model=env.sim.model;tops=[]
-                    for g in range(model.ngeom):
-                        if not (model.geom_contype[g] or model.geom_conaffinity[g]):continue
-                        if int(model.geom_type[g])!=int(dep.mujoco.mjtGeom.mjGEOM_BOX):continue
-                        if not any(t in (model.geom_id2name(g) or '') for t in ('counter','island','table')):continue
-                        rot=env.sim.data.geom_xmat[g].reshape(3,3)
-                        if rot[2,2]<.999999:continue
-                        top=float(env.sim.data.geom_xpos[g,2]+model.geom_size[g,2]);tops.append(top)
-                    tops=sorted(set(round(top,8) for top in tops),key=lambda z:abs(z-future[2]))
-                    if not tops:rejected.append('NO_SUPPORTED_WORKSPACE_POINT');continue
-                    # Each XY is evaluated against real physical support, including
-                    # coplanar box unions. Visual bounding boxes never count.
-                    for radius in (.06,.12,.18):
-                        for direction in directions:
-                            xy=future[:2]+radius*direction[:2]
-                            for top in tops[:2]:
-                                delta=np.r_[xy-pose[:2],top-bottom]
-                                if .02<=np.linalg.norm(delta)<=1.:
-                                    proposals.append((event,role,dict(object_name=role,joint_name=None,delta_xyz=delta.tolist()),None))
+                event = min(b - 18, a + 12 + 8 * ((round_index - 1) % 5))
+                if event < a + 8:
+                    continue
+                rows = contact_scan(env, source, a, min(b, a + 20), objects, fingers, dep, status)
+                totals = {}
+                for _, found in rows:
+                    for obj, count in found.items():
+                        totals[obj] = totals.get(obj, 0) + count
+                carried = max(totals, key=totals.get) if totals else None
+                releases = [i for i in range(a + 8, b - 8) if source['env_actions'][i - 1, 6] > .1
+                            and source['env_actions'][i, 6] < -.1]
+                release = releases[0] if releases else b - 8
+                env.sim.set_state_from_flattened(source['states'][release])
+                env.sim.forward()
+                eef = env.robots[0].eef_site_id
+                sid = eef['right'] if isinstance(eef, dict) else eef
+                destination = np.asarray(env.sim.data.site_xpos[sid]).copy()
+
+            try:
+                if family == 'D1':
+                    proposals = d1_grasp_target.propose(contacts, objects, fingers, source, episode, a, b, directions)
+                elif family == 'D2':
+                    proposals = d2_receiver.propose(env, cfgs, objects, carried, destination, release, event, a, b, directions)
+                    if proposals is None:  # Release leaves insufficient pre/post-event context.
+                        continue
+                elif family == 'D3':
+                    proposals = d3_obstacle.propose(env, dep, source, cfgs, objects, carried, event, b, sid, round_index, directions)
                 else:
-                    if not access_subtask_is_grounded(task,name,source['episode_meta']):
-                        rejected.append('PLACE_NOT_GROUNDED_TO_ACCESS_FIXTURE');continue
-                    refs=source['episode_meta'].get('fixture_refs',{})
-                    cabinets=[value for key,value in refs.items() if any(t in key.lower() for t in ('cab','fridge','pantry'))]
-                    for candidate_event in (event,min(b-18,event+8),min(b-18,event+16)):
-                        env.sim.set_state_from_flattened(source['states'][candidate_event]);env.sim.forward();hinges=[]
-                        for j in range(env.sim.model.njnt):
-                            joint=env.sim.model.joint_id2name(j) or ''
-                            if int(env.sim.model.jnt_type[j])!=int(dep.mujoco.mjtJoint.mjJNT_HINGE):continue
-                            if not any(joint.startswith(cab+'_') for cab in cabinets) or 'door' not in joint:continue
-                            value=float(env.sim.data.qpos[env.sim.model.jnt_qposadr[j]])
-                            if abs(value)>.4:hinges.append((abs(value),joint,value))
-                        for _,joint,value in sorted(hinges,reverse=True):
-                            for fraction in (.35,.5,.65):
-                                proposals.append((candidate_event,joint,dict(object_name=None,joint_name=joint,post_qpos=[value*fraction]),None))
-                    if not proposals:rejected.append('NO_OPEN_RELEVANT_ACCESS_HINGE');continue
+                    proposals = d4_door.propose(env, dep, source, task, name, event, b)
+            except SpanRejected as error:
+                rejected.append(str(error))
+                continue
             # Historical recipes are optional proposal seeds only. All geometry
             # and current no-intervention continuity checks still run afresh;
             # no historical simulated frames are copied into generated suffixes.
@@ -288,7 +220,7 @@ def propose(root,task,episode,round_index):
                 attempt+=1;atomic(status,dict(stage='GEOMETRY_SEARCH',frame=event,trial=attempt,subtask_start=a,updated_utc=utc()))
                 job=dict(family=family,task=task,split=entry['split'],episode=episode,event=event,source_pin=pin,mutation=mutation,
                     native_contact=native,recipe_only=True,recipe_provenance=dict(type='BOUNDED_NATIVE_ROLE_GEOMETRY_SEARCH_V2',
-                    source_root=str(source['root']),subtask=dict(start=a,end=b,stage=stage,name=name),role=role,round=round_index,carried_object=carried if family!='D1' else None),
+                    source_root=str(source['root']),subtask=dict(start=a,end=b,stage=stage,name=name),role=role,round=round_index,carried_object=carried),
                     parent=fingerprint(dict(task=task,episode=episode,source=str(source['root'].resolve()))),
                     generation_revision='bounded_search_v2',production_round=round_index)
                 env.sim.set_state_from_flattened(source['states'][event]);env.sim.forward()

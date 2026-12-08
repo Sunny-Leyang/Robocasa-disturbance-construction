@@ -75,6 +75,25 @@
       "source_sha256": "583b26e8729e104ba6e4282c3ae05073cdda50c3a74a588972911c313846b966"
     }
   },
+  "repository_adaptations": {
+    "candidate_selection": {
+      "archive_member": "evert_disturbance_v2/discovery.py",
+      "description": "Family-specific proposal selection extracted from the archived discovery module. Physical mutation and acceptance gates remain shared.",
+      "paths": [
+        "evert_disturbance_v2/discovery.py",
+        "evert_disturbance_v2/interventions/__init__.py",
+        "evert_disturbance_v2/interventions/d1_grasp_target.py",
+        "evert_disturbance_v2/interventions/d2_receiver.py",
+        "evert_disturbance_v2/interventions/d3_obstacle.py",
+        "evert_disturbance_v2/interventions/d4_door.py"
+      ]
+    },
+    "checkout_checksums": "SOURCE.sha256",
+    "episode_code_snapshot": {
+      "description": "Preserve relative package paths when copying the generator source into the episode code snapshot.",
+      "path": "evert_disturbance_v2/worker.py"
+    }
+  },
   "snapshot_sha256": {
     "CONFIG.json": "e8ae854120e1944a137692e0dd578d0991acbd363a218e275c8edac109bb25e8",
     "GPU_RECOVERY_REQUEUE_20261204.json": "b955dc8d603ba2378723c63d4fad2abf499d00e02db86781bb4e8a469e3ce3b6",
