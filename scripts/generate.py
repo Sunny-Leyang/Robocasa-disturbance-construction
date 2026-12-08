@@ -12,8 +12,6 @@ CODE = Path(__file__).resolve().parents[1] / "evert"
 sys.path.insert(0, str(CODE))
 from evert_disturbance_v2.common import SCHEMA, fingerprint
 
-FRAME_HELPER = Path("/workspace/data_construction/rpcl_branch_controller_frame_fix.py")
-
 
 def read(path):
     return json.loads(path.read_bytes())
@@ -68,9 +66,6 @@ def run_recipe(inputs, destination, job_id, through, *, by_task=False):
     if through == "setup":
         return
     require(not sys.flags.optimize, "EVERT validation requires Python assertions.")
-    deployed_fix = FRAME_HELPER
-    require(deployed_fix.read_bytes() == (CODE / deployed_fix.name).read_bytes(),
-            "The frame transform imported by the worker differs from the archived helper.")
 
     def run(*args):
         subprocess.run([sys.executable, str(CODE / "evert_disturbance_pipeline_v2.py"),
@@ -116,13 +111,18 @@ def main():
     action = parser.add_mutually_exclusive_group(required=True)
     action.add_argument("--list", action="store_true", help="List available recipes as tab-separated fields")
     action.add_argument("--job", help="Full job ID selected from --list")
+    parser.add_argument("--task", help="Show recipes for this exact task name with --list")
     parser.add_argument("--out-root", type=Path, default=Path("outputs"))
     parser.add_argument("--through", choices=["setup", "check", "validate"], default="setup")
     args = parser.parse_args()
+    if args.task and not args.list:
+        parser.error("--task filters --list; use --job to replay a selected recipe.")
     if args.list:
         keys = ("task", "family", "split", "episode", "event", "id")
         print("task", "family", "split", "episode", "event", "job_id", sep="\t")
         jobs = read(args.inputs / "QUEUE.json")["jobs"]
+        if args.task:
+            jobs = [job for job in jobs if job["task"] == args.task]
         for job in sorted(jobs, key=lambda j: (j["task"], j["episode"], j["event"], j["id"])):
             print(*(job[k] for k in keys), sep="\t")
         return

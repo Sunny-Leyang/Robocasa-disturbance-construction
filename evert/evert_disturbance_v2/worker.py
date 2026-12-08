@@ -3,11 +3,12 @@ from pathlib import Path
 from types import SimpleNamespace
 import copy
 import hashlib
+import inspect
 import json
 import os
 import time
 
-from .common import CAMERAS, SCHEMA, append, atomic, fingerprint, read, sha, utc
+from .common import CAMERAS, SCHEMA, append, atomic, configure_runtime_imports, fingerprint, read, registry_path, sha, utc
 
 
 class Rejected(ValueError):
@@ -19,23 +20,32 @@ def require(condition, reason):
         raise Rejected(reason)
 
 
+FRAME_HELPER = Path(__file__).resolve().parents[1] / 'rpcl_branch_controller_frame_fix.py'
+
+
+def frame_transform():
+    from rpcl_branch_controller_frame_fix import rebase_current_pose_goals
+    require(sha(inspect.getfile(rebase_current_pose_goals)) == sha(FRAME_HELPER),
+            'FRAME_TRANSFORM_DIFFERS_FROM_RECORDED_SOURCE')
+    return rebase_current_pose_goals
+
+
 def dependencies(render, gpu):
     # Set EGL before importing MuJoCo/OpenGL. CPU checks never create a renderer.
     os.environ.update(MUJOCO_GL='egl' if render else 'disable', OMP_NUM_THREADS='1',
                       OPENBLAS_NUM_THREADS='1', MKL_NUM_THREADS='1')
     if render:
         os.environ.update(MUJOCO_EGL_DEVICE_ID=str(gpu), PYOPENGL_PLATFORM='egl')
-    import sys
-    sys.path[:0] = ['/workspace/robocasa', '/workspace/robosuite', '/workspace/data_construction',
+    configure_runtime_imports(['/workspace/robocasa', '/workspace/robosuite', '/workspace/data_construction',
         '/data/rpcl/rpcl_task_admission_20261117_v1/cases/restock11_source_state_branch_continuous_v1/runtime',
-        '/data/rpcl/rpcl_task_admission_20261117_v1/cases/firsttask_restock_ep25_e694_v1_source_corrected_static_v1/continuous_prefix/prefix_runtime_v5']
+        '/data/rpcl/rpcl_task_admission_20261117_v1/cases/firsttask_restock_ep25_e694_v1_source_corrected_static_v1/continuous_prefix/prefix_runtime_v5'])
     import numpy as np
     import mujoco
     import h5py
     import robocasa_event_injection_streaming as engine
     from rpcl_native_cadence import cadence_plan, step_native_interval
     from current_pose_gripper_cache_v2 import initialize as initialize_gripper
-    from rpcl_branch_controller_frame_fix import rebase_current_pose_goals
+    rebase_current_pose_goals = frame_transform()
     from robocasa_lerobot_to_rpcl import build_embodied_state_26d
     from rpcl_generation_v2 import annotations, subtask_span, official_composite_registry
     return SimpleNamespace(**locals())
@@ -76,7 +86,7 @@ def load_source(dep, job):
     root = Path(job['source_pin']['root']).resolve()
     pin = job['source_pin']
     require((pin['domain'], pin['kind'], pin['task']) == ('pretrain','composite',job['task']), 'SOURCE_DOMAIN_MISMATCH')
-    registry = dep.official_composite_registry('/workspace/robocasa/robocasa/utils/dataset_registry.py')
+    registry = dep.official_composite_registry(registry_path())
     require(registry[job['task']]['pretrain']['human_path'] == pin['official_registry_path'], 'OFFICIAL_REGISTRY_MISMATCH')
     for relative, expected in pin['files'].items():
         p = (root / relative).resolve()
@@ -403,9 +413,8 @@ def run(root, job_id, *, check_only=False, smoke_steps=None):
     atomic(dest/'CONFIG.json',config)
     code=dest/'code';code.mkdir(exist_ok=True)
     package = Path(__file__).parent
-    controller = Path('/workspace/data_construction/rpcl_branch_controller_frame_fix.py')
-    for source_file in (*package.rglob('*.py'), controller):
-        relative = source_file.name if source_file == controller else source_file.relative_to(package)
+    for source_file in (*package.rglob('*.py'), FRAME_HELPER):
+        relative = source_file.name if source_file == FRAME_HELPER else source_file.relative_to(package)
         snapshot = code / relative
         if not snapshot.exists():
             snapshot.parent.mkdir(parents=True, exist_ok=True)

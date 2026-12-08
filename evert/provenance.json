@@ -68,6 +68,35 @@
       "release": "1e0f3d0ead07cadef39b9a7c20c692a718b74838f13e7817d06cec135737468d"
     }
   },
+  "observed_replay_environment": {
+    "observation": "December 5, 2026 (US Eastern) inventory of the environment holding the audited manifests",
+    "sources": [
+      {
+        "file": "current_inventory.log",
+        "section": "VERSIONS; GIT",
+        "sha256": "f2e4b50b0f9a9f6b6095e7c93c98e4523a8f97d83b7e9f4da43a06eaec84eb6e"
+      },
+      {
+        "file": "REPORT_ZH.md",
+        "section": "Runtime inventory (Python version)",
+        "sha256": "85c0708e3556ee8a8c8cc3ce57feaef5974ae41a983e2be4d8dc4b796730dd47"
+      }
+    ],
+    "upstream_simulator_git_revisions": {
+      "robocasa": null,
+      "robosuite": null
+    },
+    "versions": {
+      "av": "18.0.0",
+      "h5py": "3.16.0",
+      "mujoco": "3.3.1",
+      "numpy": "2.2.5",
+      "pyarrow": "24.0.0",
+      "python": "3.11",
+      "robocasa": "1.0.1",
+      "robosuite": "1.5.2"
+    }
+  },
   "portable_test_adaptations": {
     "test_evert_disturbance_v2_supervisor.py": {
       "changes": "Child interpreters receive the checkout source directory explicitly. Linux procfs process ownership coverage runs only when procfs exists.",
@@ -92,6 +121,15 @@
     "episode_code_snapshot": {
       "description": "Preserve relative package paths when copying the generator source into the episode code snapshot.",
       "path": "evert_disturbance_v2/worker.py"
+    },
+    "external_replay_paths": {
+      "description": "Resolve optional external release paths for discovery, replay and validation. Check the imported controller transform against the checkout copy preserved in the job snapshot.",
+      "paths": [
+        "evert_disturbance_v2/common.py",
+        "evert_disturbance_v2/discovery.py",
+        "evert_disturbance_v2/validate.py",
+        "evert_disturbance_v2/worker.py"
+      ]
     }
   },
   "snapshot_sha256": {

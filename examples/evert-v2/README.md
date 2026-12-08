@@ -4,16 +4,13 @@ The worked example changes the active pick target `food0` during FoodCleanup, tr
 
 ## Required inputs
 
-| Input | What to provide |
-| --- | --- |
-| Frozen experiment inputs | One release's `CONFIG.json`, `QUEUE.json`, and `TASK_SPLIT.json` with the selected job and its official ownership. Preserve the input files and record their SHA256. The worker takes thresholds and calibration from this configuration. The archived configuration for the worked example has SHA256 `e8ae854120e1944a137692e0dd578d0991acbd363a218e275c8edac109bb25e8`. |
-| Official source | Matching Composite Pretrain human episode, including metadata, task definition, model XML, simulator states, actions, subtask annotations and both original RGB streams. Preserve the paths and hashes in `source_pin`. |
-| Simulator and code | For physics, provide Linux, the matching RoboCasa/robosuite, MuJoCo assets, ffprobe on PATH, project replay engine, native-cadence helper, gripper initializer, frame transform and EVERT hybrid loader. The archived code resolves several of these through absolute paths. A Linux machine can expose matching trees at those locations using read-only mounts. The original service is unnecessary for a single recipe. See the [worker imports](../../evert/evert_disturbance_v2/worker.py) and [format validator imports](../../evert/evert_disturbance_v2/validate.py). |
-| Compute and output | Use Python 3.11+ with assertions enabled, the original runtime dependencies and a writable experiment directory. The full branch requires an authorized EGL GPU corresponding to `CONFIG.json` and enough storage for the configured reserve and output. Use this example on an isolated allocation. Shared production jobs should go through their normal scheduler. |
+Use the [general Quick Start](../../README.md#quick-start) to select another task. This archived runner additionally supplies the job ID above as its default.
+
+Provide the release's `CONFIG.json`, `QUEUE.json` and `TASK_SPLIT.json`. The archived recipe used config SHA256 `e8ae854120e1944a137692e0dd578d0991acbd363a218e275c8edac109bb25e8`. Simulation also needs the official episode and its source pins, the matching replay helpers and RoboCasa assets. Rendering requires an authorized EGL allocation. See the [replay dependencies](../../evert/README.md#reproduce-a-physical-sample).
 
 ## Run from the repository root
 
-Set `EVERT_INPUTS` to the directory holding the three release files. These commands write beneath a new temporary directory. The default `setup` stage needs only the Python standard library. It checks the selected job's fingerprint, source identity and task ownership and prints the three input hashes. An existing output or a destination inside the input tree is refused.
+Set `EVERT_INPUTS` to the directory holding the three release files. These commands write beneath a new temporary directory. The default `setup` stage needs only the Python standard library. It verifies the job fingerprint, checks the recorded task and episode against the recipe's source pin, confirms split ownership and prints the input hashes. The CPU stage reads the official episode files. An existing output or a destination inside the input tree is refused.
 
 ```bash
 export EVERT_INPUTS=/path/to/private-release-inputs

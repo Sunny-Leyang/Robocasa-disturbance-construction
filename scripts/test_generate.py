@@ -49,6 +49,16 @@ class RecipeCommandTests(unittest.TestCase):
         self.assertFalse((self.run_dir / "episode.hdf5").exists())
         self.assertNotEqual(subprocess.run(args, capture_output=True).returncode, 0)
 
+    def test_list_by_task(self):
+        cli = [sys.executable, generate.__file__, "--inputs", str(self.inputs)]
+        other = dict(self.job, task="AnotherTask")
+        self.write(self.inputs / "QUEUE.json", {"jobs": [other, self.job]})
+        selected = subprocess.check_output(cli + ["--list", "--task", self.job["task"]], text=True)
+        self.assertEqual([line.split("\t")[0] for line in selected.splitlines()], ["task", self.job["task"]])
+        wrong_action = subprocess.run(cli + ["--job", self.job_id, "--task", "FixtureTask"], capture_output=True)
+        self.assertNotEqual(wrong_action.returncode, 0)
+        self.assertIn(b"--task filters --list", wrong_action.stderr)
+
     def test_job_integrity_before_creating_output(self):
         self.job["event"] += 1
         self.write(self.inputs / "QUEUE.json", {"jobs": [self.job]})
@@ -79,8 +89,7 @@ class RecipeCommandTests(unittest.TestCase):
             else:
                 self.fail(f"Unexpected pipeline command {command}")
 
-        with patch.object(generate, "FRAME_HELPER", generate.CODE / generate.FRAME_HELPER.name), \
-             patch.object(generate.subprocess, "run", side_effect=pipeline), contextlib.redirect_stdout(io.StringIO()):
+        with patch.object(generate.subprocess, "run", side_effect=pipeline), contextlib.redirect_stdout(io.StringIO()):
             generate.run_recipe(self.inputs, self.outputs, self.job_id, "validate", by_task=True)
 
     def test_admitted_outputs_use_relative_links(self):
