@@ -1,60 +1,88 @@
-# Learning to detect disturbances in robot manipulation
+# EVERT v2 · RoboCasa Disturbance Generation
 
-EVERT v2 builds controlled changes to official RoboCasa demonstrations. The robot keeps executing the recorded actions while the simulator moves a grasp target, shifts a destination, introduces an obstacle or changes a cabinet door angle. The dataset lets researchers ask **when a change first becomes visible to the robot, from which camera, and whether a detector generalizes to an unseen task**.
+EVERT replays a RoboCasa demonstration with one change: move the grasp target (D1), shift the receiving object (D2), introduce an obstacle (D3), or change a door angle (D4). Paired nominal and disturbed views identify when the change first becomes visible. The resulting data can train or evaluate a disturbance detector using the robot’s right and wrist cameras.
 
-For example, consider a robot reaching for an object. If the object moves just before contact, the right camera may see the displacement before the wrist camera does. The generator compares each disturbed view with a matched nominal simulation to find the first visible change. A detector can train on recent images, robot state and actions, then measure onset recall, detection delay and false alerts on held-out tasks. The generated target supervises visible change. A claim about physical inconsistency, task failure or the need to verify would require corresponding ground truth. [Interventions, label writer and window semantics](docs/evert-v2/method.md)
+## 📝 Table of Contents
 
-## How an example is made
+- [Project Structure](#project-structure)
+- [Installation](#installation)
+- [Download Data and Assets](#download-data-and-assets)
+- [Quick Start](#quick-start)
+- [Usage](#usage)
+  - [Trajectory Generation](#trajectory-generation)
+  - [Outputs](#outputs)
+- [Citation](#citation)
 
-| Stage | What to reproduce |
-| --- | --- |
-| Select a parent | Bind an official Composite Pretrain task, episode, subtask, split and target. Keep variants of each parent together. |
-| Restore and intervene | Restore the source state, initialize the controller in its declared coordinate frame, check nominal continuity, and apply the family-specific change at the recorded event. |
-| Observe the effect | Replay recorded actions. Compare the disturbed and nominal simulations in the same camera at the same frame. Combine right and wrist evidence according to the target. |
-| Read back and publish | Bind the simulated HDF5 suffix to the official video prefix, verify frame and action alignment, and record the artifact and physical-readback hashes in the split manifest. |
+## Project Structure
 
-**Start with the [generation method](docs/evert-v2/method.md)** for the four intervention definitions, frame indexing, geometry, masking and sampling. The [single-recipe example](examples/evert-v2/README.md) follows one identified source episode through the generator.
-
-## Reproduce a result
-
-A clean checkout supports offline checks on CPU. From the repository root, the first command runs the actual manifest-counting code on controlled fixtures, including invalid inputs. The second inspects the generator's CLI. Neither command requires the dataset.
-
-```sh
-python3 -m unittest discover -s tools/evert -p 'test_manifest_summary.py' -v
-python3 evert/evert_disturbance_pipeline_v2.py --help
+```text
+evert/                       # Generator, physical readback, and regression tests
+examples/evert-v2/           # Runner for a single intervention recipe
+tools/evert/                 # Independent manifest and trajectory checks
+docs/evert-v2/method.md      # Intervention selection, replay, and label definitions
 ```
 
-| What you have | What you can reproduce | Entry point |
-| --- | --- | --- |
-| Python and this checkout | Generator logic tests, including support geometry, fidelity and admission | [Pinned offline environment and source identity](evert/README.md) |
-| Two EVERT manifests | Recompute counts by family, split and task, parent coverage, duplicates and leakage. Compare the hashes to the dated reference. | [Manifest comparison](tools/evert/README.md) |
-| Official source, recipe/config and the matching simulation runtime | Run a single isolated intervention and inspect the resulting receipts. The walkthrough names the external assets and helpers that the archived generator resolves at fixed paths. | [One-recipe reproduction](examples/evert-v2/README.md) |
-| Published samples, source media and validation receipts | Audit numeric arrays, camera timing, supervision masks and hybrid loading against the published records. | [Dataset audit](tools/evert/README.md) |
+## Installation
 
-## A camera comparison you can reproduce from the archive
-
-The frozen audit counted **150 wrist-only onsets**, compared with 769 right-only and 1,439 visible in both views. A fused label can therefore ask a right-only model to detect an event its input never showed during the onset probe. For a single-view experiment use the matching camera label and validity mask. Use both cameras to evaluate the fused target.
-
-```sh
-python3 - <<'PYCODE'
-import json
-from pathlib import Path
-
-archive = Path("docs/evert-v2/evidence/2026-12-05/quality_summary.selected.json")
-counts = json.loads(archive.read_bytes())["loader_anchor_label_census"]
-for group in ("agent", "wrist", "both"):
-    print(group, counts[f"camera_onset_sequences/{group}"])
-PYCODE
+```bash
+git clone https://github.com/Sunny-Leyang/rpcl-disturbance-data-construction-pipeline.git
+cd rpcl-disturbance-data-construction-pipeline
+git checkout a1037f9         # Pinned generator revision
+python3 examples/evert-v2/reproduce_one.py --help
 ```
 
-## Where the code lives
+The runner accepts Python 3.11+. To render trajectories, use a matching Linux RoboCasa/robosuite environment with MuJoCo, EGL, ffprobe and the EVERT replay helpers. The [runtime and input requirements](examples/evert-v2/README.md#required-inputs) list the external dependencies and expected paths.
 
-| Path | Purpose |
-| --- | --- |
-| [evert/](evert/) | EVERT v2 generator, candidate search, worker, readback, admission and upstream regressions |
-| [examples/evert-v2/](examples/evert-v2/) | Isolated worked example with explicit prerequisites |
-| [tools/evert/](tools/evert/) | Independent analysis of the manifests and dataset |
-| [docs/evert-v2/](docs/evert-v2/) | Method, dated generation record and compact audit evidence |
-| [Historical RPCL guide](docs/historical-rpcl-guide.md) | Earlier pipelines, Stage B tooling, frozen examples, and instructions for the top-level runtime and integration directories |
+## Download Data and Assets
 
-**Experiment results are dated separately from the method.** The [production record](docs/evert-v2/production-record.md) identifies the latest verified manifest pair and records the limits of the live status check. The [evidence archive](docs/evert-v2/evidence/2026-12-05/README.md) identifies which hashes, labels and loader outputs were measured.
+Install the [RoboCasa simulation assets](https://robocasa.ai/docs/introduction/installation.html). For the example below, download FoodCleanup and select its **Composite Pretrain human** demonstration, episode 27.
+
+```bash
+python -m robocasa.scripts.download_datasets --tasks FoodCleanup
+export EVERT_INPUTS=/path/to/evert-release-inputs
+```
+
+Obtain the matching EVERT release files separately and point `EVERT_INPUTS` to the directory containing `CONFIG.json`, `QUEUE.json`, and `TASK_SPLIT.json`. The recipe records which source files and hashes the run expects.
+
+## Quick Start
+
+Move the object `food0` just before the robot picks it up at event 55. Run from the repository root in the simulation environment.
+
+```bash
+mkdir -p outputs
+python examples/evert-v2/reproduce_one.py \
+  --inputs "$EVERT_INPUTS" --out outputs/foodcleanup-ep27 --through validate
+```
+
+This checks the nominal replay, generates the disturbed trajectory and independently reads it back. A successful run prints `verified_manifest_row` and the artifact SHA256.
+
+## Usage
+
+### Trajectory Generation
+
+Select another intervention with its full job ID from `QUEUE.json`. Use a new output directory for each run.
+
+```bash
+python examples/evert-v2/reproduce_one.py \
+  --inputs "$EVERT_INPUTS" --job "$JOB_ID" --out outputs/another-recipe --through validate
+```
+
+Use `--through setup` to verify and copy the recipe, `--through check` to stop after CPU continuity and geometry checks, or `--through validate` for the full run. See the [generation method](docs/evert-v2/method.md) for event timing and camera-specific labels.
+
+### Outputs
+
+```text
+outputs/foodcleanup-ep27/
+├── samples/D1/<job-id>/
+│   ├── episode.hdf5            # Simulated suffix, states, actions, and labels
+│   ├── RESULT.json             # Generation result
+│   └── PHYSICAL_READBACK.json  # Independent physical check
+├── train_manifest.json         # One admitted sequence for this example
+└── val_manifest.json           # Empty for this training recipe
+```
+
+To reconstruct the full RGB sequence, read the official camera videos before the branch point and the HDF5 frames from the branch point onward. The fused label marks the first visible change in either camera and its short positive interval. [Output and label conventions](docs/evert-v2/method.md#read-the-example-as-a-hybrid-trajectory)
+
+## Citation
+
+For reproducibility, reference the [generator revision](https://github.com/Sunny-Leyang/rpcl-disturbance-data-construction-pipeline/commit/a1037f9f65b2f7979b10ff7f8b4159ead5f61969) and record the SHA256 of the manifests used.
