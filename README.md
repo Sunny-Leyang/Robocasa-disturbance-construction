@@ -49,7 +49,7 @@ The independently audited **December 5, 2026** snapshot contains **2,358 traject
 | D4 · Access door | 500 | 100 | 600 |
 | **Total** | **1,958** | **400** | **2,358** |
 
-The audit checked numerical arrays and time alignment for all 2,358 records and recomputed a full trajectory checksum for one record per task. It reported zero confirmed errors and seven findings for review. The manifest hashes identify the exact snapshot. [Production record](docs/evert-v2/production-record.md) · [Evidence and hashes](docs/evert-v2/evidence/2026-12-05/)
+The audit checked numerical arrays and time alignment for all 2,358 records and recomputed a full trajectory checksum for one record per task. It reported zero confirmed errors and seven findings for review. The manifest hashes identify the exact snapshot. [Production record](docs/evert-v2/production-record.md)
 
 ## Project Structure
 
