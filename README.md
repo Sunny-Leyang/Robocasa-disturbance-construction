@@ -65,7 +65,7 @@ The audit checked numerical arrays and time alignment for all 2,358 records and 
 
 ```bash
 git clone https://github.com/Sunny-Leyang/rpcl-disturbance-data-construction-pipeline.git
-cd rpcl-disturbance-data-construction-pipeline
+cd Robocasa-disturbance-construction
 python3 scripts/generate.py --help
 ```
 
